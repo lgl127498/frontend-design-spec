@@ -1,0 +1,90 @@
+[
+  {
+    "id": "FORM-CHOICE-001",
+    "code": "R01",
+    "name": "搜索下拉框",
+    "tags": [
+      "下拉",
+      "搜索",
+      "用户选择",
+      "下拉选择",
+      "下拉框",
+      "下拉菜单",
+      "select",
+      "combobox"
+    ],
+    "scene": "从较长名单中选择一人",
+    "tradeoff": "搜索需要处理无结果",
+    "behavior": "展开搜索列表，按名称筛选，支持方向键、回车与 Escape",
+    "parameters": {
+      "选项高": "44px"
+    },
+    "source": "R01-select/component.html",
+    "spec": "R01-select/spec.md",
+    "preview": "R01-select/preview.png",
+    "mobilePreview": "R01-select/mobile.png"
+  },
+  {
+    "id": "FORM-CHOICE-002",
+    "code": "R02",
+    "name": "卡片单选",
+    "tags": [
+      "单选",
+      "单选框",
+      "方案",
+      "radio"
+    ],
+    "scene": "互斥选项需要描述",
+    "tradeoff": "占用空间较多",
+    "behavior": "单选卡同时展示名称和说明，整卡可点击",
+    "parameters": {
+      "圆角": "12px"
+    },
+    "source": "R02-radio/component.html",
+    "spec": "R02-radio/spec.md",
+    "preview": "R02-radio/preview.png",
+    "mobilePreview": "R02-radio/mobile.png"
+  },
+  {
+    "id": "FORM-CHOICE-003",
+    "code": "R03",
+    "name": "复选列表",
+    "tags": [
+      "复选框",
+      "全选",
+      "多选框",
+      "checkbox"
+    ],
+    "scene": "批量选择文件权限",
+    "tradeoff": "需维护部分选中态",
+    "behavior": "提供全选、部分选中和清空状态，汇总已选数量",
+    "parameters": {
+      "行高": "46px"
+    },
+    "source": "R03-check/component.html",
+    "spec": "R03-check/spec.md",
+    "preview": "R03-check/preview.png",
+    "mobilePreview": "R03-check/mobile.png"
+  },
+  {
+    "id": "FORM-CHOICE-004",
+    "code": "R04",
+    "name": "多选标签",
+    "tags": [
+      "标签多选",
+      "标签",
+      "筛选",
+      "多选标签"
+    ],
+    "scene": "选择多个短关键词",
+    "tradeoff": "标签过多会换行",
+    "behavior": "点按标签切换选择并高亮，可一键清空",
+    "parameters": {
+      "圆角": "24px"
+    },
+    "source": "R04-chips/component.html",
+    "spec": "R04-chips/spec.md",
+    "preview": "R04-chips/preview.png",
+    "mobilePreview": "R04-chips/mobile.png"
+  }
+]

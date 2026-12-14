@@ -1,0 +1,128 @@
+[
+  {
+    "id": "FEEDBACK-MODAL-001",
+    "code": "M01",
+    "name": "轻量确认",
+    "tags": [
+      "确认",
+      "二次确认",
+      "居中"
+    ],
+    "scene": "需要确认一次归档操作",
+    "tradeoff": "过度使用会打断流程",
+    "behavior": "显示目标名称和影响，取消不改变状态，确认后给出反馈",
+    "parameters": {
+      "width": "404px"
+    },
+    "source": "M01-confirm/component.html",
+    "spec": "M01-confirm/spec.md",
+    "preview": "M01-confirm/preview.png",
+    "mobilePreview": "M01-confirm/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-MODAL-002",
+    "code": "M02",
+    "name": "危险操作确认",
+    "tags": [
+      "删除",
+      "危险",
+      "不可逆",
+      "警告"
+    ],
+    "scene": "涉及删除等高风险操作",
+    "tradeoff": "输入确认增加操作成本",
+    "behavior": "输入指定项目名后才允许确认，取消不执行删除",
+    "parameters": {
+      "width": "424px"
+    },
+    "source": "M02-danger/component.html",
+    "spec": "M02-danger/spec.md",
+    "preview": "M02-danger/preview.png",
+    "mobilePreview": "M02-danger/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-MODAL-003",
+    "code": "M03",
+    "name": "表单弹窗",
+    "tags": [
+      "输入",
+      "表单",
+      "创建",
+      "新建"
+    ],
+    "scene": "就地新增一个项目",
+    "tradeoff": "字段多时应换完整页面",
+    "behavior": "名称必填，拒绝空白，校验失败保留草稿并聚焦",
+    "parameters": {
+      "width": "440px"
+    },
+    "source": "M03-form/component.html",
+    "spec": "M03-form/spec.md",
+    "preview": "M03-form/preview.png",
+    "mobilePreview": "M03-form/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-MODAL-004",
+    "code": "M04",
+    "name": "底部动作面板",
+    "tags": [
+      "底部",
+      "动作",
+      "手机",
+      "移动端",
+      "分享"
+    ],
+    "scene": "手机上选择少量并列操作",
+    "tradeoff": "不适合长流程",
+    "behavior": "从底部展示导出格式，选中一项后关闭并反馈",
+    "parameters": {
+      "width": "492px"
+    },
+    "source": "M04-sheet/component.html",
+    "spec": "M04-sheet/spec.md",
+    "preview": "M04-sheet/preview.png",
+    "mobilePreview": "M04-sheet/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-MODAL-005",
+    "code": "M05",
+    "name": "侧滑详情",
+    "tags": [
+      "抽屉",
+      "侧滑",
+      "详情",
+      "查看"
+    ],
+    "scene": "从列表快速核对一条记录",
+    "tradeoff": "遮罩期间不能同时操作列表",
+    "behavior": "右侧展示项目进度与责任人，关闭后回到原记录",
+    "parameters": {
+      "width": "360px"
+    },
+    "source": "M05-panel/component.html",
+    "spec": "M05-panel/spec.md",
+    "preview": "M05-panel/preview.png",
+    "mobilePreview": "M05-panel/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-MODAL-006",
+    "code": "M06",
+    "name": "分步向导",
+    "tags": [
+      "向导",
+      "分步",
+      "多步",
+      "设置"
+    ],
+    "scene": "任务需要先选择再复核",
+    "tradeoff": "需要额外的返回路径",
+    "behavior": "第一步选择模板，第二步复核，返回保留选择，最后确认",
+    "parameters": {
+      "width": "460px"
+    },
+    "source": "M06-wizard/component.html",
+    "spec": "M06-wizard/spec.md",
+    "preview": "M06-wizard/preview.png",
+    "mobilePreview": "M06-wizard/mobile.png"
+  }
+]

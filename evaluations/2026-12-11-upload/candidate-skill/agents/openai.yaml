@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端设计规格"
+  short_description: "Turn requirements into actionable UI specs"
+  default_prompt: "使用 $frontend-design-spec 将我的需求转成适配项目的前端设计规格，补齐交互状态和验收标准。"

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "NAV-STEPS-001",
+    "code": "W01",
+    "name": "横向步骤条",
+    "tags": [
+      "连接线",
+      "编号"
+    ],
+    "scene": "短流程需要预览完整路径",
+    "tradeoff": "步骤数量受宽度限制",
+    "behavior": "数字节点之间用线连接，完成节点变为勾选",
+    "parameters": {
+      "步骤": "3"
+    },
+    "source": "W01-line/component.html",
+    "spec": "W01-line/spec.md",
+    "preview": "W01-line/preview.png",
+    "mobilePreview": "W01-line/mobile.png"
+  },
+  {
+    "id": "NAV-STEPS-002",
+    "code": "W02",
+    "name": "垂直步骤条",
+    "tags": [
+      "纵向",
+      "侧栏"
+    ],
+    "scene": "表单旁持续展示流程",
+    "tradeoff": "需要额外横向空间",
+    "behavior": "左列显示步骤，右列显示任务，窄屏上下排列",
+    "parameters": {
+      "栏宽": "128px"
+    },
+    "source": "W02-vertical/component.html",
+    "spec": "W02-vertical/spec.md",
+    "preview": "W02-vertical/preview.png",
+    "mobilePreview": "W02-vertical/mobile.png"
+  },
+  {
+    "id": "NAV-STEPS-003",
+    "code": "W03",
+    "name": "进度条步骤",
+    "tags": [
+      "紧凑",
+      "进度条"
+    ],
+    "scene": "手机逐步配置",
+    "tradeoff": "后续阶段不直接可见",
+    "behavior": "展示当前步数和完成比例，保留上一步",
+    "parameters": {
+      "进度高": "8px"
+    },
+    "source": "W03-bar/component.html",
+    "spec": "W03-bar/spec.md",
+    "preview": "W03-bar/preview.png",
+    "mobilePreview": "W03-bar/mobile.png"
+  },
+  {
+    "id": "NAV-STEPS-004",
+    "code": "W04",
+    "name": "分块步骤条",
+    "tags": [
+      "色块",
+      "卡片"
+    ],
+    "scene": "依次完成创建与复核",
+    "tradeoff": "较长步骤名容易换行",
+    "behavior": "分块区分完成、进行和待处理，已完成块允许返回",
+    "parameters": {
+      "圆角": "10px"
+    },
+    "source": "W04-block/component.html",
+    "spec": "W04-block/spec.md",
+    "preview": "W04-block/preview.png",
+    "mobilePreview": "W04-block/mobile.png"
+  }
+]

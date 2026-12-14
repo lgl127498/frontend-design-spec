@@ -1,0 +1,79 @@
+[
+  {
+    "id": "NAV-PAGER-001",
+    "code": "P01",
+    "name": "数字分页",
+    "tags": [
+      "页码",
+      "直接跳页"
+    ],
+    "scene": "已知总数的记录列表",
+    "tradeoff": "页数多时需压缩页码",
+    "behavior": "点击数字定位，突出当前页并同步记录",
+    "parameters": {
+      "每页": "3条"
+    },
+    "source": "P01-number/component.html",
+    "spec": "P01-number/spec.md",
+    "preview": "P01-number/preview.png",
+    "mobilePreview": "P01-number/mobile.png"
+  },
+  {
+    "id": "NAV-PAGER-002",
+    "code": "P02",
+    "name": "前后翻页",
+    "tags": [
+      "上一页",
+      "下一页",
+      "紧凑"
+    ],
+    "scene": "按顺序阅读小型清单",
+    "tradeoff": "无法直接跨页",
+    "behavior": "只显示前后页和当前进度，禁用越界按钮",
+    "parameters": {
+      "每页": "3条"
+    },
+    "source": "P02-simple/component.html",
+    "spec": "P02-simple/spec.md",
+    "preview": "P02-simple/preview.png",
+    "mobilePreview": "P02-simple/mobile.png"
+  },
+  {
+    "id": "NAV-PAGER-003",
+    "code": "P03",
+    "name": "输入跳页",
+    "tags": [
+      "跳转",
+      "指定页"
+    ],
+    "scene": "用户知道目标页号",
+    "tradeoff": "需要校验输入",
+    "behavior": "校验整数页码，回车跳转，无效输入保留原页",
+    "parameters": {
+      "范围": "1–5"
+    },
+    "source": "P03-jump/component.html",
+    "spec": "P03-jump/spec.md",
+    "preview": "P03-jump/preview.png",
+    "mobilePreview": "P03-jump/mobile.png"
+  },
+  {
+    "id": "NAV-PAGER-004",
+    "code": "P04",
+    "name": "追加加载",
+    "tags": [
+      "加载更多",
+      "连续"
+    ],
+    "scene": "手机浏览灵感列表",
+    "tradeoff": "内容增长会拉长页面",
+    "behavior": "追加下一组并保留已有记录，到末尾给出已全部加载提示",
+    "parameters": {
+      "批次": "3条"
+    },
+    "source": "P04-more/component.html",
+    "spec": "P04-more/spec.md",
+    "preview": "P04-more/preview.png",
+    "mobilePreview": "P04-more/mobile.png"
+  }
+]

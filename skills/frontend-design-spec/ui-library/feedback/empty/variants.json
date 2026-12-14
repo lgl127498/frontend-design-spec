@@ -1,0 +1,80 @@
+[
+  {
+    "id": "FEEDBACK-EMPTY-001",
+    "code": "E01",
+    "name": "首次创建",
+    "tags": [
+      "新手",
+      "首次",
+      "无数据"
+    ],
+    "scene": "首次打开空工作区",
+    "tradeoff": "不要放入过多说明",
+    "behavior": "给出第一步创建入口，创建后显示新条目与撤回入口",
+    "parameters": {
+      "图标": "64px"
+    },
+    "source": "E01-new/component.html",
+    "spec": "E01-new/spec.md",
+    "preview": "E01-new/preview.png",
+    "mobilePreview": "E01-new/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-EMPTY-002",
+    "code": "E02",
+    "name": "搜索无结果",
+    "tags": [
+      "无结果",
+      "清除"
+    ],
+    "scene": "筛选后列表为空",
+    "tradeoff": "不要误报为没有数据",
+    "behavior": "保留原查询，清除后恢复已有记录",
+    "parameters": {
+      "图标": "64px"
+    },
+    "source": "E02-search/component.html",
+    "spec": "E02-search/spec.md",
+    "preview": "E02-search/preview.png",
+    "mobilePreview": "E02-search/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-EMPTY-003",
+    "code": "E03",
+    "name": "访问受限",
+    "tags": [
+      "权限",
+      "无权限"
+    ],
+    "scene": "当前用户无查看权限",
+    "tradeoff": "不能泄露受限内容",
+    "behavior": "说明权限不足，发起模拟申请后显示等待状态",
+    "parameters": {
+      "图标": "64px"
+    },
+    "source": "E03-access/component.html",
+    "spec": "E03-access/spec.md",
+    "preview": "E03-access/preview.png",
+    "mobilePreview": "E03-access/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-EMPTY-004",
+    "code": "E04",
+    "name": "断网恢复",
+    "tags": [
+      "离线",
+      "网络",
+      "错误"
+    ],
+    "scene": "连接异常无法读取",
+    "tradeoff": "需要区分网络与无记录",
+    "behavior": "给出重试和本地示例恢复结果，恢复后允许再次模拟",
+    "parameters": {
+      "图标": "64px"
+    },
+    "source": "E04-offline/component.html",
+    "spec": "E04-offline/spec.md",
+    "preview": "E04-offline/preview.png",
+    "mobilePreview": "E04-offline/mobile.png"
+  }
+]

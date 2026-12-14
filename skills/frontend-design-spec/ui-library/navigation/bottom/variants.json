@@ -1,0 +1,85 @@
+[
+  {
+    "id": "NAV-BOTTOM-001",
+    "code": "N01",
+    "name": "图文底栏",
+    "tags": [
+      "经典",
+      "图标",
+      "文字"
+    ],
+    "scene": "四个同级移动端模块",
+    "tradeoff": "常驻占用底部空间",
+    "behavior": "图标上方文字下方，当前项同时显示强调色与指示线",
+    "parameters": {
+      "入口": "4"
+    },
+    "source": "N01-label/component.html",
+    "spec": "N01-label/spec.md",
+    "preview": "N01-label/preview.png",
+    "mobilePreview": "N01-label/mobile.png"
+  },
+  {
+    "id": "NAV-BOTTOM-002",
+    "code": "N02",
+    "name": "悬浮导航岛",
+    "tags": [
+      "悬浮",
+      "深色",
+      "胶囊",
+      "悬浮底栏"
+    ],
+    "scene": "轻量作品浏览与探索",
+    "tradeoff": "需要避免遮挡末尾内容",
+    "behavior": "把文字与线性图标放入深色悬浮底栏，突出当前页",
+    "parameters": {
+      "圆角": "28px"
+    },
+    "source": "N02-float/component.html",
+    "spec": "N02-float/spec.md",
+    "preview": "N02-float/preview.png",
+    "mobilePreview": "N02-float/mobile.png"
+  },
+  {
+    "id": "NAV-BOTTOM-003",
+    "code": "N03",
+    "name": "中央发布栏",
+    "tags": [
+      "发布",
+      "新增",
+      "中间凸起",
+      "发布按钮"
+    ],
+    "scene": "创作工具需要突出新建操作",
+    "tradeoff": "中间操作占用一个位置",
+    "behavior": "中央加号打开新建对话框，取消回到触发按钮",
+    "parameters": {
+      "主按钮": "52px"
+    },
+    "source": "N03-create/component.html",
+    "spec": "N03-create/spec.md",
+    "preview": "N03-create/preview.png",
+    "mobilePreview": "N03-create/mobile.png"
+  },
+  {
+    "id": "NAV-BOTTOM-004",
+    "code": "N04",
+    "name": "选中展开栏",
+    "tags": [
+      "伸缩",
+      "选中展开",
+      "紧凑",
+      "伸缩底栏"
+    ],
+    "scene": "需要精简低频入口文案",
+    "tradeoff": "图标含义必须清楚",
+    "behavior": "仅为当前项展示文字与浅色胶囊，其他图标保留无障碍名称",
+    "parameters": {
+      "高度": "48px"
+    },
+    "source": "N04-active/component.html",
+    "spec": "N04-active/spec.md",
+    "preview": "N04-active/preview.png",
+    "mobilePreview": "N04-active/mobile.png"
+  }
+]

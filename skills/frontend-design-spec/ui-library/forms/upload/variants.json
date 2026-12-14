@@ -1,0 +1,85 @@
+[
+  {
+    "id": "FORM-UPLOAD-001",
+    "code": "U01",
+    "name": "拖放上传区",
+    "tags": [
+      "拖拽",
+      "拖放",
+      "拖拽上传",
+      "拖放上传"
+    ],
+    "scene": "桌面批量添加图片",
+    "tradeoff": "手机需要替代入口",
+    "behavior": "支持点选或拖入 PNG、JPEG，验证大小并列出文件",
+    "parameters": {
+      "上限": "5MB/个"
+    },
+    "source": "U01-drop/component.html",
+    "spec": "U01-drop/spec.md",
+    "preview": "U01-drop/preview.png",
+    "mobilePreview": "U01-drop/mobile.png"
+  },
+  {
+    "id": "FORM-UPLOAD-002",
+    "code": "U02",
+    "name": "图片预览上传",
+    "tags": [
+      "头像",
+      "缩略图",
+      "预览",
+      "图片上传",
+      "封面上传"
+    ],
+    "scene": "上传封面或头像",
+    "tradeoff": "预览需释放临时资源",
+    "behavior": "校验图片类型和尺寸上限，展示本地缩略图并支持替换",
+    "parameters": {
+      "上限": "5MB"
+    },
+    "source": "U02-image/component.html",
+    "spec": "U02-image/spec.md",
+    "preview": "U02-image/preview.png",
+    "mobilePreview": "U02-image/mobile.png"
+  },
+  {
+    "id": "FORM-UPLOAD-003",
+    "code": "U03",
+    "name": "附件队列",
+    "tags": [
+      "批量",
+      "列表",
+      "多文件",
+      "多文件上传"
+    ],
+    "scene": "整理多份文档",
+    "tradeoff": "同名文件需要区分",
+    "behavior": "选择多个 PDF 或 TXT，按名称和大小去重，逐项移除",
+    "parameters": {
+      "上限": "5MB/个"
+    },
+    "source": "U03-list/component.html",
+    "spec": "U03-list/spec.md",
+    "preview": "U03-list/preview.png",
+    "mobilePreview": "U03-list/mobile.png"
+  },
+  {
+    "id": "FORM-UPLOAD-004",
+    "code": "U04",
+    "name": "单行附件",
+    "tags": [
+      "紧凑",
+      "替换"
+    ],
+    "scene": "表单仅需一个附件",
+    "tradeoff": "长名称需要换行",
+    "behavior": "显示单份 PDF 的名称和大小，校验失败保留原附件",
+    "parameters": {
+      "上限": "5MB"
+    },
+    "source": "U04-compact/component.html",
+    "spec": "U04-compact/spec.md",
+    "preview": "U04-compact/preview.png",
+    "mobilePreview": "U04-compact/mobile.png"
+  }
+]

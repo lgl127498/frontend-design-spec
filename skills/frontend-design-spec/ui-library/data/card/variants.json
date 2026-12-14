@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DATA-CARD-001",
+    "code": "O01",
+    "name": "作品封面卡",
+    "tags": [
+      "图片",
+      "作品",
+      "收藏",
+      "作品卡"
+    ],
+    "scene": "作品集和素材浏览",
+    "tradeoff": "大图占用较多空间",
+    "behavior": "显示抽象封面、分类和标题，收藏可再次取消",
+    "parameters": {
+      "封面高": "162px"
+    },
+    "source": "O01-cover/component.html",
+    "spec": "O01-cover/spec.md",
+    "preview": "O01-cover/preview.png",
+    "mobilePreview": "O01-cover/mobile.png"
+  },
+  {
+    "id": "DATA-CARD-002",
+    "code": "O02",
+    "name": "项目进度卡",
+    "tags": [
+      "进度",
+      "项目",
+      "项目卡"
+    ],
+    "scene": "跟踪交付情况",
+    "tradeoff": "完成数需要同步更新",
+    "behavior": "显示进度条和完成比例，完成下一项时同步剩余任务",
+    "parameters": {
+      "总数": "12"
+    },
+    "source": "O02-project/component.html",
+    "spec": "O02-project/spec.md",
+    "preview": "O02-project/preview.png",
+    "mobilePreview": "O02-project/mobile.png"
+  },
+  {
+    "id": "DATA-CARD-003",
+    "code": "O03",
+    "name": "指标趋势卡",
+    "tags": [
+      "指标",
+      "KPI",
+      "趋势",
+      "指标卡",
+      "趋势卡"
+    ],
+    "scene": "关注关键交付数量",
+    "tradeoff": "小图不适合精确读数",
+    "behavior": "切换周期时同步汇总数和小趋势图，并提供文字摘要",
+    "parameters": {
+      "周期": "2"
+    },
+    "source": "O03-metric/component.html",
+    "spec": "O03-metric/spec.md",
+    "preview": "O03-metric/preview.png",
+    "mobilePreview": "O03-metric/mobile.png"
+  },
+  {
+    "id": "DATA-CARD-004",
+    "code": "O04",
+    "name": "成员名片",
+    "tags": [
+      "成员",
+      "用户",
+      "个人资料",
+      "用户卡"
+    ],
+    "scene": "团队成员概览",
+    "tradeoff": "额外信息需要展开",
+    "behavior": "展示头像缩写和角色，展开或收起协作信息",
+    "parameters": {
+      "头像": "56px"
+    },
+    "source": "O04-profile/component.html",
+    "spec": "O04-profile/spec.md",
+    "preview": "O04-profile/preview.png",
+    "mobilePreview": "O04-profile/mobile.png"
+  }
+]

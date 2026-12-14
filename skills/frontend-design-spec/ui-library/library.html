@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/lgl.svg">
+<title>组件图鉴 · Frontend Design Spec</title>
+<link rel="stylesheet" href="library.css"><link rel="stylesheet" href="compare.css">
+</head><body>
+<header><div class="wrap top">
+<div class="identity"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38">组件图鉴</div>
+<a class="combo" href="workspace.html" target="_blank" rel="noopener">组合样页 ↗</a>
+<a class="legacy" href="../assets/style-library.html#style">工作台风格与行高 ↗</a>
+<button id="basket" class="primary">已选组合 <span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<aside>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="名称、编号或问题" aria-label="搜索所有组件"></label>
+<div class="caption" id="total"></div>
+<select id="familyMenu" aria-label="按分类浏览"></select><nav id="families" aria-label="组件分类"></nav>
+<div class="note"><b>也可以描述困扰</b><button id="example">左边菜单太占地方 ↗</button><p>每类可选一款。组合后复制指令，交给 Skill 新建或修改页面。</p></div>
+</aside>
+<section>
+<div class="heading"><div><h1 id="title"></h1><p><span id="summary" role="status"></span> <a target="_blank" rel="noopener" id="comparison" hidden>对比图 ↗</a></p></div>
+<div class="switch" aria-label="截图尺寸"><button id="desktop" aria-pressed="true">桌面</button><button id="mobile" aria-pressed="false">手机</button></div></div>
+<div id="tools">
+<div class="switch"><button id="still" aria-pressed="true">实图</button><button id="live" aria-pressed="false">交互试用</button></div>
+<button id="share">复制链接</button>
+</div>
+<div id="tray" hidden><div id="tags"></div><button id="clearCompare">清空</button><button class="primary" id="compare">开始对比</button></div>
+<p id="actionStatus" role="status"></p><input hidden readonly id="manual" aria-label="手动复制">
+<div id="interactive" hidden></div>
+<div class="cards" id="grid"></div>
+<a class="small-link" href="../assets/style-library.html#style">查看工作台风格与行高 ↗</a>
+</section>
+</main>
+<template id="card">
+<article>
+<div class="shot"><img alt=""></div>
+<div class="info">
+<div class="line"><h2></h2><button class="pick" aria-pressed="false">＋ 选用</button></div>
+<code></code><p class="scene"></p>
+<details><summary>设计参数与取舍</summary><p class="behavior"></p><p class="cost"></p><p class="params"></p><p class="narrow"></p></details>
+<div class="foot"><a class="source" target="_blank" rel="noopener">运行样件 ↗</a><a class="image" target="_blank" rel="noopener">原图 ↗</a><button class="add" aria-pressed="false">对比</button><button class="single">引用指令</button></div>
+</div>
+</article>
+</template>
+<dialog id="commands" aria-labelledby="heading">
+<div class="line"><h2 id="heading">引用所选样式</h2><button id="close" aria-label="关闭">✕</button></div>
+<div id="picks"></div>
+<div class="switch"><button id="edit" aria-pressed="true">修改页面</button><button id="full" aria-pressed="false">新建页面</button></div>
+<label id="briefLabel">页面或需求（选填）<input id="brief" placeholder="例如，订单管理工作台"></label>
+<textarea readonly id="prompt" aria-label="引用指令" rows="8"></textarea>
+<p id="notice" role="status"></p><div class="line"><button id="clear">清空组合</button><button class="primary" id="copy">复制指令</button></div>
+</dialog>
+<script src="catalog.js"></script><script src="search.js"></script><script src="compare.js"></script><script src="library.js"></script>
+</body></html>

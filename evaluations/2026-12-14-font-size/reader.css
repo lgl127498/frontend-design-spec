@@ -1,0 +1,13 @@
+:root {
+  --reader-ink: #242424;
+  --reader-background: #f8f7f4;
+  --reader-accent: #3d5544;
+  --reader-border: #b8beb7;
+}
+.article-body {
+  color: var(--reader-ink);
+  background: var(--reader-background);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 68ch;
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "NAV-TOPBAR-001",
+    "code": "H01",
+    "name": "下划线导航",
+    "tags": [
+      "横向",
+      "线条",
+      "简洁"
+    ],
+    "scene": "主栏目少且层级平行",
+    "tradeoff": "入口过多会换行",
+    "behavior": "用下划线和文字颜色标明当前栏目，切换时同步内容",
+    "parameters": {
+      "线宽": "3px"
+    },
+    "source": "H01-line/component.html",
+    "spec": "H01-line/spec.md",
+    "preview": "H01-line/preview.png",
+    "mobilePreview": "H01-line/mobile.png"
+  },
+  {
+    "id": "NAV-TOPBAR-002",
+    "code": "H02",
+    "name": "胶囊导航",
+    "tags": [
+      "圆角",
+      "浅色",
+      "分段"
+    ],
+    "scene": "品牌工作室和小型工具站",
+    "tradeoff": "圆角高亮需额外留白",
+    "behavior": "用填色胶囊突出选中项，入口保持等高",
+    "parameters": {
+      "圆角": "24px"
+    },
+    "source": "H02-pill/component.html",
+    "spec": "H02-pill/spec.md",
+    "preview": "H02-pill/preview.png",
+    "mobilePreview": "H02-pill/mobile.png"
+  },
+  {
+    "id": "NAV-TOPBAR-003",
+    "code": "H03",
+    "name": "双层导航",
+    "tags": [
+      "二级",
+      "子菜单",
+      "分层",
+      "二级导航"
+    ],
+    "scene": "需要同时查看模块和子栏目",
+    "tradeoff": "额外占用一行高度",
+    "behavior": "第一行切换模块，第二行独立选择内容范围",
+    "parameters": {
+      "层数": "2"
+    },
+    "source": "H03-stack/component.html",
+    "spec": "H03-stack/spec.md",
+    "preview": "H03-stack/preview.png",
+    "mobilePreview": "H03-stack/mobile.png"
+  },
+  {
+    "id": "NAV-TOPBAR-004",
+    "code": "H04",
+    "name": "更多菜单",
+    "tags": [
+      "收纳",
+      "下拉",
+      "折叠",
+      "更多导航"
+    ],
+    "scene": "常用入口少且有低频功能",
+    "tradeoff": "隐藏项多一步点击",
+    "behavior": "把低频项收在更多按钮内，支持 Escape 收起和焦点返回",
+    "parameters": {
+      "菜单宽": "164px"
+    },
+    "source": "H04-more/component.html",
+    "spec": "H04-more/spec.md",
+    "preview": "H04-more/preview.png",
+    "mobilePreview": "H04-more/mobile.png"
+  }
+]

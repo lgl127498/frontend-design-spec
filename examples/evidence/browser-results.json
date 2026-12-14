@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-11",
+  "method": "Author-run browser validation via browser-client; not independent agent testing",
+  "environment": "ChatGPT in-app browser, local HTTP server, synthetic fixtures",
+  "acceptance": [
+    {
+      "id": "L1",
+      "result": {
+        "errors": 2,
+        "focus": "email"
+      }
+    },
+    {
+      "id": "L2",
+      "result": "show/hide preserves entered value, type toggles"
+    },
+    {
+      "id": "L3",
+      "result": {
+        "busy": "true"
+      }
+    },
+    {
+      "id": "L4",
+      "result": "failed request recovers; second request succeeds and clears password"
+    },
+    {
+      "id": "L5",
+      "result": [
+        {
+          "minControlHeight": 48,
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "minControlHeight": 48,
+          "overflow": false,
+          "width": 390
+        }
+      ]
+    },
+    {
+      "id": "O1",
+      "result": "case-insensitive buyer search returns four orders"
+    },
+    {
+      "id": "O2",
+      "result": "status filter returns four shipped orders"
+    },
+    {
+      "id": "O3",
+      "result": "filter resets stale last page to 1/1; boundaries disabled"
+    },
+    {
+      "id": "O4",
+      "result": "page select=4, paging clears selection; DOM snapshot confirms checked=mixed"
+    },
+    {
+      "id": "O5",
+      "result": "empty state visible, clear restores twelve"
+    },
+    {
+      "id": "O6",
+      "result": [
+        {
+          "grid": "44px 198px",
+          "overflow": false,
+          "width": 320
+        },
+        {
+          "grid": "44px 268px",
+          "overflow": false,
+          "width": 390
+        },
+        {
+          "grid": "48px 291px 291px 100px 100px",
+          "overflow": false,
+          "width": 1280
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "result": {
+        "color": "rgb(18, 102, 91)",
+        "height": 48,
+        "radius": "12px"
+      }
+    },
+    {
+      "id": "S2",
+      "result": "change and revert restores clean disabled state"
+    },
+    {
+      "id": "S3",
+      "result": "busy then recoverable failure; edit kept"
+    },
+    {
+      "id": "S4",
+      "result": "retry updates snapshot; saved feedback and disabled save"
+    },
+    {
+      "id": "S5",
+      "result": "inline confirmation receives focus; continue retains edits"
+    },
+    {
+      "id": "S6",
+      "result": "discard leaves to read-only profile; return restores saved selection"
+    }
+  ],
+  "console": [
+    {
+      "case": "login",
+      "errors": []
+    },
+    {
+      "case": "orders",
+      "errors": []
+    },
+    {
+      "case": "settings",
+      "errors": []
+    }
+  ],
+  "limitations": [
+    "No screen reader or actual soft keyboard test",
+    "No production backend or persistence",
+    "No cross-model or cross-client evaluation",
+    "Native beforeunload not tested"
+  ],
+  "additional": {
+    "loginValidAfterToggle": true,
+    "loginPasswordRequiresReentryAfterSuccess": true,
+    "settingsContinueRetainsEdit": true,
+    "settingsSmall": {
+      "overflow": false,
+      "width": 320
+    }
+  }
+}

@@ -1,0 +1,1020 @@
+{
+  "sidebar": {
+    "desktop": [
+      {
+        "image": "navigation/sidebar/chat-desktop-1.png",
+        "cards": [
+          [
+            "S01"
+          ],
+          [
+            "S02"
+          ],
+          [
+            "S03"
+          ],
+          [
+            "S04"
+          ]
+        ]
+      },
+      {
+        "image": "navigation/sidebar/chat-desktop-2.png",
+        "cards": [
+          [
+            "S05"
+          ],
+          [
+            "S06"
+          ],
+          [
+            "S07"
+          ],
+          [
+            "S08"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/sidebar/chat-mobile-1.png",
+        "cards": [
+          [
+            "S01",
+            "S02",
+            "S04",
+            "S06"
+          ],
+          [
+            "S03"
+          ],
+          [
+            "S05"
+          ]
+        ]
+      },
+      {
+        "image": "navigation/sidebar/chat-mobile-2.png",
+        "cards": [
+          [
+            "S07"
+          ],
+          [
+            "S08"
+          ]
+        ]
+      }
+    ]
+  },
+  "modal": {
+    "desktop": [
+      {
+        "image": "feedback/modal/chat-desktop-1.png",
+        "cards": [
+          [
+            "M01"
+          ],
+          [
+            "M02"
+          ],
+          [
+            "M03"
+          ]
+        ]
+      },
+      {
+        "image": "feedback/modal/chat-desktop-2.png",
+        "cards": [
+          [
+            "M04"
+          ],
+          [
+            "M05"
+          ],
+          [
+            "M06"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "feedback/modal/chat-mobile-1.png",
+        "cards": [
+          [
+            "M01"
+          ],
+          [
+            "M02"
+          ],
+          [
+            "M03"
+          ]
+        ]
+      },
+      {
+        "image": "feedback/modal/chat-mobile-2.png",
+        "cards": [
+          [
+            "M04"
+          ],
+          [
+            "M05"
+          ],
+          [
+            "M06"
+          ]
+        ]
+      }
+    ]
+  },
+  "breadcrumb": {
+    "desktop": [
+      {
+        "image": "navigation/breadcrumb/chat-desktop-1.png",
+        "cards": [
+          [
+            "B01"
+          ],
+          [
+            "B02"
+          ],
+          [
+            "B03"
+          ],
+          [
+            "B04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/breadcrumb/chat-mobile-1.png",
+        "cards": [
+          [
+            "B01"
+          ],
+          [
+            "B02"
+          ],
+          [
+            "B03"
+          ],
+          [
+            "B04"
+          ]
+        ]
+      }
+    ]
+  },
+  "accordion": {
+    "desktop": [
+      {
+        "image": "disclosure/accordion/chat-desktop-1.png",
+        "cards": [
+          [
+            "C01"
+          ],
+          [
+            "C02"
+          ],
+          [
+            "C03"
+          ]
+        ]
+      },
+      {
+        "image": "disclosure/accordion/chat-desktop-2.png",
+        "cards": [
+          [
+            "C04"
+          ],
+          [
+            "C05"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "disclosure/accordion/chat-mobile-1.png",
+        "cards": [
+          [
+            "C01"
+          ],
+          [
+            "C02"
+          ],
+          [
+            "C03"
+          ]
+        ]
+      },
+      {
+        "image": "disclosure/accordion/chat-mobile-2.png",
+        "cards": [
+          [
+            "C04"
+          ],
+          [
+            "C05"
+          ]
+        ]
+      }
+    ]
+  },
+  "tooltip": {
+    "desktop": [
+      {
+        "image": "feedback/tooltip/chat-desktop-1.png",
+        "cards": [
+          [
+            "T01"
+          ],
+          [
+            "T02"
+          ],
+          [
+            "T03"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "feedback/tooltip/chat-mobile-1.png",
+        "cards": [
+          [
+            "T01"
+          ],
+          [
+            "T02"
+          ],
+          [
+            "T03"
+          ]
+        ]
+      }
+    ]
+  },
+  "table": {
+    "desktop": [
+      {
+        "image": "data/table/chat-desktop-1.png",
+        "cards": [
+          [
+            "D01"
+          ],
+          [
+            "D02"
+          ],
+          [
+            "D03"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "data/table/chat-mobile-1.png",
+        "cards": [
+          [
+            "D01"
+          ],
+          [
+            "D02"
+          ],
+          [
+            "D03"
+          ]
+        ]
+      }
+    ]
+  },
+  "filter": {
+    "desktop": [
+      {
+        "image": "forms/filter/chat-desktop-1.png",
+        "cards": [
+          [
+            "F01"
+          ],
+          [
+            "F02"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/filter/chat-mobile-1.png",
+        "cards": [
+          [
+            "F01"
+          ],
+          [
+            "F02"
+          ]
+        ]
+      }
+    ]
+  },
+  "topbar": {
+    "desktop": [
+      {
+        "image": "navigation/topbar/chat-desktop-1.png",
+        "cards": [
+          [
+            "H01"
+          ],
+          [
+            "H02"
+          ],
+          [
+            "H03"
+          ],
+          [
+            "H04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/topbar/chat-mobile-1.png",
+        "cards": [
+          [
+            "H01"
+          ],
+          [
+            "H02"
+          ],
+          [
+            "H03"
+          ],
+          [
+            "H04"
+          ]
+        ]
+      }
+    ]
+  },
+  "bottom": {
+    "desktop": [
+      {
+        "image": "navigation/bottom/chat-desktop-1.png",
+        "cards": [
+          [
+            "N01"
+          ],
+          [
+            "N02"
+          ],
+          [
+            "N03"
+          ],
+          [
+            "N04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/bottom/chat-mobile-1.png",
+        "cards": [
+          [
+            "N01"
+          ],
+          [
+            "N02"
+          ],
+          [
+            "N03"
+          ],
+          [
+            "N04"
+          ]
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "desktop": [
+      {
+        "image": "navigation/tabs/chat-desktop-1.png",
+        "cards": [
+          [
+            "V01"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V03"
+          ],
+          [
+            "V04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/tabs/chat-mobile-1.png",
+        "cards": [
+          [
+            "V01"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V03"
+          ],
+          [
+            "V04"
+          ]
+        ]
+      }
+    ]
+  },
+  "pager": {
+    "desktop": [
+      {
+        "image": "navigation/pager/chat-desktop-1.png",
+        "cards": [
+          [
+            "P01"
+          ],
+          [
+            "P02"
+          ],
+          [
+            "P03"
+          ],
+          [
+            "P04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/pager/chat-mobile-1.png",
+        "cards": [
+          [
+            "P01"
+          ],
+          [
+            "P02"
+          ],
+          [
+            "P03"
+          ],
+          [
+            "P04"
+          ]
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "desktop": [
+      {
+        "image": "navigation/steps/chat-desktop-1.png",
+        "cards": [
+          [
+            "W01"
+          ],
+          [
+            "W02"
+          ],
+          [
+            "W03"
+          ],
+          [
+            "W04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "navigation/steps/chat-mobile-1.png",
+        "cards": [
+          [
+            "W01"
+          ],
+          [
+            "W02"
+          ],
+          [
+            "W03"
+          ],
+          [
+            "W04"
+          ]
+        ]
+      }
+    ]
+  },
+  "button": {
+    "desktop": [
+      {
+        "image": "actions/button/chat-desktop-1.png",
+        "cards": [
+          [
+            "K01"
+          ],
+          [
+            "K02"
+          ],
+          [
+            "K03"
+          ]
+        ]
+      },
+      {
+        "image": "actions/button/chat-desktop-2.png",
+        "cards": [
+          [
+            "K04"
+          ],
+          [
+            "K05"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "actions/button/chat-mobile-1.png",
+        "cards": [
+          [
+            "K01"
+          ],
+          [
+            "K02"
+          ],
+          [
+            "K03"
+          ]
+        ]
+      },
+      {
+        "image": "actions/button/chat-mobile-2.png",
+        "cards": [
+          [
+            "K04"
+          ],
+          [
+            "K05"
+          ]
+        ]
+      }
+    ]
+  },
+  "input": {
+    "desktop": [
+      {
+        "image": "forms/input/chat-desktop-1.png",
+        "cards": [
+          [
+            "I01"
+          ],
+          [
+            "I02"
+          ],
+          [
+            "I03"
+          ],
+          [
+            "I04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/input/chat-mobile-1.png",
+        "cards": [
+          [
+            "I01"
+          ],
+          [
+            "I02"
+          ],
+          [
+            "I03"
+          ],
+          [
+            "I04"
+          ]
+        ]
+      }
+    ]
+  },
+  "choice": {
+    "desktop": [
+      {
+        "image": "forms/choice/chat-desktop-1.png",
+        "cards": [
+          [
+            "R01"
+          ],
+          [
+            "R02"
+          ],
+          [
+            "R03"
+          ],
+          [
+            "R04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/choice/chat-mobile-1.png",
+        "cards": [
+          [
+            "R01"
+          ],
+          [
+            "R02"
+          ],
+          [
+            "R03"
+          ],
+          [
+            "R04"
+          ]
+        ]
+      }
+    ]
+  },
+  "switch": {
+    "desktop": [
+      {
+        "image": "forms/switch/chat-desktop-1.png",
+        "cards": [
+          [
+            "J01"
+          ],
+          [
+            "J02"
+          ],
+          [
+            "J03"
+          ],
+          [
+            "J04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/switch/chat-mobile-1.png",
+        "cards": [
+          [
+            "J01"
+          ],
+          [
+            "J02"
+          ],
+          [
+            "J03"
+          ],
+          [
+            "J04"
+          ]
+        ]
+      }
+    ]
+  },
+  "calendar": {
+    "desktop": [
+      {
+        "image": "forms/calendar/chat-desktop-1.png",
+        "cards": [
+          [
+            "Y01"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/calendar/chat-mobile-1.png",
+        "cards": [
+          [
+            "Y01"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ]
+  },
+  "upload": {
+    "desktop": [
+      {
+        "image": "forms/upload/chat-desktop-1.png",
+        "cards": [
+          [
+            "U01"
+          ],
+          [
+            "U02"
+          ],
+          [
+            "U03"
+          ],
+          [
+            "U04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "forms/upload/chat-mobile-1.png",
+        "cards": [
+          [
+            "U01"
+          ],
+          [
+            "U02"
+          ],
+          [
+            "U03"
+          ],
+          [
+            "U04"
+          ]
+        ]
+      }
+    ]
+  },
+  "notice": {
+    "desktop": [
+      {
+        "image": "feedback/notice/chat-desktop-1.png",
+        "cards": [
+          [
+            "X01"
+          ],
+          [
+            "X02"
+          ],
+          [
+            "X03"
+          ],
+          [
+            "X04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "feedback/notice/chat-mobile-1.png",
+        "cards": [
+          [
+            "X01"
+          ],
+          [
+            "X02"
+          ],
+          [
+            "X03"
+          ],
+          [
+            "X04"
+          ]
+        ]
+      }
+    ]
+  },
+  "empty": {
+    "desktop": [
+      {
+        "image": "feedback/empty/chat-desktop-1.png",
+        "cards": [
+          [
+            "E01"
+          ],
+          [
+            "E02"
+          ],
+          [
+            "E03"
+          ],
+          [
+            "E04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "feedback/empty/chat-mobile-1.png",
+        "cards": [
+          [
+            "E01"
+          ],
+          [
+            "E02"
+          ],
+          [
+            "E03"
+          ],
+          [
+            "E04"
+          ]
+        ]
+      }
+    ]
+  },
+  "loading": {
+    "desktop": [
+      {
+        "image": "feedback/loading/chat-desktop-1.png",
+        "cards": [
+          [
+            "G01"
+          ],
+          [
+            "G02"
+          ],
+          [
+            "G03"
+          ],
+          [
+            "G04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "feedback/loading/chat-mobile-1.png",
+        "cards": [
+          [
+            "G01"
+          ],
+          [
+            "G02"
+          ],
+          [
+            "G03"
+          ],
+          [
+            "G04"
+          ]
+        ]
+      }
+    ]
+  },
+  "card": {
+    "desktop": [
+      {
+        "image": "data/card/chat-desktop-1.png",
+        "cards": [
+          [
+            "O01"
+          ],
+          [
+            "O02"
+          ],
+          [
+            "O03"
+          ],
+          [
+            "O04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "data/card/chat-mobile-1.png",
+        "cards": [
+          [
+            "O01"
+          ],
+          [
+            "O02"
+          ],
+          [
+            "O03"
+          ],
+          [
+            "O04"
+          ]
+        ]
+      }
+    ]
+  },
+  "chart": {
+    "desktop": [
+      {
+        "image": "data/chart/chat-desktop-1.png",
+        "cards": [
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q03"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "data/chart/chat-mobile-1.png",
+        "cards": [
+          [
+            "Q01"
+          ],
+          [
+            "Q02"
+          ],
+          [
+            "Q03"
+          ],
+          [
+            "Q04"
+          ]
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "desktop": [
+      {
+        "image": "data/timeline/chat-desktop-1.png",
+        "cards": [
+          [
+            "Z01"
+          ],
+          [
+            "Z02"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z04"
+          ]
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "image": "data/timeline/chat-mobile-1.png",
+        "cards": [
+          [
+            "Z01"
+          ],
+          [
+            "Z02"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z04"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "FEEDBACK-LOADING-001",
+    "code": "G01",
+    "name": "列表骨架屏",
+    "tags": [
+      "骨架",
+      "占位",
+      "骨架屏",
+      "skeleton"
+    ],
+    "scene": "数据结构已知的加载等待",
+    "tradeoff": "占位需要匹配真实布局",
+    "behavior": "用三行占位模拟加载，完成后替换为同结构内容",
+    "parameters": {
+      "行数": "3"
+    },
+    "source": "G01-skeleton/component.html",
+    "spec": "G01-skeleton/spec.md",
+    "preview": "G01-skeleton/preview.png",
+    "mobilePreview": "G01-skeleton/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-LOADING-002",
+    "code": "G02",
+    "name": "环形等待",
+    "tags": [
+      "旋转",
+      "spinner",
+      "旋转加载"
+    ],
+    "scene": "耗时未知的短暂等待",
+    "tradeoff": "无法表达剩余时间",
+    "behavior": "加载环搭配状态文案，可取消并重新开始",
+    "parameters": {
+      "直径": "48px"
+    },
+    "source": "G02-spin/component.html",
+    "spec": "G02-spin/spec.md",
+    "preview": "G02-spin/preview.png",
+    "mobilePreview": "G02-spin/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-LOADING-003",
+    "code": "G03",
+    "name": "可取消进度条",
+    "tags": [
+      "进度条",
+      "百分比"
+    ],
+    "scene": "已知处理进度的长任务",
+    "tradeoff": "不应编造实际进度",
+    "behavior": "逐步更新模拟进度，取消停止计时，重试从头开始",
+    "parameters": {
+      "高度": "10px"
+    },
+    "source": "G03-progress/component.html",
+    "spec": "G03-progress/spec.md",
+    "preview": "G03-progress/preview.png",
+    "mobilePreview": "G03-progress/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-LOADING-004",
+    "code": "G04",
+    "name": "局部刷新",
+    "tags": [
+      "局部",
+      "刷新"
+    ],
+    "scene": "旧数据仍可参考",
+    "tradeoff": "需要标明数据是否最新",
+    "behavior": "保留旧列表并标明刷新状态，完成后更新显示值",
+    "parameters": {
+      "行数": "3"
+    },
+    "source": "G04-inline/component.html",
+    "spec": "G04-inline/spec.md",
+    "preview": "G04-inline/preview.png",
+    "mobilePreview": "G04-inline/mobile.png"
+  }
+]

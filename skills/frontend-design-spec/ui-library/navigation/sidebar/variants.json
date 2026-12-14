@@ -1,0 +1,198 @@
+[
+  {
+    "id": "NAV-SIDEBAR-001",
+    "code": "S01",
+    "name": "常驻图文栏",
+    "tags": [
+      "常驻",
+      "直观",
+      "新手",
+      "白色",
+      "后台"
+    ],
+    "scene": "常切换模块的管理后台，入口始终可见",
+    "tradeoff": "固定占用正文宽度",
+    "behavior": "图标旁常显文字，突出当前位置，切换时同步主区标题",
+    "parameters": {
+      "width": "200px",
+      "row": "42px"
+    },
+    "source": "S01-fixed/component.html",
+    "spec": "S01-fixed/spec.md",
+    "preview": "S01-fixed/preview.png",
+    "mobilePreview": "S01-fixed/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-002",
+    "code": "S02",
+    "name": "可折叠图标栏",
+    "tags": [
+      "窄图标",
+      "紧凑",
+      "可折叠",
+      "节省空间",
+      "宽表格",
+      "太占地方",
+      "太占空间",
+      "挤",
+      "医院",
+      "医疗管理系统",
+      "数据分析"
+    ],
+    "scene": "表格很宽，仍需快速切换模块",
+    "tradeoff": "收起时图标需要文字提示",
+    "behavior": "默认收起，悬停和键盘聚焦显示名称，展开后保留选中项",
+    "parameters": {
+      "width": "64px",
+      "expanded": "200px"
+    },
+    "source": "S02-rail/component.html",
+    "spec": "S02-rail/spec.md",
+    "preview": "S02-rail/preview.png",
+    "mobilePreview": "S02-rail/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-003",
+    "code": "S03",
+    "name": "分组折叠栏",
+    "tags": [
+      "分组",
+      "多级",
+      "层级",
+      "模块",
+      "企业",
+      "医院",
+      "管理后台"
+    ],
+    "scene": "入口较多，按业务模块归类",
+    "tradeoff": "收起后多一步查找",
+    "behavior": "两组独立展开，切换条目后保留各组状态",
+    "parameters": {
+      "width": "200px",
+      "row": "42px"
+    },
+    "source": "S03-group/component.html",
+    "spec": "S03-group/spec.md",
+    "preview": "S03-group/preview.png",
+    "mobilePreview": "S03-group/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-004",
+    "code": "S04",
+    "name": "按需抽屉",
+    "tags": [
+      "抽屉",
+      "全宽",
+      "手机",
+      "移动端",
+      "太占地方",
+      "太占空间",
+      "遮罩"
+    ],
+    "scene": "阅读或编辑为主，偶尔需要导航",
+    "tradeoff": "每次导航需要先打开",
+    "behavior": "按钮唤起模态抽屉，选中、遮罩或 Escape 关闭，焦点回到菜单按钮",
+    "parameters": {
+      "width": "248px",
+      "max": "86vw"
+    },
+    "source": "S04-drawer/component.html",
+    "spec": "S04-drawer/spec.md",
+    "preview": "S04-drawer/preview.png",
+    "mobilePreview": "S04-drawer/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-005",
+    "code": "S05",
+    "name": "双层侧边栏",
+    "tags": [
+      "双层",
+      "二级",
+      "多层级",
+      "大型",
+      "平台"
+    ],
+    "scene": "不同工作区有独立的二级菜单",
+    "tradeoff": "两列并排需要更多空间",
+    "behavior": "左侧切换工作区，右侧同步显示对应二级入口",
+    "parameters": {
+      "width": "232px",
+      "rail": "56px"
+    },
+    "source": "S05-double/component.html",
+    "spec": "S05-double/spec.md",
+    "preview": "S05-double/preview.png",
+    "mobilePreview": "S05-double/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-006",
+    "code": "S06",
+    "name": "悬浮胶囊栏",
+    "tags": [
+      "悬浮",
+      "胶囊",
+      "圆角",
+      "创意工具",
+      "编辑器",
+      "极简"
+    ],
+    "scene": "画布和创作工具，需要留出边缘空间",
+    "tradeoff": "图标栏适合少量高频入口",
+    "behavior": "独立悬浮图标组，悬停或聚焦补充文字，选中项突出",
+    "parameters": {
+      "width": "64px",
+      "radius": "22px"
+    },
+    "source": "S06-float/component.html",
+    "spec": "S06-float/spec.md",
+    "preview": "S06-float/preview.png",
+    "mobilePreview": "S06-float/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-007",
+    "code": "S07",
+    "name": "文件树导航",
+    "tags": [
+      "树形",
+      "文件夹",
+      "知识库",
+      "层级",
+      "多级",
+      "文档"
+    ],
+    "scene": "项目文档有明确的父子关系",
+    "tradeoff": "深层缩进压缩文字空间",
+    "behavior": "目录按层缩进，各级可独立展开，保留当前项",
+    "parameters": {
+      "width": "216px",
+      "indent": "16px"
+    },
+    "source": "S07-tree/component.html",
+    "spec": "S07-tree/spec.md",
+    "preview": "S07-tree/preview.png",
+    "mobilePreview": "S07-tree/mobile.png"
+  },
+  {
+    "id": "NAV-SIDEBAR-008",
+    "code": "S08",
+    "name": "深色工作区",
+    "tags": [
+      "深色",
+      "深蓝",
+      "暗色",
+      "深浅分区",
+      "工作台"
+    ],
+    "scene": "需要明显分隔导航和内容的工作台",
+    "tradeoff": "深色背景需单独核对文字对比度",
+    "behavior": "常显图文与工作区标记，当前项采用高对比强调色",
+    "parameters": {
+      "width": "200px",
+      "background": "#182338"
+    },
+    "source": "S08-dark/component.html",
+    "spec": "S08-dark/spec.md",
+    "preview": "S08-dark/preview.png",
+    "mobilePreview": "S08-dark/mobile.png"
+  }
+]

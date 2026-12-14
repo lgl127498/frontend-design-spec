@@ -1,0 +1,80 @@
+[
+  {
+    "id": "NAV-TABS-001",
+    "code": "V01",
+    "name": "下划线页签",
+    "tags": [
+      "线条",
+      "极简"
+    ],
+    "scene": "不同任务状态之间切换",
+    "tradeoff": "选中线较细",
+    "behavior": "用下划线标识当前页签，方向键切换内容",
+    "parameters": {
+      "线宽": "3px"
+    },
+    "source": "V01-line/component.html",
+    "spec": "V01-line/spec.md",
+    "preview": "V01-line/preview.png",
+    "mobilePreview": "V01-line/mobile.png"
+  },
+  {
+    "id": "NAV-TABS-002",
+    "code": "V02",
+    "name": "分段控件",
+    "tags": [
+      "分段",
+      "segmented",
+      "segmentedcontrol"
+    ],
+    "scene": "互斥的短标签视图",
+    "tradeoff": "长标签会压缩内容",
+    "behavior": "浅底容器内使用白色选中块，当前面板与页签关联",
+    "parameters": {
+      "内距": "4px"
+    },
+    "source": "V02-segment/component.html",
+    "spec": "V02-segment/spec.md",
+    "preview": "V02-segment/preview.png",
+    "mobilePreview": "V02-segment/mobile.png"
+  },
+  {
+    "id": "NAV-TABS-003",
+    "code": "V03",
+    "name": "计数页签",
+    "tags": [
+      "数量",
+      "徽标",
+      "胶囊"
+    ],
+    "scene": "待处理事项和状态数量",
+    "tradeoff": "计数需要与结果同步",
+    "behavior": "在标签后显示真实数量，选中项使用高对比底色",
+    "parameters": {
+      "圆角": "22px"
+    },
+    "source": "V03-count/component.html",
+    "spec": "V03-count/spec.md",
+    "preview": "V03-count/preview.png",
+    "mobilePreview": "V03-count/mobile.png"
+  },
+  {
+    "id": "NAV-TABS-004",
+    "code": "V04",
+    "name": "纵向页签",
+    "tags": [
+      "竖向",
+      "垂直"
+    ],
+    "scene": "宽屏设置或多栏目工作区",
+    "tradeoff": "小屏需要调整方向",
+    "behavior": "左侧竖排入口配右侧内容区，方向键与布局方向同步",
+    "parameters": {
+      "栏宽": "120px"
+    },
+    "source": "V04-vertical/component.html",
+    "spec": "V04-vertical/spec.md",
+    "preview": "V04-vertical/preview.png",
+    "mobilePreview": "V04-vertical/mobile.png"
+  }
+]

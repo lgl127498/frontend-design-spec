@@ -1,0 +1,65 @@
+[
+  {
+    "id": "FEEDBACK-TOOLTIP-001",
+    "code": "T01",
+    "name": "图标气泡",
+    "tags": [
+      "图标",
+      "深色",
+      "悬停",
+      "工具栏"
+    ],
+    "scene": "给陌生图标补充名称",
+    "tradeoff": "不适合重要警告",
+    "behavior": "图标保留可访问名称，焦点或悬停显示短气泡",
+    "parameters": {
+      "width": "128px"
+    },
+    "source": "T01-label/component.html",
+    "spec": "T01-label/spec.md",
+    "preview": "T01-label/preview.png",
+    "mobilePreview": "T01-label/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-TOOLTIP-002",
+    "code": "T02",
+    "name": "字段说明",
+    "tags": [
+      "字段",
+      "浅色",
+      "表单",
+      "问号"
+    ],
+    "scene": "解释填写规则与用途",
+    "tradeoff": "核心规则仍需常显",
+    "behavior": "标签旁放说明按钮，气泡说明输入示例",
+    "parameters": {
+      "width": "224px"
+    },
+    "source": "T02-field/component.html",
+    "spec": "T02-field/spec.md",
+    "preview": "T02-field/preview.png",
+    "mobilePreview": "T02-field/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-TOOLTIP-003",
+    "code": "T03",
+    "name": "指标释义",
+    "tags": [
+      "指标",
+      "解释",
+      "数据分析",
+      "统计"
+    ],
+    "scene": "解释仪表盘指标的范围",
+    "tradeoff": "详细计算规则需要独立文档",
+    "behavior": "指标旁显示提示，解释统计周期和去重口径",
+    "parameters": {
+      "width": "224px"
+    },
+    "source": "T03-metric/component.html",
+    "spec": "T03-metric/spec.md",
+    "preview": "T03-metric/preview.png",
+    "mobilePreview": "T03-metric/mobile.png"
+  }
+]

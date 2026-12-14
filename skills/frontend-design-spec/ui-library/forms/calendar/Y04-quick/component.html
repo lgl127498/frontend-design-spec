@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMR0wiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxnbC1ncmFkaWVudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIHN0b3AtY29sb3I9IiMzNjc0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM1NDQ4ZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4MjNhZjMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNSIgZmlsbD0idXJsKCNsZ2wtZ3JhZGllbnQpIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik04MSAzNkg2NlE2MiAyOSA1MSAyOVEzMiAyOSAzMiA0OFY2OEg2OFY1OUg0M1YzOEg1NlY0N0g4MVY4MUgxOVY0OFExOSAxNiA1MSAxNlE3NSAxNiA4MSAzNloiLz4KPC9zdmc+">
+<title>FORM-CALENDAR-004 · 快捷日期范围</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--bg:#eff1fc;--ink:#181f3b;--muted:#596382;--line:#e1e5f3;--brand:#5042e2;--tint:#eeecff;--radius:16px;--shadow:0 6px 20px #18305a0a;--sidebar-bg:var(--paper);--sidebar-text:var(--muted);--active:var(--tint);--selected:var(--brand);--row:48px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:22px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:22px;letter-spacing:-.5px}p,small{color:var(--muted)}small{font-size:13px}
+button,input,select{font:inherit;color:inherit}button{border:none;background:transparent;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;min-height:38px}
+button:hover{color:var(--brand);background:var(--tint)}:focus-visible{outline:3px solid #8479fc;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.55}
+input:not([type=checkbox]),select,.btn{min-height:44px;border:1px solid #cad3e3;background:var(--paper);border-radius:10px;padding:8px 14px;min-width:0}
+.btn{font-weight:550}.btn:hover{border-color:var(--brand)}.primary,.primary:hover{color:white;background:var(--brand);border-color:transparent}.primary:hover{filter:brightness(.93)}
+.box{background:var(--paper);padding:24px;width:min(660px,100%);min-width:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.stack{display:grid;gap:16px;min-width:0}
+svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.glyph{display:inline-grid;place-items:center;background:var(--tint);border-radius:11px;width:40px;height:40px;color:var(--brand);flex:none}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:#e6f1ff;color:#2157b6;font-size:13px;white-space:nowrap}
+.wait{background:#fff2d9;color:#8c5707}
+dialog{border:none;color:inherit;background:var(--paper);box-shadow:0 24px 80px #16234424;margin:auto;padding:0;max-height:94dvh;max-width:calc(100% - 28px);border-radius:var(--radius)}
+dialog::backdrop{background:#1624425c}
+.close{width:40px;border-radius:9px;flex:none;color:var(--muted)}
+@media(max-width:560px){body{padding:12px;grid-template-columns:100%}.box{padding:16px}button{min-height:44px}input,select{font-size:16px}h1,h2{font-size:20px}}
+
+
+[hidden]{display:none!important}
+:root{--soft:#f5f6fd;--sea:#127583;--coral:#d8486e}
+.box{width:min(100%,536px);box-shadow:0 10px 32px #334e9d0a}
+h1{font-size:21px}h2{font-size:17px}
+button{border-radius:9px;min-height:44px;padding:6px 10px;font-weight:550}
+input,textarea,select{accent-color:var(--brand);font-size:16px}
+output{color:var(--brand);font-size:14px;overflow-wrap:anywhere}
+output:empty{display:none}
+.wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.line{height:1px;background:var(--line)}
+.label{font-size:13px;color:var(--muted);font-weight:500}
+.soft{padding:14px;background:var(--soft);border-radius:12px;min-width:0}
+.muted{color:var(--muted)}.accent{color:var(--brand)}
+[aria-pressed=true]{color:var(--brand);background:var(--tint)}
+.tile{display:flex;align-items:center;gap:12px;padding:10px 0}
+.tile+.tile{border-top:1px solid var(--line)}
+.tile small{margin-left:auto}
+button:disabled{opacity:.45}
+summary{cursor:pointer;color:var(--brand);padding:8px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:420px){.row{gap:8px}.btn{padding:8px 11px}h1{font-size:19px}}
+
+ .box{width:min(398px,100%);gap:8px;padding:18px}
+ header button{font-size:25px;min-width:44px;line-height:1}
+ #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+ #days small{text-align:center;padding-block:3px}
+ #days button{font-size:14px;min-height:35px;padding:3px 0;font-variant-numeric:tabular-nums}
+ #days button.inside{background:var(--tint);border-radius:0;color:var(--brand)}
+ #days [aria-pressed=true]{background:var(--brand);color:white}
+ [data-variant="3"] #days{grid-template-columns:repeat(3,1fr);gap:8px}
+ [data-variant="4"] #days{grid-template-columns:1fr 1fr;gap:10px;padding:10px 0}
+ [data-variant="3"] #days button,[data-variant="4"] #days button{border:1px solid var(--line);min-height:50px}
+ output{margin-top:5px;background:var(--soft);padding:9px;border-radius:9px;text-align:center}
+ @media(max-width:560px){.box{padding:14px}#days button{min-height:44px}#days{row-gap:2px}}
+ 
+</style></head>
+<body data-ui="FORM-CALENDAR-004">
+<main class="box stack" data-variant="4"><div class="row spread"><h1>统计范围</h1><small>基准日 2026-12-14</small></div>
+ 
+ <section id="days" role="group" aria-label="日期选项"></section><output id="result" aria-live="polite"></output></main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),n=+document.querySelector('main').dataset.variant,days=$('days');
+ const fmt=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(a=>String(a).padStart(2,'0')).join('-');
+ let year=2026,month=11,from=n===2?'2026-12-09':'2026-12-14',to=n===2?'2026-12-16':'',preset=0;
+ function render(){
+  days.replaceChildren();
+  const add=(label,checked,click)=>{
+   const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',checked);
+   b.onclick=()=>{const i=[...days.children].indexOf(b);click();render();days.children[i]?.focus()};
+   days.append(b);return b;
+  };
+  if(n===4){
+   ['近 7 天','近 30 天','本月','上月'].forEach((label,i)=>add(label,i===preset,()=>preset=i));
+   const ref=new Date(2026,11,14);
+   const start=new Date(ref);
+   if(preset<2)start.setDate(start.getDate()-(preset===0?6:29));
+   else start.setDate(1);
+   if(preset===3){start.setMonth(start.getMonth()-1);ref.setDate(0)}
+   from=fmt(start);to=fmt(ref);
+  }else if(n===3){
+   $('month').textContent=year+' 年';
+   for(let i=0;i<12;i++){
+    const date=fmt(new Date(year,i,1));
+    add((i+1)+' 月',date.slice(0,7)===from.slice(0,7),()=>from=date);
+   }
+  }else{
+   $('month').textContent=year+' 年 '+(month+1)+' 月';
+   for(const day of '一二三四五六日'){const el=document.createElement('small');el.textContent=day;days.append(el)}
+   for(let i=1;i<=new Date(year,month+1,0).getDate();i++){
+    const d=new Date(year,month,i),date=fmt(d);
+    const b=add(i,date===from||date===to,()=>{
+     if(n===1||to){from=date;to=''}
+     else [from,to]=[from,date].sort();
+    });
+    if(i===1)b.style.gridColumnStart=(d.getDay()+6)%7+1;
+    b.setAttribute('aria-label',date);
+    if(date>from&&date<to)b.className='inside';
+   }
+  }
+  $('result').textContent=n===3?from.slice(0,7):from+(to?' 至 '+to:n===2?' · 请选择结束日期':'');
+ }
+ if(n!==4)for(const key of ['prev','next'])$(key).onclick=()=>{
+  const step=key==='next'?1:-1;
+  if(n===3)year+=step;
+  else{const d=new Date(year,month+step,1);year=d.getFullYear();month=d.getMonth()}
+  render();
+ };
+ render();
+ })();
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-14",
+  "skillVersion": "0.1.3",
+  "inputSha256": "f134d6247ef2022e7dbce0dcf2ee469a1dc4b7cb138719e126448dbdc6b74dd1",
+  "styleSha256": "3a5eb943ff16bdfd324468caa3aa714e8883092809de57b8b32d928819d0364c",
+  "rawOutputSha256": "609b68d7a4592156c697fa8f83d3377cde255e82c302afb5a9c789688c344c1c",
+  "skillEntrySha256": "0d0f976ce07678f62273bc8c0b00a72c30a6bfaaf58f785a027adc4e0a9460f6",
+  "rawOutputCharacters": 1677,
+  "displayNormalization": "Replace only the original input.md and reader.css:1 temporary absolute links with relative links; raw-output.txt is unedited",
+  "reviewer": "simple_spec_review",
+  "limitations": "One fresh CLI session and one separate reviewer context; not a cross-model comparison; no runtime UI test"
+}

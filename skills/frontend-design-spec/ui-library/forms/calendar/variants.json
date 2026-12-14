@@ -1,0 +1,82 @@
+[
+  {
+    "id": "FORM-CALENDAR-001",
+    "code": "Y01",
+    "name": "单日日历",
+    "tags": [
+      "单日",
+      "日历"
+    ],
+    "scene": "确定交付日期",
+    "tradeoff": "日期格在窄屏较紧凑",
+    "behavior": "切换月份并选择一天，保留上次已选日期",
+    "parameters": {
+      "列数": "7"
+    },
+    "source": "Y01-date/component.html",
+    "spec": "Y01-date/spec.md",
+    "preview": "Y01-date/preview.png",
+    "mobilePreview": "Y01-date/mobile.png"
+  },
+  {
+    "id": "FORM-CALENDAR-002",
+    "code": "Y02",
+    "name": "区间日历",
+    "tags": [
+      "区间",
+      "起止",
+      "日期范围",
+      "daterange"
+    ],
+    "scene": "指定活动和统计起止日",
+    "tradeoff": "需要明确第几次点击",
+    "behavior": "第一下选起点，第二下选终点，逆序时自动排序并高亮区间",
+    "parameters": {
+      "端点": "2"
+    },
+    "source": "Y02-range/component.html",
+    "spec": "Y02-range/spec.md",
+    "preview": "Y02-range/preview.png",
+    "mobilePreview": "Y02-range/mobile.png"
+  },
+  {
+    "id": "FORM-CALENDAR-003",
+    "code": "Y03",
+    "name": "月份选择器",
+    "tags": [
+      "月份",
+      "年月",
+      "月份选择"
+    ],
+    "scene": "月度分析报表",
+    "tradeoff": "无法精确到日",
+    "behavior": "按年翻页，选择月份并高亮年份和月份",
+    "parameters": {
+      "月份": "12"
+    },
+    "source": "Y03-month/component.html",
+    "spec": "Y03-month/spec.md",
+    "preview": "Y03-month/preview.png",
+    "mobilePreview": "Y03-month/mobile.png"
+  },
+  {
+    "id": "FORM-CALENDAR-004",
+    "code": "Y04",
+    "name": "快捷日期范围",
+    "tags": [
+      "最近",
+      "快捷",
+      "近七天"
+    ],
+    "scene": "常见统计时间窗口",
+    "tradeoff": "自定义范围需要额外控件",
+    "behavior": "按演示基准日计算近七天、近三十天、本月或上月的闭区间",
+    "parameters": {
+      "预设": "4"
+    },
+    "source": "Y04-quick/component.html",
+    "spec": "Y04-quick/spec.md",
+    "preview": "Y04-quick/preview.png",
+    "mobilePreview": "Y04-quick/mobile.png"
+  }
+]

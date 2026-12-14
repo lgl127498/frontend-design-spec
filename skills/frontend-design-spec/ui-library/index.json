@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "key": "sidebar",
+      "name": "侧边栏",
+      "aliases": [
+        "sidebar",
+        "侧边菜单栏",
+        "侧边栏菜单",
+        "菜单侧边栏",
+        "侧栏",
+        "左侧菜单",
+        "左侧导航",
+        "侧边导航",
+        "左边菜单",
+        "左侧栏",
+        "side-nav",
+        "侧边菜单",
+        "菜单栏"
+      ],
+      "description": "比较菜单占用的宽度、层级与切换方式。",
+      "variants": "navigation/sidebar/variants.json",
+      "mobile": "560px 及以下改用菜单按钮和抽屉，关闭后焦点回到入口。",
+      "comparison": "navigation/sidebar/compare.png"
+    },
+    {
+      "key": "modal",
+      "name": "弹窗",
+      "aliases": [
+        "modal",
+        "dialog",
+        "弹窗",
+        "对话框",
+        "模态框",
+        "弹出框",
+        "弹层"
+      ],
+      "description": "从简单确认到多步操作，比较空间和操作负担。",
+      "variants": "feedback/modal/variants.json",
+      "mobile": "窄屏限制面板宽度和高度，内容可滚动，保留关闭入口。",
+      "comparison": "feedback/modal/compare.png"
+    },
+    {
+      "key": "breadcrumb",
+      "name": "面包屑",
+      "aliases": [
+        "breadcrumb",
+        "breadcrumbs",
+        "面包屑",
+        "层级路径",
+        "路径导航"
+      ],
+      "description": "比较层级深度、路径压缩与同级跳转。",
+      "variants": "navigation/breadcrumb/variants.json",
+      "mobile": "允许路径换行，保留当前位置全称和可触达的上级。",
+      "comparison": "navigation/breadcrumb/compare.png"
+    },
+    {
+      "key": "accordion",
+      "name": "手风琴",
+      "aliases": [
+        "accordion",
+        "手风琴",
+        "折叠面板",
+        "手风琴菜单",
+        "展开收起",
+        "折叠列表",
+        "FAQ"
+      ],
+      "description": "比较展开规则、层级和内容密度。",
+      "variants": "disclosure/accordion/variants.json",
+      "mobile": "整行可点，标题换行，展开内容沿页面滚动。",
+      "comparison": "disclosure/accordion/compare.png"
+    },
+    {
+      "key": "tooltip",
+      "name": "提示浮层",
+      "aliases": [
+        "tips",
+        "tip",
+        "tooltip",
+        "气泡提示",
+        "提示浮层",
+        "文字提示",
+        "悬停提示",
+        "工具提示"
+      ],
+      "description": "比较图标、字段和指标的补充说明。",
+      "variants": "feedback/tooltip/variants.json",
+      "mobile": "点按或聚焦触发器显示，点空白或 Escape 收起。",
+      "comparison": "feedback/tooltip/compare.png"
+    },
+    {
+      "key": "table",
+      "name": "数据表格",
+      "aliases": [
+        "table",
+        "数据表格",
+        "表格",
+        "数据清单",
+        "明细表"
+      ],
+      "description": "比较行高、对齐和多选操作。",
+      "variants": "data/table/variants.json",
+      "mobile": "表格区域内横向滚动，保留列名、金额和键盘操作。",
+      "comparison": "data/table/compare.png"
+    },
+    {
+      "key": "filter",
+      "name": "筛选栏",
+      "aliases": [
+        "filter",
+        "filters",
+        "筛选",
+        "搜索栏",
+        "筛选区域",
+        "筛选器"
+      ],
+      "description": "比较即时检索与组合查询。",
+      "variants": "forms/filter/variants.json",
+      "mobile": "输入与按钮自动换行，保留清空和恢复路径。",
+      "comparison": "forms/filter/compare.png"
+    },
+    {
+      "key": "topbar",
+      "name": "顶部导航",
+      "aliases": [
+        "顶部菜单",
+        "顶栏导航",
+        "顶栏",
+        "顶部导航栏",
+        "横向菜单",
+        "水平菜单",
+        "横向导航",
+        "水平导航",
+        "navbar",
+        "topbar",
+        "header"
+      ],
+      "description": "比较横向入口的层次、位置和扩展方式。",
+      "mobile": "窄屏保留文字，入口换行或分层，展开菜单可关闭。",
+      "variants": "navigation/topbar/variants.json",
+      "comparison": "navigation/topbar/compare.png"
+    },
+    {
+      "key": "bottom",
+      "name": "底部导航",
+      "aliases": [
+        "底部菜单",
+        "底部导航栏",
+        "底栏导航",
+        "底栏",
+        "底部标签栏",
+        "tabbar",
+        "bottomnav",
+        "bottomnavigation",
+        "底部栏",
+        "底部按钮栏"
+      ],
+      "description": "比较手机主入口、强调操作和选中态。",
+      "mobile": "固定在底部，为内容和安全区预留空间，始终保留可访问名称。",
+      "variants": "navigation/bottom/variants.json",
+      "comparison": "navigation/bottom/compare.png"
+    },
+    {
+      "key": "tabs",
+      "name": "页签",
+      "aliases": [
+        "标签页",
+        "标签栏",
+        "选项卡",
+        "标签切换",
+        "tabs",
+        "tab",
+        "分段控件",
+        "页签切换",
+        "选项页"
+      ],
+      "description": "比较同一位置的多组内容切换。",
+      "mobile": "横排入口保持可点，竖排页签在小屏改为横排。",
+      "variants": "navigation/tabs/variants.json",
+      "comparison": "navigation/tabs/compare.png"
+    },
+    {
+      "key": "pager",
+      "name": "分页",
+      "aliases": [
+        "翻页",
+        "分页器",
+        "pagination",
+        "pager",
+        "加载更多"
+      ],
+      "description": "对比固定页码、逐页浏览和连续追加。",
+      "mobile": "首尾边界禁用无效操作，翻页后读出当前范围。",
+      "variants": "navigation/pager/variants.json",
+      "comparison": "navigation/pager/compare.png"
+    },
+    {
+      "key": "steps",
+      "name": "步骤条",
+      "aliases": [
+        "步骤器",
+        "进度步骤",
+        "stepper",
+        "steps",
+        "流程条"
+      ],
+      "description": "比较多步任务的当前位置和返回方式。",
+      "mobile": "允许退回已完成步骤，当前步骤用文字和进度共同标识。",
+      "variants": "navigation/steps/variants.json",
+      "comparison": "navigation/steps/compare.png"
+    },
+    {
+      "key": "button",
+      "name": "按钮",
+      "aliases": [
+        "操作按钮",
+        "主按钮",
+        "button",
+        "buttons",
+        "按钮组"
+      ],
+      "description": "比较动作优先级、分支操作和等待反馈。",
+      "mobile": "允许按钮组换行，移动端操作高度至少 44px。",
+      "variants": "actions/button/variants.json",
+      "comparison": "actions/button/compare.png"
+    },
+    {
+      "key": "input",
+      "name": "输入框",
+      "aliases": [
+        "文本框",
+        "输入栏",
+        "文本输入",
+        "input",
+        "textarea",
+        "搜索框"
+      ],
+      "description": "比较清空、计数、单位及输入校验。",
+      "mobile": "输入文字至少 16px，错误就近显示并保留用户输入。",
+      "variants": "forms/input/variants.json",
+      "comparison": "forms/input/compare.png"
+    },
+    {
+      "key": "choice",
+      "name": "选择器",
+      "aliases": [
+        "下拉选择",
+        "单选框",
+        "单选",
+        "多选框",
+        "复选框",
+        "多选",
+        "下拉框",
+        "下拉菜单",
+        "select",
+        "radio",
+        "checkbox",
+        "combobox"
+      ],
+      "description": "比较可见选项、搜索和复选反馈。",
+      "mobile": "整行可点，允许键盘选择，当前结果始终可见。",
+      "variants": "forms/choice/variants.json",
+      "comparison": "forms/choice/compare.png"
+    },
+    {
+      "key": "switch",
+      "name": "开关",
+      "aliases": [
+        "切换开关",
+        "开关组",
+        "toggle",
+        "switch",
+        "偏好设置"
+      ],
+      "description": "展示二元设置、主从依赖及保存结果。",
+      "mobile": "点击标签即可切换，开关有明确的开关状态和可访问名称。",
+      "variants": "forms/switch/variants.json",
+      "comparison": "forms/switch/compare.png"
+    },
+    {
+      "key": "calendar",
+      "name": "日期选择",
+      "aliases": [
+        "日期",
+        "日期选择器",
+        "日历",
+        "日期范围",
+        "月份",
+        "calendar",
+        "datepicker"
+      ],
+      "description": "比较单日、时间区间、月份和快捷范围。",
+      "mobile": "日历随屏幕压缩，选中日期以文字复述，可跨月操作。",
+      "variants": "forms/calendar/variants.json",
+      "comparison": "forms/calendar/compare.png"
+    },
+    {
+      "key": "upload",
+      "name": "文件上传",
+      "aliases": [
+        "上传",
+        "上传文件",
+        "附件",
+        "拖拽上传",
+        "图片上传",
+        "upload",
+        "uploader"
+      ],
+      "description": "演示选择、拖放、预览和文件校验，全程保留在本地。",
+      "mobile": "手机支持点击选择，校验失败时可重新选择或移除文件。",
+      "variants": "forms/upload/variants.json",
+      "comparison": "forms/upload/compare.png"
+    },
+    {
+      "key": "notice",
+      "name": "消息提示",
+      "aliases": [
+        "轻提示",
+        "消息条",
+        "通知",
+        "消息通知",
+        "toast",
+        "snackbar",
+        "alert",
+        "横幅",
+        "警告提示",
+        "通知提示"
+      ],
+      "description": "比较短反馈、撤销、常驻告警和通知详情。",
+      "mobile": "不遮挡主要操作，可手动关闭，重要消息不自动消失。",
+      "variants": "feedback/notice/variants.json",
+      "comparison": "feedback/notice/compare.png"
+    },
+    {
+      "key": "empty",
+      "name": "空状态",
+      "aliases": [
+        "空白页",
+        "空页面",
+        "暂无数据",
+        "无结果",
+        "错误页",
+        "缺省页",
+        "empty",
+        "empty state"
+      ],
+      "description": "比较首次进入、无结果、无权限与连接中断。",
+      "mobile": "保留清晰原因和首选恢复操作，避免空白屏幕。",
+      "variants": "feedback/empty/variants.json",
+      "comparison": "feedback/empty/compare.png"
+    },
+    {
+      "key": "loading",
+      "name": "加载状态",
+      "aliases": [
+        "加载",
+        "加载中",
+        "等待状态",
+        "骨架屏",
+        "进度条",
+        "loading",
+        "skeleton",
+        "spinner"
+      ],
+      "description": "比较占位、等待、进度和局部刷新。",
+      "mobile": "提供文字反馈和重试入口，适配减少动态效果偏好。",
+      "variants": "feedback/loading/variants.json",
+      "comparison": "feedback/loading/compare.png"
+    },
+    {
+      "key": "card",
+      "name": "卡片",
+      "aliases": [
+        "卡片列表",
+        "信息卡",
+        "指标卡",
+        "作品卡",
+        "项目卡",
+        "card",
+        "cards"
+      ],
+      "description": "比较媒体封面、进度、统计和人员信息。",
+      "mobile": "卡片内容自适应，主要动作与次要动作分别可触达。",
+      "variants": "data/card/variants.json",
+      "comparison": "data/card/compare.png"
+    },
+    {
+      "key": "chart",
+      "name": "图表",
+      "aliases": [
+        "数据可视化",
+        "数据图表",
+        "折线图",
+        "柱状图",
+        "环形图",
+        "饼图",
+        "条形图",
+        "chart",
+        "charts"
+      ],
+      "description": "比较趋势、实际与目标、占比和排名，支持查阅明细。",
+      "mobile": "窄屏保持文字可读，提供可展开的原始数据。",
+      "variants": "data/chart/variants.json",
+      "comparison": "data/chart/compare.png"
+    },
+    {
+      "key": "timeline",
+      "name": "时间线",
+      "aliases": [
+        "时间轴",
+        "动态记录",
+        "操作日志",
+        "时间线",
+        "timeline",
+        "历程"
+      ],
+      "description": "比较事件记录、状态跟踪、版本变化与日期分组。",
+      "mobile": "压缩时间标签和连接线，展开详情时保持当前顺序。",
+      "variants": "data/timeline/variants.json",
+      "comparison": "data/timeline/compare.png"
+    }
+  ]
+}

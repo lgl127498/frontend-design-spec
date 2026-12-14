@@ -1,0 +1,84 @@
+[
+  {
+    "id": "FEEDBACK-NOTICE-001",
+    "code": "X01",
+    "name": "成功轻提示",
+    "tags": [
+      "toast",
+      "成功",
+      "轻提示"
+    ],
+    "scene": "保存成功后的非阻塞反馈",
+    "tradeoff": "不适合重要错误",
+    "behavior": "显示状态消息，可关闭并再次触发，减少动效时保持静态",
+    "parameters": {
+      "圆角": "24px"
+    },
+    "source": "X01-toast/component.html",
+    "spec": "X01-toast/spec.md",
+    "preview": "X01-toast/preview.png",
+    "mobilePreview": "X01-toast/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-NOTICE-002",
+    "code": "X02",
+    "name": "撤销消息条",
+    "tags": [
+      "snackbar",
+      "撤销",
+      "底部",
+      "消息条"
+    ],
+    "scene": "归档操作后恢复记录",
+    "tradeoff": "需要真实可撤销逻辑",
+    "behavior": "归档后展示撤销入口，点击恢复条目并反馈",
+    "parameters": {
+      "位置": "底部"
+    },
+    "source": "X02-undo/component.html",
+    "spec": "X02-undo/spec.md",
+    "preview": "X02-undo/preview.png",
+    "mobilePreview": "X02-undo/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-NOTICE-003",
+    "code": "X03",
+    "name": "常驻警告条",
+    "tags": [
+      "alert",
+      "警告",
+      "横幅",
+      "警告提示"
+    ],
+    "scene": "网络不可用时提示重试",
+    "tradeoff": "占用常驻页面空间",
+    "behavior": "显式说明保存受阻，点击重试模拟恢复并清除警告",
+    "parameters": {
+      "位置": "内容上方"
+    },
+    "source": "X03-banner/component.html",
+    "spec": "X03-banner/spec.md",
+    "preview": "X03-banner/preview.png",
+    "mobilePreview": "X03-banner/mobile.png"
+  },
+  {
+    "id": "FEEDBACK-NOTICE-004",
+    "code": "X04",
+    "name": "通知卡片",
+    "tags": [
+      "通知",
+      "提醒",
+      "详情"
+    ],
+    "scene": "协作邀请和评论通知",
+    "tradeoff": "密集通知容易遮挡",
+    "behavior": "展示消息来源和摘要，支持标记已读与关闭",
+    "parameters": {
+      "最大宽": "364px"
+    },
+    "source": "X04-panel/component.html",
+    "spec": "X04-panel/spec.md",
+    "preview": "X04-panel/preview.png",
+    "mobilePreview": "X04-panel/mobile.png"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "DATA-TABLE-001",
+    "code": "D01",
+    "name": "标准明细表",
+    "tags": [
+      "标准",
+      "金额",
+      "排序",
+      "清单"
+    ],
+    "scene": "日常浏览和核对记录",
+    "tradeoff": "首屏记录数量一般",
+    "behavior": "按金额升降序排序，金额右对齐，保留状态文字",
+    "parameters": {
+      "row": "54px"
+    },
+    "source": "D01-standard/component.html",
+    "spec": "D01-standard/spec.md",
+    "preview": "D01-standard/preview.png",
+    "mobilePreview": "D01-standard/mobile.png"
+  },
+  {
+    "id": "DATA-TABLE-002",
+    "code": "D02",
+    "name": "紧凑斑马纹",
+    "tags": [
+      "紧凑",
+      "密集",
+      "行高",
+      "斑马纹",
+      "更多行"
+    ],
+    "scene": "连续核对多条金额",
+    "tradeoff": "文字密集时需要清晰分隔",
+    "behavior": "隔行浅底，支持金额排序，保留两位小数",
+    "parameters": {
+      "row": "44px"
+    },
+    "source": "D02-dense/component.html",
+    "spec": "D02-dense/spec.md",
+    "preview": "D02-dense/preview.png",
+    "mobilePreview": "D02-dense/mobile.png"
+  },
+  {
+    "id": "DATA-TABLE-003",
+    "code": "D03",
+    "name": "多选操作表",
+    "tags": [
+      "多选",
+      "批量",
+      "选择",
+      "复选框"
+    ],
+    "scene": "多条记录一起选择和核查",
+    "tradeoff": "需交代选择范围",
+    "behavior": "勾选或全选本页，显示选中数量和半选状态，排序保留选择",
+    "parameters": {
+      "row": "54px"
+    },
+    "source": "D03-bulk/component.html",
+    "spec": "D03-bulk/spec.md",
+    "preview": "D03-bulk/preview.png",
+    "mobilePreview": "D03-bulk/mobile.png"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "scope": "Local isolated-context design specification evaluation; no implementation or production test",
+  "input_sha256": "0407e9a6fa54200b42bcbee0d1ebf1d95a94d4ca6a7e20caa32b69d87b2ce5b2",
+  "baseline_skill_entry_sha256": "dd6b85e3f9f163b377bee3158e820cd2dd14a8cdfe339f51874baa1eecf34ef4",
+  "candidate_skill_entry_sha256": "1ccd794590b4ab444d1048ae34cebb579c3aa4c5d62db293001cf3dd002ffcdf",
+  "baseline_output_sha256": "538e66331c404aeb2285d54e9b302be925f3b4210d80faa7489ad050efd44241",
+  "candidate_output_sha256": "155923ec7c301dd0490a117627241237ad400524b9ad1b06c67a9938779a0d69",
+  "final_skill_entry_sha256": "eadb2277b7e29c6aab69c6575630675cecbac395d0e741d4875b53a60e1a659a",
+  "final_output_sha256": "52f6df5ee67a8193f1d875a59520e7716683470668a745c062a1630f59a9d89a",
+  "rubric_sha256": "e3793395e9d3ccdf66a0848fc8c6df05877cdf9f40ed04e5461cc4a50433b6e4",
+  "reviewed_skill_entry_sha256": "0d0f976ce07678f62273bc8c0b00a72c30a6bfaaf58f785a027adc4e0a9460f6",
+  "reviewed_output_sha256": "40a98f8805993139b12ab40f3273525a048feabd1e571c063055b5a5bf9e1024",
+  "anonymous_mapping": {"A": "candidate", "B": "baseline"},
+  "roles": [
+    {"agent": "blind_design_baseline", "access": "input and frozen original skill only"},
+    {"agent": "blind_review_baseline", "access": "input and original output only"},
+    {"agent": "blind_design_candidate", "access": "same input and patched skill only"},
+    {"agent": "blind_ab_review", "access": "input and anonymous A/B outputs only"},
+    {"agent": "blind_design_final", "access": "same input and second patched skill only"},
+    {"agent": "blind_review_final", "access": "input and third output only"}
+  ],
+  "isolation": "Fresh context forks; same inherited model family, not separate model providers; no filesystem security sandbox enforcing read boundaries",
+  "notes": [
+    "Read restrictions are task instructions with process records, not OS-enforced access controls.",
+    "The coordinator sent both writers reminders to deliver the first version and avoid waiting for non-blocking details; no expected defect or scoring rubric was sent.",
+    "The raw outputs are retained unchanged. No statistical or cross-model improvement claim is made.",
+    "The coordinator corrected the third output in a separate reviewed-output document; the third reviewer rechecked the known defect. That regression review is not a new blind evaluation. Current skill is 0.1.3; no fresh-task cold generation was performed on 0.1.3."
+  ]
+}

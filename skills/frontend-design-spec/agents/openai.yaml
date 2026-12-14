@@ -1,0 +1,7 @@
+interface:
+  display_name: "前端设计规格"
+  short_description: "Compare UI styles, preview designs and guide revisions"
+  icon_small: "./assets/lgl.png"
+  icon_large: "./assets/lgl.svg"
+  brand_color: "#5448F5"
+  default_prompt: "使用 $frontend-design-spec 设计页面，提供可比较的样式、设计修改指引、设计规格和交互预览。"

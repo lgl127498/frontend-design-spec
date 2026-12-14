@@ -1,0 +1,45 @@
+[
+  {
+    "id": "FORM-FILTER-001",
+    "code": "F01",
+    "name": "即时搜索",
+    "tags": [
+      "搜索",
+      "即时",
+      "查询",
+      "清空",
+      "即时筛选"
+    ],
+    "scene": "按名称快速定位记录",
+    "tradeoff": "大数据量需限制请求频率",
+    "behavior": "输入即过滤，忽略首尾空格与大小写，无结果可清空",
+    "parameters": {
+      "height": "44px"
+    },
+    "source": "F01-instant/component.html",
+    "spec": "F01-instant/spec.md",
+    "preview": "F01-instant/preview.png",
+    "mobilePreview": "F01-instant/mobile.png"
+  },
+  {
+    "id": "FORM-FILTER-002",
+    "code": "F02",
+    "name": "组合条件栏",
+    "tags": [
+      "组合",
+      "多条件",
+      "状态",
+      "后台"
+    ],
+    "scene": "先确定多个条件再查询",
+    "tradeoff": "需区分草稿与已应用条件",
+    "behavior": "按名称和状态取交集，提交才生效，重置恢复全部",
+    "parameters": {
+      "height": "44px"
+    },
+    "source": "F02-combined/component.html",
+    "spec": "F02-combined/spec.md",
+    "preview": "F02-combined/preview.png",
+    "mobilePreview": "F02-combined/mobile.png"
+  }
+]

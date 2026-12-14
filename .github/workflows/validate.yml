@@ -1,0 +1,65 @@
+name: Validate and release Skill
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm run validate
+      - run: npm test
+      - run: npm run release:build
+  release:
+    needs: validate
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify release version and packages
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+          test -f "docs/releases/$GITHUB_REF_NAME.md"
+          npm run release:build
+          cd dist
+          sha256sum -c "frontend-design-spec-$GITHUB_REF_NAME-SHA256SUMS.txt"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prefix="dist/frontend-design-spec-$GITHUB_REF_NAME"
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          {
+            echo "下载 **skill.zip** 结尾的安装包，解压后将整个 \`frontend-design-spec/\` 文件夹复制到项目的 \`.agents/skills/\` 或 \`.claude/skills/\`。"
+            echo
+            echo "[安装与调用示例]($base/blob/$GITHUB_REF_NAME/README.md) · [完整发行说明]($base/blob/$GITHUB_REF_NAME/docs/releases/$GITHUB_REF_NAME.md)"
+            echo
+            sed -n '3p' "docs/releases/$GITHUB_REF_NAME.md"
+            echo
+            echo "解压后打开 \`frontend-design-spec/ui-library/library.html\` 即可离线查看样件。源码包和静态站点包分别以 source.zip 和 site.zip 结尾。"
+            echo
+            echo "MIT © linguoliang · [客户端验证范围]($base/blob/$GITHUB_REF_NAME/docs/compatibility.md)"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Frontend Design Spec $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$prefix"-{skill,source,site}.zip "$prefix-SHA256SUMS.txt" "$prefix-manifest.json"

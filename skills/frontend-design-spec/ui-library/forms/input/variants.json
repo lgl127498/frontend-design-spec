@@ -1,0 +1,85 @@
+[
+  {
+    "id": "FORM-INPUT-001",
+    "code": "I01",
+    "name": "即时搜索框",
+    "tags": [
+      "清空",
+      "搜索",
+      "搜索框",
+      "搜索输入框"
+    ],
+    "scene": "本地检索少量项目",
+    "tradeoff": "长列表需控制查询频率",
+    "behavior": "输入时更新匹配结果，清空后恢复列表和焦点",
+    "parameters": {
+      "高度": "46px"
+    },
+    "source": "I01-search/component.html",
+    "spec": "I01-search/spec.md",
+    "preview": "I01-search/preview.png",
+    "mobilePreview": "I01-search/mobile.png"
+  },
+  {
+    "id": "FORM-INPUT-002",
+    "code": "I02",
+    "name": "浮动标签框",
+    "tags": [
+      "浮动标签",
+      "邮箱"
+    ],
+    "scene": "空间有限的个人设置",
+    "tradeoff": "需处理空值和聚焦状态",
+    "behavior": "输入或聚焦后标签上移，提交校验邮箱格式并关联错误提示",
+    "parameters": {
+      "高度": "58px"
+    },
+    "source": "I02-float/component.html",
+    "spec": "I02-float/spec.md",
+    "preview": "I02-float/preview.png",
+    "mobilePreview": "I02-float/mobile.png"
+  },
+  {
+    "id": "FORM-INPUT-003",
+    "code": "I03",
+    "name": "单位输入框",
+    "tags": [
+      "数字",
+      "金额",
+      "前缀",
+      "后缀"
+    ],
+    "scene": "预算和数量录入",
+    "tradeoff": "需要明确精度范围",
+    "behavior": "固定货币前后缀，限制非负金额和两位小数",
+    "parameters": {
+      "小数": "2位"
+    },
+    "source": "I03-unit/component.html",
+    "spec": "I03-unit/spec.md",
+    "preview": "I03-unit/preview.png",
+    "mobilePreview": "I03-unit/mobile.png"
+  },
+  {
+    "id": "FORM-INPUT-004",
+    "code": "I04",
+    "name": "多行计数框",
+    "tags": [
+      "字数",
+      "多行",
+      "描述",
+      "textarea",
+      "多行输入"
+    ],
+    "scene": "项目简介和反馈",
+    "tradeoff": "字数上限要提前可见",
+    "behavior": "多行输入显示已用字符，限制长度并拒绝空白提交",
+    "parameters": {
+      "上限": "80字符"
+    },
+    "source": "I04-text/component.html",
+    "spec": "I04-text/spec.md",
+    "preview": "I04-text/preview.png",
+    "mobilePreview": "I04-text/mobile.png"
+  }
+]

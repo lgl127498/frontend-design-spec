@@ -1,0 +1,11 @@
+:root {
+  --brand: #12665b;
+  --ink: #193b36;
+  --surface: #ffffff;
+  --canvas: #f0f7f5;
+  --border: #a9c8c1;
+  --danger: #a32936;
+  --radius: 12px;
+  --control-height: 48px;
+  --space: 8px;
+}

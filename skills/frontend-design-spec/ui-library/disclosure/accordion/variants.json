@@ -1,0 +1,111 @@
+[
+  {
+    "id": "DISCLOSURE-ACCORDION-001",
+    "code": "C01",
+    "name": "单开分隔线",
+    "tags": [
+      "单开",
+      "互斥",
+      "极简",
+      "FAQ",
+      "常见问题"
+    ],
+    "scene": "一次只需阅读一条回答",
+    "tradeoff": "跨项比对需要来回展开",
+    "behavior": "默认打开首项，新展开时关闭其他项，可全部收起",
+    "parameters": {
+      "row": "52px"
+    },
+    "source": "C01-single/component.html",
+    "spec": "C01-single/spec.md",
+    "preview": "C01-single/preview.png",
+    "mobilePreview": "C01-single/mobile.png"
+  },
+  {
+    "id": "DISCLOSURE-ACCORDION-002",
+    "code": "C02",
+    "name": "多开卡片",
+    "tags": [
+      "卡片",
+      "多开",
+      "圆角",
+      "同时",
+      "对照"
+    ],
+    "scene": "同时对照多个问题的答案",
+    "tradeoff": "展开后页面可能较长",
+    "behavior": "默认展示两项，各项独立开合",
+    "parameters": {
+      "row": "52px",
+      "gap": "10px"
+    },
+    "source": "C02-cards/component.html",
+    "spec": "C02-cards/spec.md",
+    "preview": "C02-cards/preview.png",
+    "mobilePreview": "C02-cards/mobile.png"
+  },
+  {
+    "id": "DISCLOSURE-ACCORDION-003",
+    "code": "C03",
+    "name": "编号步骤",
+    "tags": [
+      "编号",
+      "步骤",
+      "流程",
+      "帮助"
+    ],
+    "scene": "按顺序查看操作指引",
+    "tradeoff": "编号容易被理解为强制顺序",
+    "behavior": "编号不随开合改变，可跳到任一步骤",
+    "parameters": {
+      "row": "52px"
+    },
+    "source": "C03-steps/component.html",
+    "spec": "C03-steps/spec.md",
+    "preview": "C03-steps/preview.png",
+    "mobilePreview": "C03-steps/mobile.png"
+  },
+  {
+    "id": "DISCLOSURE-ACCORDION-004",
+    "code": "C04",
+    "name": "嵌套目录",
+    "tags": [
+      "层级",
+      "嵌套",
+      "多级",
+      "子项"
+    ],
+    "scene": "主题下还有更细的问题",
+    "tradeoff": "需要多一次展开",
+    "behavior": "父子按钮独立，收起父级时保留子项状态",
+    "parameters": {
+      "row": "52px",
+      "indent": "16px"
+    },
+    "source": "C04-nested/component.html",
+    "spec": "C04-nested/spec.md",
+    "preview": "C04-nested/preview.png",
+    "mobilePreview": "C04-nested/mobile.png"
+  },
+  {
+    "id": "DISCLOSURE-ACCORDION-005",
+    "code": "C05",
+    "name": "摘要提示",
+    "tags": [
+      "摘要",
+      "标签",
+      "状态",
+      "设置"
+    ],
+    "scene": "先看摘要再决定是否展开",
+    "tradeoff": "窄屏需为摘要留空间",
+    "behavior": "收起时仍显示当前设置值，展开后显示完整说明",
+    "parameters": {
+      "row": "52px"
+    },
+    "source": "C05-summary/component.html",
+    "spec": "C05-summary/spec.md",
+    "preview": "C05-summary/preview.png",
+    "mobilePreview": "C05-summary/mobile.png"
+  }
+]

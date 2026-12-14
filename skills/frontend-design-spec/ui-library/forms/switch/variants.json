@@ -1,0 +1,81 @@
+[
+  {
+    "id": "FORM-SWITCH-001",
+    "code": "J01",
+    "name": "设置开关组",
+    "tags": [
+      "偏好",
+      "独立"
+    ],
+    "scene": "多项独立通知偏好",
+    "tradeoff": "每项需要清楚的含义",
+    "behavior": "每个开关独立控制一种偏好并实时汇总",
+    "parameters": {
+      "轨道宽": "44px"
+    },
+    "source": "J01-basic/component.html",
+    "spec": "J01-basic/spec.md",
+    "preview": "J01-basic/preview.png",
+    "mobilePreview": "J01-basic/mobile.png"
+  },
+  {
+    "id": "FORM-SWITCH-002",
+    "code": "J02",
+    "name": "主从开关",
+    "tags": [
+      "联动",
+      "禁用"
+    ],
+    "scene": "统一启用或暂停多类通知",
+    "tradeoff": "关闭时需解释从属状态",
+    "behavior": "关闭总开关时禁用子项，重新开启恢复之前选择",
+    "parameters": {
+      "子项": "2"
+    },
+    "source": "J02-master/component.html",
+    "spec": "J02-master/spec.md",
+    "preview": "J02-master/preview.png",
+    "mobilePreview": "J02-master/mobile.png"
+  },
+  {
+    "id": "FORM-SWITCH-003",
+    "code": "J03",
+    "name": "文字开关",
+    "tags": [
+      "状态",
+      "文字",
+      "明确"
+    ],
+    "scene": "需要显式开关文字的设置",
+    "tradeoff": "占用横向空间",
+    "behavior": "同时显示文字与滑块，切换更新当前状态说明",
+    "parameters": {
+      "轨道宽": "68px"
+    },
+    "source": "J03-binary/component.html",
+    "spec": "J03-binary/spec.md",
+    "preview": "J03-binary/preview.png",
+    "mobilePreview": "J03-binary/mobile.png"
+  },
+  {
+    "id": "FORM-SWITCH-004",
+    "code": "J04",
+    "name": "异步开关",
+    "tags": [
+      "失败",
+      "回滚",
+      "重试",
+      "开关回滚"
+    ],
+    "scene": "需要远端保存的设置",
+    "tradeoff": "必须告知保存失败",
+    "behavior": "切换后锁定并模拟保存，首次失败恢复原值，重试后成功",
+    "parameters": {
+      "等待": "700ms"
+    },
+    "source": "J04-async/component.html",
+    "spec": "J04-async/spec.md",
+    "preview": "J04-async/preview.png",
+    "mobilePreview": "J04-async/mobile.png"
+  }
+]

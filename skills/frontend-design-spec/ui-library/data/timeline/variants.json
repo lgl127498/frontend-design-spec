@@ -1,0 +1,79 @@
+[
+  {
+    "id": "DATA-TIMELINE-001",
+    "code": "Z01",
+    "name": "事件时间轴",
+    "tags": [
+      "操作日志",
+      "事件"
+    ],
+    "scene": "查看项目历史操作",
+    "tradeoff": "长记录需要筛选",
+    "behavior": "按时间展示操作者和事件，支持正序和倒序",
+    "parameters": {
+      "节点": "3"
+    },
+    "source": "Z01-line/component.html",
+    "spec": "Z01-line/spec.md",
+    "preview": "Z01-line/preview.png",
+    "mobilePreview": "Z01-line/mobile.png"
+  },
+  {
+    "id": "DATA-TIMELINE-002",
+    "code": "Z02",
+    "name": "交付追踪",
+    "tags": [
+      "状态",
+      "物流",
+      "进度"
+    ],
+    "scene": "追踪当前处理环节",
+    "tradeoff": "已完成和未来节点需区分",
+    "behavior": "区分已完成、当前和等待状态，推进时更新当前位置",
+    "parameters": {
+      "节点": "3"
+    },
+    "source": "Z02-status/component.html",
+    "spec": "Z02-status/spec.md",
+    "preview": "Z02-status/preview.png",
+    "mobilePreview": "Z02-status/mobile.png"
+  },
+  {
+    "id": "DATA-TIMELINE-003",
+    "code": "Z03",
+    "name": "版本历史",
+    "tags": [
+      "版本",
+      "变更"
+    ],
+    "scene": "查看设计稿改动",
+    "tradeoff": "详情较长需要折叠",
+    "behavior": "展示版本号与说明，点击展开本次改动",
+    "parameters": {
+      "版本": "3"
+    },
+    "source": "Z03-version/component.html",
+    "spec": "Z03-version/spec.md",
+    "preview": "Z03-version/preview.png",
+    "mobilePreview": "Z03-version/mobile.png"
+  },
+  {
+    "id": "DATA-TIMELINE-004",
+    "code": "Z04",
+    "name": "按日分组",
+    "tags": [
+      "分组",
+      "动态"
+    ],
+    "scene": "多天协作动态",
+    "tradeoff": "折叠时要保留事件数",
+    "behavior": "按日期分段展示事件，独立收起和展开日期组",
+    "parameters": {
+      "日期组": "2"
+    },
+    "source": "Z04-group/component.html",
+    "spec": "Z04-group/spec.md",
+    "preview": "Z04-group/preview.png",
+    "mobilePreview": "Z04-group/mobile.png"
+  }
+]

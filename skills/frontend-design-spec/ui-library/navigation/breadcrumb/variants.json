@@ -1,0 +1,87 @@
+[
+  {
+    "id": "NAV-BREADCRUMB-001",
+    "code": "B01",
+    "name": "斜线层级",
+    "tags": [
+      "斜线",
+      "简约",
+      "极简",
+      "路径"
+    ],
+    "scene": "层级少、希望弱化辅助导航",
+    "tradeoff": "深层路径占宽",
+    "behavior": "斜线分隔，上级可返回，末项标记当前页",
+    "parameters": {
+      "gap": "10px"
+    },
+    "source": "B01-slash/component.html",
+    "spec": "B01-slash/spec.md",
+    "preview": "B01-slash/preview.png",
+    "mobilePreview": "B01-slash/mobile.png"
+  },
+  {
+    "id": "NAV-BREADCRUMB-002",
+    "code": "B02",
+    "name": "图标箭头",
+    "tags": [
+      "图标",
+      "首页",
+      "箭头",
+      "文件"
+    ],
+    "scene": "需要快速区分根目录和文件夹",
+    "tradeoff": "图标会增加宽度",
+    "behavior": "用首页和文件夹图标区分层级，箭头表明方向",
+    "parameters": {
+      "gap": "10px"
+    },
+    "source": "B02-icon/component.html",
+    "spec": "B02-icon/spec.md",
+    "preview": "B02-icon/preview.png",
+    "mobilePreview": "B02-icon/mobile.png"
+  },
+  {
+    "id": "NAV-BREADCRUMB-003",
+    "code": "B03",
+    "name": "折叠长路径",
+    "tags": [
+      "省略",
+      "折叠",
+      "长路径",
+      "太长",
+      "深层"
+    ],
+    "scene": "目录过深，保留首尾减少占宽",
+    "tradeoff": "中间层级需展开查看",
+    "behavior": "省略按钮展开隐藏祖先，支持键盘选择和 Escape 收起",
+    "parameters": {
+      "gap": "10px"
+    },
+    "source": "B03-compact/component.html",
+    "spec": "B03-compact/spec.md",
+    "preview": "B03-compact/preview.png",
+    "mobilePreview": "B03-compact/mobile.png"
+  },
+  {
+    "id": "NAV-BREADCRUMB-004",
+    "code": "B04",
+    "name": "同级切换",
+    "tags": [
+      "下拉",
+      "切换",
+      "同级",
+      "项目"
+    ],
+    "scene": "经常在同层项目间比较",
+    "tradeoff": "需要明确列出当前项",
+    "behavior": "末项菜单切换同级对象，更新路径和标题",
+    "parameters": {
+      "gap": "10px"
+    },
+    "source": "B04-switch/component.html",
+    "spec": "B04-switch/spec.md",
+    "preview": "B04-switch/preview.png",
+    "mobilePreview": "B04-switch/mobile.png"
+  }
+]

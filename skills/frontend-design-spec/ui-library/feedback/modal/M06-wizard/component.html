@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMR0wiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxnbC1ncmFkaWVudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIHN0b3AtY29sb3I9IiMzNjc0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM1NDQ4ZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4MjNhZjMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNSIgZmlsbD0idXJsKCNsZ2wtZ3JhZGllbnQpIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik04MSAzNkg2NlE2MiAyOSA1MSAyOVEzMiAyOSAzMiA0OFY2OEg2OFY1OUg0M1YzOEg1NlY0N0g4MVY4MUgxOVY0OFExOSAxNiA1MSAxNlE3NSAxNiA4MSAzNloiLz4KPC9zdmc+">
+<title>FEEDBACK-MODAL-006 · 分步向导</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--bg:#eff1fc;--ink:#181f3b;--muted:#596382;--line:#e1e5f3;--brand:#5042e2;--tint:#eeecff;--radius:16px;--shadow:0 6px 20px #18305a0a;--sidebar-bg:var(--paper);--sidebar-text:var(--muted);--active:var(--tint);--selected:var(--brand);--row:48px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:22px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:22px;letter-spacing:-.5px}p,small{color:var(--muted)}small{font-size:13px}
+button,input,select{font:inherit;color:inherit}button{border:none;background:transparent;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;min-height:38px}
+button:hover{color:var(--brand);background:var(--tint)}:focus-visible{outline:3px solid #8479fc;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.55}
+input:not([type=checkbox]),select,.btn{min-height:44px;border:1px solid #cad3e3;background:var(--paper);border-radius:10px;padding:8px 14px;min-width:0}
+.btn{font-weight:550}.btn:hover{border-color:var(--brand)}.primary,.primary:hover{color:white;background:var(--brand);border-color:transparent}.primary:hover{filter:brightness(.93)}
+.box{background:var(--paper);padding:24px;width:min(660px,100%);min-width:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.stack{display:grid;gap:16px;min-width:0}
+svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.glyph{display:inline-grid;place-items:center;background:var(--tint);border-radius:11px;width:40px;height:40px;color:var(--brand);flex:none}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:#e6f1ff;color:#2157b6;font-size:13px;white-space:nowrap}
+.wait{background:#fff2d9;color:#8c5707}
+dialog{border:none;color:inherit;background:var(--paper);box-shadow:0 24px 80px #16234424;margin:auto;padding:0;max-height:94dvh;max-width:calc(100% - 28px);border-radius:var(--radius)}
+dialog::backdrop{background:#1624425c}
+.close{width:40px;border-radius:9px;flex:none;color:var(--muted)}
+@media(max-width:560px){body{padding:12px;grid-template-columns:100%}.box{padding:16px}button{min-height:44px}input,select{font-size:16px}h1,h2{font-size:20px}}
+
+
+dialog{width:460px;--accent:var(--brand)}
+form{padding:24px;gap:18px}label{font-weight:550}label input,label select{display:block;width:100%;margin-top:7px;font-weight:400}
+footer{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px}
+[hidden]{display:none!important}form .row:first-child{justify-content:space-between}
+#review:before{display:block;content:"2 / 2　核对设置";color:var(--ink);margin-bottom:10px;font-weight:650}
+.format{justify-content:start;min-height:44px;border-bottom:1px solid var(--line);gap:14px}
+.format svg:last-child{margin-left:auto}
+progress{width:100%;accent-color:var(--brand)}
+output{color:var(--brand);overflow-wrap:anywhere}
+
+
+
+@media(max-width:560px){form{padding:18px;gap:14px}}
+
+</style></head>
+<body data-ui="FEEDBACK-MODAL-006">
+<main class="box stack"><p>视觉工作室 / 项目管理</p><div class="row spread"><h1>春季企划</h1><button class="btn primary" id="open">使用模板</button></div><output></output></main>
+<dialog aria-labelledby="title"><form class="stack" data-result="已按模板创建"><div class="row"><span class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></span><button type="button" aria-label="关闭" class="close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div><h2 id="title">创建项目</h2><label id="step">1 / 2　选择项目模板<select name="template"><option>品牌策划</option><option>内容制作</option></select></label><p id="review" hidden></p>
+<footer><button type="button" class="btn">取消</button><button id="back" type="button" class="btn" hidden>上一步</button><button type="submit" class="btn primary">下一步</button></footer></form></dialog>
+<script>
+(function wireModal(){
+ const dialog=document.querySelector('dialog'),open=document.querySelector('#open'),form=document.querySelector('form');
+ const field=form.querySelector('input'),error=document.querySelector('#error');
+ const step=document.querySelector('#step'),review=document.querySelector('#review');
+ const submit=form.querySelector('[type=submit]');
+ function stage(second){
+  step.hidden=second;review.hidden=!second;
+  submit.textContent=second?'确认创建':'下一步';
+  document.getElementById('back').hidden=!second;
+  if(second)review.textContent='将使用「'+form.elements.template.value+'」创建项目。';
+  (second?submit:form.elements.template).focus();
+ }
+ open.onclick=()=>{
+  document.querySelector('output').textContent='';
+  dialog.showModal();
+  if(step)stage(false);
+ };
+ dialog.onclose=()=>open.focus();
+ const cancel=()=>dialog.close();
+ dialog.querySelectorAll('[type=button]').forEach(b=>b.onclick=cancel);
+ if(step)document.querySelector('#back').onclick=()=>stage(false);
+ if(field)field.oninput=()=>{error.hidden=true;field.removeAttribute('aria-invalid')};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(field&&(!field.value.trim()||(field.name==='remove'&&field.value.trim()!=='春季企划'))){
+   error.hidden=false;field.setAttribute('aria-invalid','true');field.focus();return;
+  }
+  if(step&&review.hidden){stage(true);return}
+  document.querySelector('output').textContent='演示结果 · '+(e.submitter.value||form.dataset.result)+(field?.name==='title'?'「'+field.value.trim()+'」':'');
+  dialog.close();form.reset();
+ };
+ open.focus();open.click();
+})();
+</script></body></html>

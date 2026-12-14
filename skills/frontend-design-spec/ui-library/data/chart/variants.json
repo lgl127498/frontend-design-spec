@@ -1,0 +1,85 @@
+[
+  {
+    "id": "DATA-CHART-001",
+    "code": "Q01",
+    "name": "趋势折线图",
+    "tags": [
+      "折线图",
+      "趋势",
+      "linechart"
+    ],
+    "scene": "观察连续月份变化",
+    "tradeoff": "不适合展示占比",
+    "behavior": "按月绘制折线和数据点，切换年份并同步摘要和数据表",
+    "parameters": {
+      "月份": "6"
+    },
+    "source": "Q01-line/component.html",
+    "spec": "Q01-line/spec.md",
+    "preview": "Q01-line/preview.png",
+    "mobilePreview": "Q01-line/mobile.png"
+  },
+  {
+    "id": "DATA-CHART-002",
+    "code": "Q02",
+    "name": "分组柱状图",
+    "tags": [
+      "柱状图",
+      "分组",
+      "对比",
+      "barchart"
+    ],
+    "scene": "比较计划与交付",
+    "tradeoff": "分组太多会拥挤",
+    "behavior": "并列实际与目标柱，零基线，图例与明细同步",
+    "parameters": {
+      "系列": "2"
+    },
+    "source": "Q02-bar/component.html",
+    "spec": "Q02-bar/spec.md",
+    "preview": "Q02-bar/preview.png",
+    "mobilePreview": "Q02-bar/mobile.png"
+  },
+  {
+    "id": "DATA-CHART-003",
+    "code": "Q03",
+    "name": "占比环形图",
+    "tags": [
+      "饼图",
+      "环形图",
+      "份额",
+      "donutchart"
+    ],
+    "scene": "展示类别构成",
+    "tradeoff": "接近的比例难区分",
+    "behavior": "环中心展示总数，图例同时标明类别、数量和占比",
+    "parameters": {
+      "类别": "4"
+    },
+    "source": "Q03-ring/component.html",
+    "spec": "Q03-ring/spec.md",
+    "preview": "Q03-ring/preview.png",
+    "mobilePreview": "Q03-ring/mobile.png"
+  },
+  {
+    "id": "DATA-CHART-004",
+    "code": "Q04",
+    "name": "横向排名图",
+    "tags": [
+      "条形图",
+      "排名",
+      "横向",
+      "条形排名"
+    ],
+    "scene": "比较不同类别的规模",
+    "tradeoff": "排序可能打乱原有次序",
+    "behavior": "按数量降序排列横向条，显示类别和准确数值",
+    "parameters": {
+      "类别": "4"
+    },
+    "source": "Q04-rank/component.html",
+    "spec": "Q04-rank/spec.md",
+    "preview": "Q04-rank/preview.png",
+    "mobilePreview": "Q04-rank/mobile.png"
+  }
+]

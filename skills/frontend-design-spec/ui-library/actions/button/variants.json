@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ACTION-BUTTON-001",
+    "code": "K01",
+    "name": "主次按钮",
+    "tags": [
+      "主要",
+      "次要",
+      "取消",
+      "保存"
+    ],
+    "scene": "表单提交及取消",
+    "tradeoff": "主动作过多会分散注意力",
+    "behavior": "实心主按钮配描边取消按钮，明确反馈本次操作",
+    "parameters": {
+      "高度": "44px"
+    },
+    "source": "K01-pair/component.html",
+    "spec": "K01-pair/spec.md",
+    "preview": "K01-pair/preview.png",
+    "mobilePreview": "K01-pair/mobile.png"
+  },
+  {
+    "id": "ACTION-BUTTON-002",
+    "code": "K02",
+    "name": "分裂按钮",
+    "tags": [
+      "下拉",
+      "拆分",
+      "分割",
+      "分割按钮"
+    ],
+    "scene": "常用导出格式与其他选项",
+    "tradeoff": "下拉入口需要清晰标记",
+    "behavior": "主按钮执行默认动作，箭头展开其他格式，Escape 收起",
+    "parameters": {
+      "箭头宽": "44px"
+    },
+    "source": "K02-split/component.html",
+    "spec": "K02-split/spec.md",
+    "preview": "K02-split/preview.png",
+    "mobilePreview": "K02-split/mobile.png"
+  },
+  {
+    "id": "ACTION-BUTTON-003",
+    "code": "K03",
+    "name": "图标工具组",
+    "tags": [
+      "工具栏",
+      "图标",
+      "toggle"
+    ],
+    "scene": "高频编辑动作",
+    "tradeoff": "图标含义可能不清",
+    "behavior": "为收藏、固定和归档提供可切换的图标与名称，暴露按压状态",
+    "parameters": {
+      "间距": "8px"
+    },
+    "source": "K03-icon/component.html",
+    "spec": "K03-icon/spec.md",
+    "preview": "K03-icon/preview.png",
+    "mobilePreview": "K03-icon/mobile.png"
+  },
+  {
+    "id": "ACTION-BUTTON-004",
+    "code": "K04",
+    "name": "通栏操作",
+    "tags": [
+      "全宽",
+      "移动端",
+      "胶囊"
+    ],
+    "scene": "移动端单一主要动作",
+    "tradeoff": "不利于并列多个操作",
+    "behavior": "单一通栏按钮展示动作和方向图标，执行后允许撤回",
+    "parameters": {
+      "圆角": "24px"
+    },
+    "source": "K04-wide/component.html",
+    "spec": "K04-wide/spec.md",
+    "preview": "K04-wide/preview.png",
+    "mobilePreview": "K04-wide/mobile.png"
+  },
+  {
+    "id": "ACTION-BUTTON-005",
+    "code": "K05",
+    "name": "加载按钮",
+    "tags": [
+      "异步",
+      "等待",
+      "loading"
+    ],
+    "scene": "需要等待结果的提交操作",
+    "tradeoff": "必须处理等待和失败",
+    "behavior": "处理中禁用重复提交，模拟失败后保留内容并提供重试，成功后读出结果",
+    "parameters": {
+      "等待": "800ms"
+    },
+    "source": "K05-busy/component.html",
+    "spec": "K05-busy/spec.md",
+    "preview": "K05-busy/preview.png",
+    "mobilePreview": "K05-busy/mobile.png"
+  }
+]
