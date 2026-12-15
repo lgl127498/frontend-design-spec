@@ -37,4 +37,4 @@ node scripts/export-preview.mjs selected-styles.html S02 S04 --mobile
 - 默认 JSON 的 display 提供建议通道、可用顺序、图片及编号、设备、图鉴定位和 previewArgs。未提供能力时 auto 只是待选择的候选顺序。参数 --caps 只填明确可用的通道，text 总是保留。--reply 输出 Markdown 草稿，未声明能力时只给文字。附件或交互仍由宿主真正创建和交付。
 - 默认桌面，手机相关问题可自动匹配设备。明确设备时用 --device=desktop 或 --device=mobile。单款原图用 preview 或 mobilePreview。无脚本时查看[对话合图索引](../ui-library/sheets.json)，按分类和设备读取，cards 的每个内层数组对应一个画面。
 - 只有需要交互交付时才导出 HTML。把用户要求的目标或可交付的临时附件路径放在首个参数，后面传 previewArgs。仅使用有效内置编号。导出器拒绝覆盖已有文件。无 Node 时可使用[本地图鉴](../ui-library/library.html)的交互试用、单款源文件或可用媒体。
-- 网站由维护者确认后通过 FDS_GALLERY_BASE 或 --site 指定 HTTPS 根地址，包含项目子路径，末尾不含 gallery。脚本只拼接地址，不访问网站。没有地址时不输出在线通道。
+- 声明 `--caps=link` 时默认使用[公开图鉴](https://lgl127498.github.io/frontend-design-spec/gallery/)。需要交互时加 `--live`，例如[对比 M04 和 M05 手机效果](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1)。自托管可用 FDS_GALLERY_BASE 或 --site 指定 HTTPS 根地址，末尾不含 gallery。脚本只拼接地址，不访问网站。离线或私有任务加 `--offline` 禁用全部在线链接。

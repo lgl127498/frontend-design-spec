@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. 支持前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Frontend Design Spec
@@ -32,7 +32,7 @@ Use the requested location or local project convention, otherwise `design-specs/
 
 ## Resolve component references
 
-For styles, named UI patterns, or IDs in a new page or edit, use [the UI index workflow](references/ui-index.md). Resolve full IDs, short codes and aliases from [the small index](ui-library/index.json). For local interactive comparisons, use a standalone exported HTML file without URL parameters. For ordinary local gallery links use the plain file path with search instructions. For a family request, prefer the device-specific chat sheets in display.images. For a single ID, use its full-size screenshot. Use only confirmed host features for inline images, actual attachments, HTML previews, accessible links or text. Never expose local paths in remote chats or invent a deployment URL. For selected components, inspect the matching specification and HTML before adapting the structure and behavior to the project. Preserve the project's design tokens and data. Record the exact IDs and local overrides. Never silently substitute an unknown ID. Avoid reading the entire gallery or image bytes as text.
+For styles, named UI patterns, or IDs in a new page or edit, use [the UI index workflow](references/ui-index.md). Resolve full IDs, short codes and aliases from [the small index](ui-library/index.json). For local interactive comparisons, use a standalone exported HTML file without URL parameters. For ordinary local gallery links use the plain file path with search instructions. For a family request, prefer the device-specific chat sheets in display.images. For a single ID, use its full-size screenshot. Use only confirmed host features for inline images, actual attachments, HTML previews, accessible links or text. For web-capable chats, use the [public gallery](https://lgl127498.github.io/frontend-design-spec/gallery/) for built-in examples. Request `--caps=link` and add `--live` for interactive comparisons. In offline or private contexts use `--offline`. Never expose local paths in remote chats or invent a deployment URL. For selected components, inspect the matching specification and HTML before adapting the structure and behavior to the project. Preserve the project's design tokens and data. Record the exact IDs and local overrides. Never silently substitute an unknown ID. Avoid reading the entire gallery or image bytes as text.
 
 ## Establish the task
 

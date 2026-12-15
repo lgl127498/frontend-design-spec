@@ -122,6 +122,9 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     try:
         url=f'http://127.0.0.1:{server.server_port}/{site.name}/'
         p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
+        p.goto(url+'gallery/?install=1')
+        p.wait_for_selector('#setup[open]')
+        p.click('#setupClose')
         p.goto(url+'?compare=S04,S02&device=mobile&live=1')
         p.wait_for_selector('iframe')
         assert p.locator('iframe').first.get_attribute('title').startswith('S04')

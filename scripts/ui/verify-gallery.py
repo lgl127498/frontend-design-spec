@@ -16,6 +16,18 @@ with sync_playwright() as pw:
     page.evaluate('Object.defineProperty(navigator,"clipboard",{value:undefined})')
     for w in (1440,1024,768,390,320):
         page.set_viewport_size(dict(width=w,height=930))
+        page.click('#installSkill')
+        for client,agent,folder,trigger in [('useClaude','claude-code','.claude','/'),('useCodex','codex','.agents','$')]:
+            page.click('#'+client)
+            assert page.locator('#setup').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            page.click('#copySetup')
+            assert folder+'/skills/frontend-design-spec/' in page.input_value('#manualSetup')
+            page.click('#copyCommand')
+            assert '-a '+agent+' -p --copy -y --no-telemetry' in page.input_value('#manualSetup')
+            page.click('#copyExample')
+            assert page.input_value('#manualSetup').startswith(trigger+'frontend-design-spec ')
+        page.keyboard.press('Escape')
+        assert not page.is_visible('#setup')
         def select(key):
             if w<=940:page.select_option('#familyMenu',key)
             else:page.click('[data-family='+key+']')

@@ -122,3 +122,17 @@ test('Reply formats keep paths local and leave real attachment actions to the ho
  assert.match(compare,/M04 M05/);
  assert.doesNotMatch(cli('S02'),/!\[|ui-library\//);
 });
+
+test('Public gallery links are opt-in, preserve mobile order and respect offline mode',()=>{
+ const run=(...args)=>{
+  const result=spawnSync(process.execPath,[fileURLToPath(new URL('../scripts/find-ui.mjs',base)),...args],{encoding:'utf8',env:{...process.env,FDS_GALLERY_BASE:undefined}});
+  assert.equal(result.status,0,result.stderr);
+  return JSON.parse(result.stdout).display;
+ };
+ const query='私人需求 M04 M05 手机';
+ const site='https://lgl127498.github.io/frontend-design-spec/gallery/';
+ assert.equal(run(query,'--caps=link','--live').url,site+'?compare=M04,M05&device=mobile&live=1');
+ assert.equal(run('弹窗','--caps=link','--live').url,site+'?live=1#modal');
+ assert.equal(run(query,'--caps=local').url,undefined);
+ assert.equal(run(query,'--caps=link','--site=https://example.org','--offline').url,undefined);
+});

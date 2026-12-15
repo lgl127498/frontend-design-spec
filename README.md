@@ -1,46 +1,68 @@
 <img src="skills/frontend-design-spec/assets/lgl.svg" alt="LGL" width="64" height="64">
 
-# Frontend Design Spec · v0.6.0
+# Frontend Design Spec · v0.6.1
 
 用一句话描述页面，得到可直接打开的交互原型、带样式示例的设计修改指引和可交给开发者的设计规格。
 
-**MIT 许可 · 署名 linguoliang。** Skill 本身是静态文件，不启动常驻服务、不直接联网，也不需要额外 API Key 或 Figma。调用时由宿主助手读取并执行，模型访问仍取决于宿主的账号与配置。
+**[在线体验 100 款组件](https://lgl127498.github.io/frontend-design-spec/) · [试用 M04 和 M05 手机弹窗](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)**
 
-Turn an idea into an interactive HTML preview, a practical editing guide and an implementation-ready UI specification. Open the preview offline, try a task, then revise the design with your assistant.
+浏览、对比和试用图鉴无需安装。要让 AI 生成自己的设计，请在项目中安装 Skill。它由助手读取，无需额外常驻服务。模型访问取决于宿主账号与配置。
 
-## 开始使用
+Turn an idea into an interactive HTML preview, an editing guide and a UI specification. [Try the gallery](https://lgl127498.github.io/frontend-design-spec/) without installing anything. MIT © linguoliang.
 
-[下载 v0.6.0 安装包](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.6.0/frontend-design-spec-v0.6.0-skill.zip) · [浏览 100 款组件目录](skills/frontend-design-spec/ui-library/CATALOG.md) · [全部发行文件与校验值](https://github.com/lgl127498/frontend-design-spec/releases/tag/v0.6.0)
+## 任选一种方式安装
 
-1. 解压安装包，把整个 `frontend-design-spec/` 文件夹复制到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。解压安装无需 Node.js。
-2. 想先看效果，可以直接在浏览器打开解压后的 `frontend-design-spec/ui-library/library.html`。
-3. 在该项目中新建 Codex 会话，试试下面的需求。Claude Code 使用 `/frontend-design-spec`，实际生成效果仍待验证。
+**让 AI 助手安装**　复制下方提示词，粘贴到具备联网和文件写入能力的 Codex 或 Claude Code 项目对话。
+
+```text
+请从 https://github.com/lgl127498/frontend-design-spec 将 skills/frontend-design-spec 整个目录安装到当前项目。Codex 放在 .agents/skills/，Claude Code 放在 .claude/skills/。只安装到当前助手对应的目录，遇到已有版本先比较，不覆盖。检查 SKILL.md 和 ui-library/library.html 是否可读，告诉我安装路径和调用示例。
+```
+
+**在终端运行一条命令**　在目标项目根目录选择对应命令。需要 Git、npm 和 Node.js 22.20+。以下命令使用 [Skills CLI](https://github.com/vercel-labs/skills) 复制仓库默认分支的当前版本，并跳过确认。已有同名 Skill 时请先备份，或使用下方带冲突保护的源码脚本。
+
+Codex
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```
+
+Claude Code
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
+```
+
+**手动安装**　[下载 v0.6.1 安装包](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.6.1/frontend-design-spec-v0.6.1-skill.zip) · [全部文件与校验值](https://github.com/lgl127498/frontend-design-spec/releases/tag/v0.6.1)
+
+解压后把整个 `frontend-design-spec/` 文件夹复制到项目的 `.agents/skills/` 或 `.claude/skills/`。手动安装无需 Node.js。离线浏览时直接打开 `frontend-design-spec/ui-library/library.html`。
+
+## 安装后试一试
+
+新建项目会话，在 Codex 输入以下任一示例。Claude Code 把开头的 `$` 换成 `/`。
+
+```text
+$frontend-design-spec 对比 M04 和 M05 的手机效果
+```
 
 ```text
 $frontend-design-spec 为手机端活动报名设计一个表单，支持名额已满时加入候补。
 ```
 
-在源码仓库中，若宿主没有自动发现 Skill，可用完整路径调用。
-
-```text
-读取 skills/frontend-design-spec/SKILL.md 并按其执行。
-需求：为一个订单管理页面设计搜索、状态筛选、分页和批量选择。
-输出：设计规格，不写实现代码。
-```
+若助手没有自动发现 Skill，请指定项目内实际安装的 `frontend-design-spec/SKILL.md` 文件并要求按其执行。两种项目目录均已验证安装，跨宿主生成范围见[兼容性记录](docs/compatibility.md)。
 
 ### 从源码安装
 
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.6.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.6.1 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.6.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.6.1 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 ## 看图选择样式
 
@@ -64,7 +86,7 @@ node skills/frontend-design-spec/scripts/export-preview.mjs compare.html S02 S04
 npm run site:build
 ```
 
-导出器拒绝覆盖同名文件。需要手机默认视图时追加 `--mobile`。已有 PNG、图鉴和导出后的 HTML 都能离线使用。站点未上线，公网链接默认关闭。详见[展示方式](skills/frontend-design-spec/references/display.md)和[站点路径与复测](docs/releases/v0.6.0.md)。
+导出器拒绝覆盖同名文件。需要手机默认视图时追加 `--mobile`。已有 PNG、图鉴和导出后的 HTML 都能离线使用。支持网页链接时，可用 `--caps=link` 获取在线样件，追加 `--live` 直接进入交互试用。使用 `--offline` 可关闭在线链接。详见[展示方式](skills/frontend-design-spec/references/display.md)和[站点路径与复测](docs/releases/v0.6.1.md)。
 
 ### [完整样式目录与编号](skills/frontend-design-spec/ui-library/CATALOG.md)
 
@@ -131,7 +153,7 @@ $frontend-design-spec edit 把当前侧栏改为 S03，沿用品牌色与原有�
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-访问 `http://127.0.0.1:4173/examples/`。三个原型只使用合成数据，登录、订单和保存操作均为模拟，不接生产服务。`app/` 与 `dist/frontend-design-prompt-kit.zip` 是原有小红书工具，不属于 Skill 的运行依赖。
+访问 `http://127.0.0.1:4173/examples/`。三个原型只使用合成数据，登录、订单和保存操作均为模拟，不接生产服务。
 
 ```bash
 node scripts/validate.mjs
@@ -152,4 +174,4 @@ npm run release:build
 
 构建需要 Node 18+ 和系统 `zip` / `unzip`，无 npm 依赖。输出到 `dist/`：独立 Skill ZIP、源码 ZIP、静态站点 ZIP、SHA256SUMS 与逐文件清单。脚本会在临时目录校验源码，解压后重复校验、测试和两种目录安装；固定文件顺序与 ZIP 时间戳，支持相同工具链重复构建。源码 ZIP 仅收录发布清单中的文件。
 
-[发行说明](docs/releases/v0.6.0.md) · [发布步骤与范围](docs/release-preparation.md) · [GitHub Actions](https://github.com/lgl127498/frontend-design-spec/actions)
+[发行说明](docs/releases/v0.6.1.md) · [发布步骤与范围](docs/release-preparation.md) · [GitHub Actions](https://github.com/lgl127498/frontend-design-spec/actions)

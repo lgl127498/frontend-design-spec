@@ -1,5 +1,5 @@
 // Treat host capabilities as explicit inputs. Never probe a host, publish, or send a query.
-export function deliveryPlan({items,results,sheets,overview,phone,capabilities,publicBase}){
+export function deliveryPlan({items,results,sheets,overview,phone,capabilities,publicBase,live=false}){
  const device=phone?'mobile':'desktop';
  const caps=new Set(capabilities);
  const supported=['inline','attachment','html','local','link','text'];
@@ -44,7 +44,9 @@ export function deliveryPlan({items,results,sheets,overview,phone,capabilities,p
  const plan={mode:caps.size?routes[0]:'auto',routes,device,images,local:'library.html',lookup:overview?'有哪些组件？':whole?results[0].family:families.join(',')==='sidebar,topbar,bottom'?'导航菜单':codes.join(' ')};
  if(!overview)plan.previewArgs=[...codes,...(phone?['--mobile']:[])];
  if(site){
-  plan.url=new URL('gallery/'+params,site).href;
+  const url=new URL('gallery/'+params,site);
+  if(live&&!overview)url.search+=(url.search?'&':'?')+'live=1';
+  plan.url=url.href;
   for(const img of images)img.url=new URL('gallery/'+img.path,site).href;
  }
  return plan;

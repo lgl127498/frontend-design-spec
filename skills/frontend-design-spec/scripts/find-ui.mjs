@@ -27,13 +27,14 @@ if(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])==
  const device=option('device')||(/手机|移动端|小屏|\bmobile\b/i.test(query)?'mobile':'desktop');
  if(!['mobile','desktop'].includes(device))throw Error('Invalid device');
  const capabilities=option('caps')?.split(',')||(args.includes('--reply')?['text']:[]);
+ const site=option('site')??process.env.FDS_GALLERY_BASE??(capabilities.includes('link')?'https://lgl127498.github.io/frontend-design-spec/':undefined);
  const {groups,items}=await catalog();
  const results=search(items,query);
  const {unknown}=resolveIds(items,query);
  const kind=browseKind(query);
  const report={base:fileURLToPath(base),unknown,results:results.map(({aliases,...v})=>v)};
  if(query)report.display=deliveryPlan({items,results,overview:kind==='overview',phone:device==='mobile',
-  sheets:await json(new URL('sheets.json',base)),capabilities,publicBase:option('site')||process.env.FDS_GALLERY_BASE});
+  sheets:await json(new URL('sheets.json',base)),capabilities,publicBase:args.includes('--offline')?undefined:site,live:args.includes('--live')});
  if(kind==='overview'){
   report.groups=Object.entries(ui.sections).flatMap(([section,keys])=>keys.map(key=>({
    key,section,name:groups.find(g=>g.key===key).name,count:items.filter(x=>x.component===key).length
