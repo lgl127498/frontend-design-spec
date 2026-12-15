@@ -40,6 +40,10 @@
 <div class="bar row"><span id="recipe"></span><div class="row"><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
 <p id="sampleNote" hidden></p>
 <label class="variation">组件样式<select id="variant"></select></label>
+<details class="drawer" id="localEditor"><summary>只改一个区域</summary>
+<div class="fields" id="localFields"></div>
+<p>局部选择会随方案 JSON 保存。选择「跟随风格」可单独还原，其他区域与操作进度保持不变。</p>
+<div class="row"><button id="undoLocal" disabled>撤销局部修改</button><button id="redoLocal" disabled>重做</button></div></details>
 <details class="drawer" id="system"><summary>设计参数与 CSS</summary>
 <div id="tokens"></div><div id="parameters" class="fields"></div>
 <p>手动值优先于风格默认值。小屏标题和局部组件保留尺寸限制。分享链接只带预设，完整参数请用 JSON。</p>

@@ -4,7 +4,27 @@
  const preview=$('preview');
  let custom={};
  const parameterNames={radius:'面板圆角',gap:'布局间距',title:'基础标题',bodySize:'基础字号'};
+ const past=[],future=[];
+ function applyLocal(change,stack){
+  const [key,value]=change;
+  stack.push([key,custom[key]]);
+  if(stack.length>50)stack.shift();
+  if(value)custom[key]=value;else delete custom[key];
+  showTokens();updateTheme();
+ }
+ for(const [k,[label,choices]] of Object.entries(PageKit.localOptions)){
+  const field=document.createElement('label'),select=document.createElement('select');
+  select.id='local-'+k;
+  select.add(new Option('跟随风格',''));
+  for(const [id,[text]] of Object.entries(choices))select.add(new Option(text,id));
+  select.onchange=()=>{future.length=0;applyLocal([k,select.value],past)};
+  field.append(label,select);$('localFields').append(field);
+ }
+ $('undoLocal').onclick=()=>{if(past.length)applyLocal(past.pop(),future)};
+ $('redoLocal').onclick=()=>{if(future.length)applyLocal(future.pop(),past)};
  function showTokens(){
+  $('undoLocal').disabled=!past.length;$('redoLocal').disabled=!future.length;
+  for(const k of Object.keys(PageKit.localOptions))$('local-'+k).value=custom[k]||'';
   const values=PageKit.tokens(state,custom);
   $('tokens').replaceChildren();
   for(const [key,name] of Object.entries({bg:'背景',surface:'表面',ink:'正文',muted:'辅助',accent:'强调',on:'强调底文字'})){
@@ -23,7 +43,7 @@
   $('parameters').append(label);
   $('param-'+key).oninput=e=>{custom[key]=+e.target.value;showTokens();updateTheme()};
  }
- $('resetTokens').onclick=()=>{custom={};showTokens();updateTheme()};
+ $('resetTokens').onclick=()=>{for(const k of Object.keys(PageKit.limits))delete custom[k];showTokens();updateTheme()};
  $('saveCss').onclick=()=>download('design-tokens.css',PageKit.css(state,custom),'text/css;charset=utf-8');
  const textFields=['brand','headline','intro'];
  function currentCopy(){return Object.fromEntries(textFields.map(k=>[k,$(k+'Text').value.trim()]))}
@@ -211,7 +231,7 @@
  function restore(obj){
   clearAdvice();
   $('brief').value=obj.brief||'';fitBrief();
-  state=resolve(obj.ids);custom={...obj.custom};flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
+  past.length=future.length=0;state=resolve(obj.ids);custom={...obj.custom};flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
   plan=obj.plan||null;
   for(const k of textFields)$(k+'Text').value=obj.copy[k];
   render(true);
@@ -253,7 +273,9 @@
   const active=source&&{...source,components:source.components.filter(c=>c.family!=='图表'||chart?.code===c.code)};
   $('prompt').value=source?PageAdvice.prompt(active,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
-  if(Object.keys(custom).length)$('prompt').value+='\n以下手动参数优先（单位 px） '+Object.entries(custom).map(([k,v])=>parameterNames[k]+' '+v).join('，');
+  const numeric=Object.entries(custom).filter(([k])=>parameterNames[k]);
+  if(numeric.length)$('prompt').value+='\n以下手动参数优先（单位 px） '+numeric.map(([k,v])=>parameterNames[k]+' '+v).join('，');
+  if(PageKit.localStyle(custom))$('prompt').value+='\n局部样式优先。'+PageKit.localText(custom)+'。';
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
   for(const key of ['full','edit'])$(key).setAttribute('aria-pressed',mode===key);

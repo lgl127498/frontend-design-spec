@@ -127,7 +127,9 @@
   const get=id=>document.getElementById(id),box=get('body');
   const {page,brand,tag}=data;
   let redraw=null;
+  const local=document.createElement('style');document.head.append(local);
   function theme(t){
+   local.textContent=t.localCss||'';
    if(t.variant!==document.body.dataset.variant){
     document.body.dataset.variant=t.variant;
     if(redraw)redraw();
@@ -396,7 +398,7 @@
   for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens:PageKit.tokens(state,custom),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens:PageKit.tokens(state,custom),localCss:PageKit.localStyle(PageKit.overrides(custom)),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
  function html(state,scene='',copy={},variant='',options={},custom={}){
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options,custom)).replaceAll('<','\\u003c')+')<\/script></body></html>';
