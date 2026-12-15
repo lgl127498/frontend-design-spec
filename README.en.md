@@ -2,7 +2,7 @@
 
 **Turn a short brief into an interactive prototype, a revision guide and a design spec your team can test.**
 
-[Open the studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.17.0/frontend-design-spec-v0.17.0-skill.zip) · [简体中文](README.md)
+[Open the studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.18.0/frontend-design-spec-v0.18.0-skill.zip) · [简体中文](README.md)
 
 [![Actual desktop chart and mobile booking prototypes](docs/media/studio-en.png)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)
 
@@ -10,10 +10,13 @@
 
 1. Open the [mobile booking demo](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile). Pick the 23rd at 10:30 and choose **确认预约**.
 2. Change **组件样式** to **单选列表**. Your booking stays selected. Edit the brand and headline under **编辑文案**.
-3. Select **三文件 ZIP**. Unzip and open `PREVIEW.html` to compare layouts and read both documents offline.
+3. Try a scoped edit under **只改一个区域**. Open **交付前检查** and select **运行检查** to check a sample flow at 390px and 1280px.
+4. Select **三文件 ZIP**. Unzip and open `PREVIEW.html` to compare layouts and read both documents offline.
 
 | Goal | Try |
 | --- | --- |
+| Try a specific flow | [Book a court](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile) · [Compare refund rates](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=rates) · [Restock alerts](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=shoes&device=mobile) · [Renew a book](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=books) |
+| Reuse design tokens | Edit spacing, type and radius under **设计参数与 CSS**, then download CSS |
 | Find a layout | [13 interactive scenarios](skills/frontend-design-spec/references/studio.md) |
 | Compare mobile dialogs | [M04 and M05 side by side](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) |
 | Inspect a complete handoff | [Prototype](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html), [revision guide](examples/04-live-set/GUIDE.md) and [specification](examples/04-live-set/DESIGN.md) |
@@ -23,7 +26,7 @@ The studio matches briefs locally against built-in examples. Its interface and s
 
 ## Install in your project
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.17.0/frontend-design-spec-v0.17.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.18.0/frontend-design-spec-v0.18.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.
