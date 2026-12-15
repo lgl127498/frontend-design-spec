@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Recommend layouts, compare component screenshots or edit an existing interface. 用于前端页面设计、交互原型、设计规格与修改指引。支持按需求推荐方案、按名称或编号对比组件、选择配色字体及修改现有界面。
 metadata:
-  version: "0.16.0"
+  version: "0.17.0"
 ---
 
 # Frontend Design Spec
@@ -19,7 +19,7 @@ Create a frontend design understandable without the original conversation. Respo
 | “做一个可以预约和取消的页面” | Deliver a working flow with a revision guide and a specification. |
 | “只把时段改成单选列表” | Edit that selection control and preserve the rest of the design. |
 
-See the [studio workflow](references/studio.md) for live examples, editable copy, component variations, portable JSON and three-file ZIP exports. Reuse the user's constraints. A preset is a starting point. For custom work implement the requested behavior and test it before claiming delivery.
+See the [studio workflow](references/studio.md) for live examples, editable copy, scoped edits, CSS tokens, component variations, portable JSON and three-file ZIP exports. For a scoped edit, preserve unrelated regions, data and behavior. Show the changed property and how to restore it. Reuse the user's constraints. A preset is a starting point. For custom work implement the requested behavior and test it before claiming delivery.
 
 ## Choose the delivery
 

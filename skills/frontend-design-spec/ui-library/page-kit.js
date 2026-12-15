@@ -51,11 +51,28 @@
    '操作高度至少 44px。核对键盘、窄屏和关键状态，交付并同步预览、修改指引和设计规格。';
  }
  const limits={radius:[0,32],gap:[8,36],title:[20,54],bodySize:[14,20]};
+ const localOptions={
+  masthead:['页眉分隔',{none:['隐藏分隔线','border-bottom:none'],bold:['强调色粗线','border-bottom:3px solid var(--accent)']},'.shell > header'],
+  heading:['主标题',{center:['居中','text-align:center'],mark:['左侧标记','border-inline-start:5px solid currentColor;padding-inline-start:12px']},'.shell h1'],
+  control:['操作按钮',{pill:['胶囊形','border-radius:999px'],square:['直角形','border-radius:0']},'.shell button:not(.box)']
+ };
+ function localStyle(raw){
+  return Object.entries(localOptions).filter(([k])=>raw[k]!==undefined).map(([k,[,choices,selector]])=>selector+' { '+choices[raw[k]][1]+'; }').join('\n');
+ }
+ function localText(raw){
+  return Object.entries(localOptions).filter(([k])=>raw[k]!==undefined).map(([k,[title,choices]])=>title+'采用'+choices[raw[k]][0]).join('，')||'各区域跟随全局风格';
+ }
  function overrides(raw={}){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('参数无效');
   const out={};
   for(const [k,[min,max]] of Object.entries(limits)){
    if(raw[k]===undefined)continue;
    if(!Number.isInteger(raw[k])||raw[k]<min||raw[k]>max)throw Error('设计参数超出范围 '+k);
+   out[k]=raw[k];
+  }
+  for(const [k,[,choices]] of Object.entries(localOptions)){
+   if(raw[k]===undefined)continue;
+   if(typeof raw[k]!=='string'||!Object.hasOwn(choices,raw[k]))throw Error('局部样式无效 '+k);
    out[k]=raw[k];
   }
   return out;
@@ -70,9 +87,9 @@
    line:'color-mix(in srgb,var(--ink) 17%,var(--surface))',tint:'color-mix(in srgb,var(--accent) 11%,var(--surface))'};
  }
  function css(state,raw={}){
-  return ':root {\n'+Object.entries(tokens(state,raw)).map(([key,v])=>'  --'+key+': '+v+';').join('\n')+'\n}\n';
+  return ':root {\n'+Object.entries(tokens(state,raw)).map(([key,v])=>'  --'+key+': '+v+';').join('\n')+'\n}\n'+localStyle(overrides(raw));
  }
- const api={groups,resolve,describe,limits,overrides,tokens,css};
+ const api={groups,resolve,describe,localOptions,localStyle,localText,limits,overrides,tokens,css};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.PageKit=api;
 })(globalThis);

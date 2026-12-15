@@ -38,10 +38,12 @@
    color+' '+palette[0]+'。页面、表面、正文、辅助文字、强调色与强调底文字依次为 '+cfg.colors.join(' / ')+'。',
    font+' '+type[0]+'。标题字体 '+type[1]+'。正文字体 '+type[2]+'，行高 '+type[3]+'。',
    '共享布局规则为 740px 及以下收起看板和图表分栏，620px 及以下双栏与指标区改为单列。单列选项优先，触控按钮高度至少 44px。',
-   '基础字号 '+cfg.bodySize+'px，段落小一像素。交互状态使用焦点、选中和禁用变量。','## 可复用 CSS',kit.css(state,custom).trim().split('\n').map(line=>'    '+line).join('\n'),
+   '基础字号 '+cfg.bodySize+'px，段落小一像素。交互状态使用焦点、选中和禁用变量。','局部样式。'+kit.localText(custom)+'。','## 可复用 CSS',kit.css(state,custom).trim().split('\n').map(line=>'    '+line).join('\n'),
    '## 验收',check,'在 390px 和宽屏下检查换行、焦点、键盘操作与横向溢出。实际数据、权限、并发提交、异常恢复及接口规则需在项目中确认。'].join('\n\n');
   const guide=['# '+name+' · 修改指引','版本 '+version,'[比较样式](PREVIEW.html#options) · [设计规格](DESIGN.md)',
    '## 先看当前版本',name+'使用'+current+'、'+look.name+'、'+palette[0]+'和'+type[0]+'。'+look.note,
+   '## 只改一个区域',kit.localText(custom)+'。在工作室打开「只改一个区域」。标题想突出层级可选左侧标记，想居中可选居中。按钮可换为胶囊形或直角形。选择跟随风格可单独恢复。',
+   '    $frontend-design-spec edit 只把主标题改为居中，保持按钮形状、页眉、主题和交互不变。',
    '## 内容不易扫读',tip+' 打开预览底部的「比较组件」，切换样式并用同一份数据核对。选择「'+current+'」即可恢复。临时切换只在本页生效。',
    '    $frontend-design-spec edit 将当前'+name+'的「'+current+'」换成「'+alternate+'」，保留文案与交互规则。'+check,
    '## 重点不突出', '想强调入口可试 VS02 海报主义。需要高频操作可试 VS04 紧凑工具。在工作室调整风格、品牌与主标题，重新导出三个文件。已有品牌变量优先。',

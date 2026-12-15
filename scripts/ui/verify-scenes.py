@@ -84,6 +84,15 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.focus('#param-radius')
     p.keyboard.press('End')
     p.frames[1].wait_for_function("document.body.style.getPropertyValue('--r')==='32px'",polling=50)
+    p.frames[1].click('#slot1')
+    p.click('#localEditor summary')
+    p.select_option('#local-heading','center')
+    p.select_option('#local-control','pill')
+    p.click('#undoLocal')
+    assert p.input_value('#local-control')==''
+    p.click('#redoLocal')
+    p.frames[1].wait_for_function("getComputedStyle(document.querySelector('#book')).borderRadius==='999px'",polling=50)
+    assert '10:30' in p.frames[1].inner_text('#chosen')
     with p.expect_download() as css:
         p.click('#saveCss')
     assert '--r: 32px;' in css.value.path().read_text()
@@ -102,6 +111,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     demo=b.new_page(offline=True,viewport={'width':390,'height':844})
     demo.goto((folder/'PREVIEW.html').as_uri())
     assert demo.inner_text('h1')=='云间工作室'
+    assert demo.eval_on_selector('h1','h=>getComputedStyle(h).textAlign')=='center'
     demo.click('#slot1')
     demo.select_option('#switchView','cards')
     assert '10:30' in demo.inner_text('#chosen')
@@ -119,6 +129,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.set_input_files('#projectFile',file)
     p.wait_for_function("document.getElementById('message').textContent.includes('已导入')")
     p.frames[1].wait_for_selector('#dates')
+    assert p.input_value('#local-heading')=='center' and p.is_disabled('#undoLocal')
     assert p.input_value('#param-radius')=='32'
     assert p.frames[1].inner_text('h1')=='云间工作室' and p.input_value('#variant')=='radio'
     p.set_input_files('#projectFile',{'name':'bad.json','mimeType':'application/json','buffer':b'{"ids":["PG99"]}'})
