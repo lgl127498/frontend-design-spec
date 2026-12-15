@@ -80,3 +80,9 @@ node scripts/find-ui.mjs 'PG03 VS03 CL06 TY02' --offline --export=product.html
 [球场](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile) · [课程](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&flow=steps&device=mobile)
 
 在「预约流程」选择三页，或输入“手机分步预约羽毛球场，连续两个时段”。选择时段后进入核对页，返回修改应保留选项，提交后在回执页取消才可重选。三页由同一份 HTML 切换视图。请使用页内的返回按钮。切换流程、重新载入或导出会从初始状态开始。
+
+## 工程接入
+
+打开工作室的「工程接入」，下载 ZIP。按 README 选择 React JSX 或 Vue 3 单文件组件。DesignPreview 把完整原型放入受限 iframe，外层切换器由框架渲染。球场页还提供原生 CourtSlots 时段选择器，可单独复制并监听选中变化。Tailwind 3 用独立 preset，Tailwind 4 用 theme.css。包中没有依赖安装脚本或后端服务。
+
+实际改造时先查项目框架版本、组件库、路由与主题约定。将业务数据作为 props 传入，让事件回到项目已有的状态管理。按项目习惯处理加载、错误、权限与重复提交。验证构建和主操作，并检查 Tailwind 生成的样式。正式页面需要原生实现时，不要用嵌入预览替代。标准三文件交付保持不变。

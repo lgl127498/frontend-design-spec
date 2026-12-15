@@ -130,3 +130,23 @@ test('Multi-step reservations survive scene URLs without exposing user data',()=
   assert.equal(templates.unroute(scene,'steps-untrusted').steps,false);
  }
 });
+
+import engineering from '../skills/frontend-design-spec/ui-library/engineering.js';
+test('Framework packages carry only the preview model and selected theme',async()=>{
+ for(const scene of ['',...Object.keys(templates.scenes)]){
+  const raw={scene,ids:['PG02','VS08'],brief:'private words',copy:{headline:'</script><b>hello'},custom:{accent:'#135397',gap:23}};
+  const pack=engineering.files(raw);
+  assert.doesNotMatch(JSON.stringify(pack),/private words/);
+  assert.doesNotMatch(pack['design.mjs'],/<\/script>/);
+  assert.match(pack['theme.css'],/--color-fds-accent: #135397/);
+  assert.match(pack['tailwind.preset.cjs'],/"fds": "23px"/);
+  assert.equal(Object.keys(pack).length,scene==='court'?10:7);
+  if(scene==='court'){
+   const slots=await import('data:text/javascript,'+encodeURIComponent(pack['slots.mjs']));
+   assert.deepEqual(slots.selectSlot([0],2,[]).value,[0]);
+   assert.deepEqual(slots.selectSlot([1],0,[]).value,[0,1]);
+   assert.deepEqual(slots.selectSlot([],3,[3]).value,[]);
+   assert.match(slots.summary([0,1],70),/140/);
+  }
+ }
+});
