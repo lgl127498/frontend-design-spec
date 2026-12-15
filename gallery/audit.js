@@ -10,12 +10,14 @@
   };
   const contains=(s,text)=>check(read(s).includes(text),'未看到「'+text+'」');
   const report={type:'studio-check',width:innerWidth,issues:[],tested:[]};
+  const failed=new Set();
+  const verify=(ok,name)=>{if(!ok)failed.add(name)};
   const inspect=()=>{
-   if(document.documentElement.scrollWidth>innerWidth)report.issues.push('页面横向溢出');
+   verify(document.documentElement.scrollWidth<=innerWidth,'页面横向溢出');
    const buttons=[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length);
-   if(buttons.some(b=>b.getBoundingClientRect().height<44))report.issues.push('按钮高度不足 44px');
-   if(buttons.some(b=>!(b.innerText.trim()||b.getAttribute('aria-label'))))report.issues.push('存在未命名按钮');
-   if(!el('h1')?.textContent.trim())report.issues.push('缺少主标题');
+   verify(buttons.length&&buttons.every(b=>b.getBoundingClientRect().height>=44),'按钮高度不足 44px');
+   verify(buttons.length&&buttons.every(b=>b.innerText.trim()||b.getAttribute('aria-label')?.trim()),'存在未命名按钮');
+   verify(el('h1')?.textContent.trim(),'缺少主标题');
   };
   const paths={
    PG01(){click('#month');contains('#range','每四天');return ['切换周期']},
@@ -69,7 +71,8 @@
   };
   try{inspect();report.tested=await paths[key]();inspect()}
   catch(err){report.issues.push('流程中断，'+err.message)}
-  report.issues=[...new Set(report.issues)];
+  report.passed=4-failed.size+Number(report.tested.length>0);
+  report.issues.push(...failed);
   parent.postMessage(report,'*');
  }
  function measure(html,key,flow,width){

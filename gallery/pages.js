@@ -226,6 +226,9 @@
    if(pending.length)line('需人工核对 · '+pending.join('、'));
    const colorIssues=PageKit.warnings(PageKit.tokens(state,custom));
    if(colorIssues.length)line('文字对比度低于 4.5∶1 · '+colorIssues.join('，'));
+   const complete=rows.every(r=>Number.isInteger(r.passed));
+   const passed=rows.reduce((n,r)=>n+r.passed,7-colorIssues.length);
+   line(complete?'自动检查通过 '+passed+'/17 项 · 两种宽度各检查标题、溢出、按钮高度与名称、关键流程，另测 7 组配色。人工项另计。':'部分检查超时，暂不计分。');
    const problems=colorIssues.length+rows.filter(r=>r.issues.length).length;
    $('auditState').textContent=problems?'发现问题，展开查看':pending.length?'样例通过，另有待核对项':'两种宽度的样例检查通过';
   }catch{
