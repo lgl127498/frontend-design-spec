@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面设计工作室 · Frontend Design Spec</title>
+<link rel="icon" href="../assets/lgl.svg">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="LGL">页面设计工作室</div><a id="gallery" href="index.html">组件图鉴 ↗</a><button id="reset">恢复推荐</button></div></header>
+<main class="wrap">
+<div class="intro row"><div><h1>挑一套页面方案</h1><p>先选模板，再试不同的视觉搭配。换模板会重置演示进度。</p></div>
+<div class="row actions"><button id="share">复制链接</button><button id="export">导出 HTML</button><button id="use" class="primary">引用方案 ↗</button></div></div>
+<div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
+<div class="layout">
+<aside aria-label="方案设置">
+<div id="controls"></div>
+<div class="details"><strong id="name"></strong><p id="note"></p><p id="cost"></p></div>
+</aside>
+<section class="canvas" aria-label="模板预览">
+<div class="bar row"><span id="recipe"></span><div class="row"><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
+<div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
+</section>
+</div>
+</main>
+<dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
+<div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
+<textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
+<div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="pages.js"></script>
+</body></html>
