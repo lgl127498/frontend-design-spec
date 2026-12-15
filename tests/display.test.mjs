@@ -85,11 +85,13 @@ test('Single HTML exports contain isolated canonical samples, PNG fallback and n
  await assert.rejects(preview(['S02','S99']));
  await assert.rejects(preview([]));
 });
-test('Site contains only built-in gallery resources with usable stable aliases',async t=>{
+test('Site contains only the public gallery, cover and selected self-contained demo',async t=>{
  const folder=await mkdtemp(join(tmpdir(),'ui-site-'));
  t.after(()=>rm(folder,{recursive:true,force:true}));
  await buildSite(folder);
  const files=await walk(folder);
+ assert.ok((await readFile(join(folder,'demo/PREVIEW.html'))).equals(await readFile(new URL('../examples/04-live-set/PREVIEW.html',import.meta.url))));
+ assert.match(await readFile(join(folder,'gallery/index.html'),'utf8'),/href="\.\.\/demo\/PREVIEW\.html"/);
  for(const f of files){
   assert.doesNotMatch(f,/patient-radar|\.md$|\.mjs$|design-specs|evaluations/);
   if(f.endsWith('.html'))assert.deepEqual(await checkLinks(f),[]);

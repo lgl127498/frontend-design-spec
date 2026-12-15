@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { installSkill } from '../scripts/install-skill.mjs';
@@ -46,4 +46,15 @@ test('Installed checker catches a stale guide, a mismatched theme, missing files
     await write('PREVIEW.html',broken);
     assert.equal((await checkDelivery(dir)).ok,false);
   }
+});
+
+test('Public example has a synchronized offline reader, working version and captured options', async()=>{
+  const dir=new URL('../examples/04-live-set/',import.meta.url);
+  const {fileURLToPath}=await import('node:url');
+  const result=await checkDelivery(fileURLToPath(dir));
+  assert.ok(result.ok,result.errors.join('\n'));
+  assert.equal(result.parameters,5);
+  assert.equal(result.scripts,1);
+  const html=await readFile(new URL('PREVIEW.html',dir),'utf8');
+  assert.equal((html.match(/data:image\/png;base64,iVBOR/g)||[]).length,2);
 });

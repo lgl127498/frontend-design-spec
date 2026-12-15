@@ -12,7 +12,7 @@ const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) throw new Error('Expected a stable numeric version');
 const prefix = `frontend-design-spec-v${pkg.version}`;
 const output = join(root, 'dist');
-const allowlist = ['README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'package.json', '.gitignore', '.github', 'skills', 'docs', 'scripts', 'tests', 'examples', 'evaluations'];
+const allowlist = ['README.md', 'README.en.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'package.json', '.gitignore', '.github', 'skills', 'docs', 'scripts', 'tests', 'examples', 'evaluations'];
 const fixedTime = new Date('2026-01-01T00:00:00Z');
 const scratch = await mkdtemp(join(tmpdir(), 'design-release-'));
 const generated = [];

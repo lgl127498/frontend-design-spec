@@ -16,7 +16,7 @@
 
 - `frontend-design-spec-v0.6.1-source.zip`：完整源码，解压后将顶层文件夹内的内容作为仓库根目录。
 - `frontend-design-spec-v0.6.1-skill.zip`：用户直接安装的独立 Skill。
-- `frontend-design-spec-v0.6.1-site.zip` 仅含内置图鉴和静态资源，解压后可单独部署。
+- `frontend-design-spec-v0.6.1-site.zip` 包含内置图鉴和静态资源。后续站点构建另含公开报名示例及分享图，解压后可单独部署。
 - `frontend-design-spec-v0.6.1-SHA256SUMS.txt`：上述三个 ZIP 的校验值。
 - `frontend-design-spec-v0.6.1-manifest.json`：逐文件校验值与构建检查清单。
 

@@ -1,14 +1,34 @@
-<img src="skills/frontend-design-spec/assets/lgl.svg" alt="LGL" width="64" height="64">
+# Frontend Design Spec
 
-# Frontend Design Spec · v0.6.1
+简体中文 · [English](README.en.md) · [MIT](LICENSE) · [发行版本](https://github.com/lgl127498/frontend-design-spec/releases)
 
-用一句话描述页面，得到可直接打开的交互原型、带样式示例的设计修改指引和可交给开发者的设计规格。
+[![一句话生成可交互原型，点击体验声场计划的报名和候补流程](docs/media/cover-zh.png)](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)
 
-**[在线体验 100 款组件](https://lgl127498.github.io/frontend-design-spec/) · [试用 M04 和 M05 手机弹窗](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)**
+**[试用完整报名页](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html) · [浏览 100 款组件](https://lgl127498.github.io/frontend-design-spec/) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)**
 
-浏览、对比和试用图鉴无需安装。要让 AI 生成自己的设计，请在项目中安装 Skill。它由助手读取，无需额外常驻服务。模型访问取决于宿主账号与配置。
+把需求交给 AI 助手，先用原型试流程，再根据修改指引调整页面。最后把具体尺寸、状态和验收步骤交给开发。演示和组件图鉴均可直接打开。
 
-Turn an idea into an interactive HTML preview, an editing guide and a UI specification. [Try the gallery](https://lgl127498.github.io/frontend-design-spec/) without installing anything. MIT © linguoliang.
+## 从一句需求开始
+
+```text
+$frontend-design-spec full 为一场电子音乐现场设计手机报名页，能选场次，满员可加入候补，也能撤回。电脑上也要好用。
+```
+
+[打开示例](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)，选 **9 月 19 日**，点 **加入候补**。页面应显示“候补第 4 位”。再到 **设计选样** 切换紧凑版，关闭面板后检查位置有没有改变。
+
+| 想解决的问题 | 打开哪份文件 | 可以核对什么 |
+| --- | --- | --- |
+| 流程能走通吗？ | [PREVIEW.html](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html) | 试报名、候补和撤回，切换两种布局 |
+| 手机上选场太靠下，怎么改？ | [GUIDE.md](examples/04-live-set/GUIDE.md) | 比较海报版与紧凑版，复制针对当前页面的修改指令 |
+| 如何交给开发？ | [DESIGN.md](examples/04-live-set/DESIGN.md) | 对照余位规则、视觉参数和四条验收路径 |
+
+这是用合成需求制作的[三文件示例](examples/04-live-set/)。报名仅在页面内模拟，刷新后重置。网页内可直接阅读两份文档。生成自己的页面时需要安装 Skill，模型由宿主助手提供。
+
+## 只想选个组件？
+
+[侧边栏](https://lgl127498.github.io/frontend-design-spec/gallery/#sidebar) · [手机弹窗对比](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) · [日期选择](https://lgl127498.github.io/frontend-design-spec/gallery/#calendar) · [完整目录](skills/frontend-design-spec/ui-library/CATALOG.md)
+
+在图鉴点“选用”，再点“已选组合”复制指令。安装后也能直接问 `$frontend-design-spec 侧边栏有哪些样式？`，按编号继续比较。
 
 ## 任选一种方式安装
 
@@ -50,7 +70,8 @@ $frontend-design-spec 为手机端活动报名设计一个表单，支持名额�
 
 若助手没有自动发现 Skill，请指定项目内实际安装的 `frontend-design-spec/SKILL.md` 文件并要求按其执行。两种项目目录均已验证安装，跨宿主生成范围见[兼容性记录](docs/compatibility.md)。
 
-### 从源码安装
+<details>
+<summary>从源码安装或保护已有版本</summary>
 
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
@@ -63,6 +84,26 @@ node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 ```
 
 脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.6.1 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+
+</details>
+
+## 交付方式
+
+普通页面或流程默认在 `design-specs/<任务名>/` 生成三个文件。先用浏览器打开 **PREVIEW.html**，用 **GUIDE.md** 从不满意的地方找到设计选项和修改提示词，再用 **DESIGN.md** 核对规则、设计参数和开发验收项。原型默认使用合成数据，直接在本地打开。
+
+| 调用示例 | 输出 |
+| --- | --- |
+| `$frontend-design-spec 侧边菜单栏` | 对比实际渲染截图、适用情境与修改提示词 |
+| `$frontend-design-spec full 设计一页订单管理工作台` | 三份配套文件 |
+| `$frontend-design-spec quick 设计一个复制成功的提示` | 小组件默认精简说明与可操作预览 |
+| `$frontend-design-spec spec 设计搜索建议列表` | 仅规格，兼容“只输出规格、不写代码” |
+| `$frontend-design-spec preview 设计通知中心` | 单个 HTML 预览 |
+| `$frontend-design-spec edit 读取 design-specs/orders/，将桌面清单行高改为 48px` | 读取既有设计，按影响同步参数、预览、手册及验收样例 |
+
+这些关键词由宿主助手解释。用户明确的交付要求优先。可选静态检查命令为 `node skills/frontend-design-spec/scripts/check-delivery.mjs design-specs/orders`，其中 orders 要替换为实际目录。检查范围见[交付与修订规则](skills/frontend-design-spec/references/delivery.md)。
+
+<details>
+<summary>组件编号、实图与离线导出</summary>
 
 ## 看图选择样式
 
@@ -112,20 +153,10 @@ $frontend-design-spec edit 把当前侧栏改为 S03，沿用品牌色与原有�
 
 完整页面的 PREVIEW.html 提供设计修改指引和规格的阅读视图。指引从当前页面的问题出发，提供可试用的设计变化。独立样式库用于比较和复制提示词，试用效果由具体作品实现。编辑 Markdown 后可用 `node skills/frontend-design-spec/scripts/embed-docs.mjs <作品目录>` 同步带有快照标记的页面。详见[视觉选型](skills/frontend-design-spec/references/style-selection.md)。
 
-## 交付方式
+</details>
 
-普通页面或流程默认在 `design-specs/<任务名>/` 生成三个文件。先用浏览器打开 **PREVIEW.html**，用 **GUIDE.md** 从不满意的地方找到设计选项和修改提示词，再用 **DESIGN.md** 核对规则、设计参数和开发验收项。原型默认使用合成数据，直接在本地打开。
-
-| 调用示例 | 输出 |
-| --- | --- |
-| `$frontend-design-spec 侧边菜单栏` | 对比实际渲染截图、适用情境与修改提示词 |
-| `$frontend-design-spec full 设计一页订单管理工作台` | 三份配套文件 |
-| `$frontend-design-spec quick 设计一个复制成功的提示` | 小组件默认精简说明与可操作预览 |
-| `$frontend-design-spec spec 设计搜索建议列表` | 仅规格，兼容“只输出规格、不写代码” |
-| `$frontend-design-spec preview 设计通知中心` | 单个 HTML 预览 |
-| `$frontend-design-spec edit 读取 design-specs/orders/，将桌面清单行高改为 48px` | 读取既有设计，按影响同步参数、预览、手册及验收样例 |
-
-这些关键词由宿主助手解释。用户明确的交付要求优先。可选静态检查命令为 `node skills/frontend-design-spec/scripts/check-delivery.mjs design-specs/orders`，其中 orders 要替换为实际目录。检查范围见[交付与修订规则](skills/frontend-design-spec/references/delivery.md)。
+<details>
+<summary>评估记录、兼容性与维护命令</summary>
 
 ## 核心资源与历史验证
 
@@ -175,3 +206,7 @@ npm run release:build
 构建需要 Node 18+ 和系统 `zip` / `unzip`，无 npm 依赖。输出到 `dist/`：独立 Skill ZIP、源码 ZIP、静态站点 ZIP、SHA256SUMS 与逐文件清单。脚本会在临时目录校验源码，解压后重复校验、测试和两种目录安装；固定文件顺序与 ZIP 时间戳，支持相同工具链重复构建。源码 ZIP 仅收录发布清单中的文件。
 
 [发行说明](docs/releases/v0.6.1.md) · [发布步骤与范围](docs/release-preparation.md) · [GitHub Actions](https://github.com/lgl127498/frontend-design-spec/actions)
+
+</details>
+
+[提交反馈](https://github.com/lgl127498/frontend-design-spec/issues) · [参与贡献](CONTRIBUTING.md) · MIT © linguoliang

@@ -1,4 +1,8 @@
-# 三个本地验证案例
+# 完整交付示例
+
+[声场计划](04-live-set/PREVIEW.html) 提供[设计规格](04-live-set/DESIGN.md)和[修改指引](04-live-set/GUIDE.md)。[直接试用](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)。使用合成的活动报名需求，按当前 Skill 制作并复测。
+
+## 三个早期本地验证案例
 
 所有输入为本项目构造的合成任务。规格由主作者按本 Skill 手动执行流程编写，原型为按规格实现的验证夹具；没有独立模型盲测。浏览器测试覆盖确定性行为，不能据此证明所有模型都会产出相同结果。
 

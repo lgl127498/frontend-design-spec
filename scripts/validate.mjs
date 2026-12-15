@@ -56,7 +56,7 @@ export async function checkLocalEntry(root) {
 export async function validate(root = projectRoot) {
   const directories = ['skills/frontend-design-spec', 'examples', 'docs', 'scripts', 'tests', 'evaluations'];
   const files = (await Promise.all(directories.map(dir => walk(resolve(root, dir))))).flat();
-  for (const file of ['README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md']) files.push(resolve(root, file));
+  for (const file of ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md']) files.push(resolve(root, file));
   const errors = [];
   let linksChecked = 0, syntaxChecked = 0;
   for (const file of files) {
