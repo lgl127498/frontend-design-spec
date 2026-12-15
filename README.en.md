@@ -63,7 +63,7 @@ Claude Code
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.11.0/frontend-design-spec-v0.11.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
+**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.12.0/frontend-design-spec-v0.12.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
 
 Start a new project session. In Claude Code use `/frontend-design-spec` in place of `$frontend-design-spec`. Both project installation paths have been tested. Model execution depends on the host and its credentials. See [compatibility notes](docs/compatibility.md).
 

@@ -144,15 +144,69 @@
  $('dismiss').onclick=()=>{leavePlan();$('brief').value='';fitBrief();$('brief').focus()};
  $('wide').onclick=()=>device(false);$('phone').onclick=()=>device(true);
  $('reset').onclick=()=>{variant=plan?.components.find(c=>Object.hasOwn(PageTemplates.variants[scene||state.page],c.code))?.code||'';state=plan?{...plan.config}:resolve([state.page]);render(false);$('message').textContent='已恢复推荐搭配。'};
+ function download(name,value,type){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([value],{type}));
+  link.download=name;link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ }
+ function snapshot(){
+  return {format:'frontend-design-spec/1',ids:Object.values(state),scene,variant,phone,copy:currentCopy()};
+ }
+ function parseProject(raw){
+  const obj=JSON.parse(raw);
+  if(!obj||obj.format!=='frontend-design-spec/1'||!Array.isArray(obj.ids)||obj.ids.length!==4||
+   !obj.ids.every(id=>typeof id==='string')||typeof obj.phone!=='boolean'||typeof obj.scene!=='string'||
+   obj.scene&&!Object.hasOwn(PageTemplates.scenes,obj.scene))throw Error();
+  const next=resolve(obj.ids);
+  if(typeof obj.variant!=='string'||!Object.hasOwn(PageTemplates.variants[obj.scene||next.page],obj.variant))throw Error();
+  const copy={};
+  for(const k of textFields){
+   const v=obj.copy[k];
+   if(typeof v!=='string'||v.length>$(k+'Text').maxLength)throw Error();
+   copy[k]=v;
+  }
+  return {ids:Object.values(next),scene:obj.scene,variant:obj.variant,phone:obj.phone,copy};
+ }
+ let previous=null;
+ function restore(obj){
+  clearAdvice();
+  $('brief').value=obj.brief||'';fitBrief();
+  state=resolve(obj.ids);scene=obj.scene;phone=obj.phone;variant=obj.variant;
+  plan=obj.plan||null;
+  for(const k of textFields)$(k+'Text').value=obj.copy[k];
+  render(true);
+  $('undoProject').disabled=!previous;
+ }
+ $('saveProject').onclick=()=>{
+  download('design-'+(scene||state.page)+'.json',JSON.stringify(snapshot(),null,2),'application/json');
+  $('message').textContent='已请求下载方案文件。请用“导入方案”继续编辑。';
+ };
+ $('openProject').onclick=()=>$('projectFile').click();
+ $('projectFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+   if(file.size>32768)throw Error();
+   const next=parseProject(await file.text());
+   previous={...snapshot(),plan,brief:$('brief').value};
+   restore(next);
+   $('message').textContent='已导入方案，演示进度已重置。可撤销本次导入。';
+  }catch{$('message').textContent='无法导入。请使用工作室导出的完整 JSON 文件，当前方案未变。'}
+ };
+ $('undoProject').onclick=()=>{
+  if(!previous)return;
+  const saved=previous;previous=null;restore(saved);
+  $('message').textContent='已恢复导入前的设计。';
+ };
  $('export').onclick=()=>{
-  const blob=new Blob([PageTemplates.html(state,scene,currentCopy(),variant)],{type:'text/html;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(scene?scene+'-':'')+Object.values(state).join('-')+'.html';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant),'text/html;charset=utf-8');
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
  };
  function setMode(m){
   mode=m;$('notice').hidden=!plan;
-  $('prompt').value=plan?PageAdvice.prompt(plan,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
+  const source=plan||(scene?PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'}):null);
+  $('prompt').value=source?PageAdvice.prompt(source,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);

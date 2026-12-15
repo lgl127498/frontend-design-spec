@@ -73,5 +73,28 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         p.select_option('#variant',variant)
         f.wait_for_selector(selector)
         assert '每四天' in f.inner_text('#range')
+    p.fill('#brief','私人标记 瑜伽课预约')
+    p.click('#recommend')
+    p.select_option('#variant','radio')
+    p.click('#copyEditor summary')
+    p.fill('#headlineText','云间工作室')
+    p.click('#project summary')
+    with p.expect_download() as data:
+        p.click('#saveProject')
+    file=Path(tmp)/'sample.json'
+    data.value.save_as(file)
+    assert '私人标记' not in file.read_text() and '云间工作室' in file.read_text()
+    p.goto(studio)
+    p.click('#project summary')
+    p.set_input_files('#projectFile',file)
+    p.wait_for_function("document.getElementById('message').textContent.includes('已导入')")
+    p.frames[1].wait_for_selector('#dates')
+    assert p.frames[1].inner_text('h1')=='云间工作室' and p.input_value('#variant')=='radio'
+    p.set_input_files('#projectFile',{'name':'bad.json','mimeType':'application/json','buffer':b'{"ids":["PG99"]}'})
+    p.wait_for_function("document.getElementById('message').textContent.includes('无法导入')")
+    assert p.input_value('#headlineText')=='云间工作室'
+    p.click('#undoProject')
+    p.frames[1].wait_for_selector('#month')
+    assert p.input_value('#headlineText')==''
     assert not errors,errors
     print('Five scene flows and standalone exports passed')
