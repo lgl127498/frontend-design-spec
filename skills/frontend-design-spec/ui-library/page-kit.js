@@ -50,7 +50,29 @@
    (mode==='edit'?'保留现有布局断点。':page==='PG04'?'看板在 740px 及以下改为单列。':page==='PG01'?'图表在 740px、指标区在 620px 及以下改为单列。':'双栏在 620px 及以下改为单列。')+
    '操作高度至少 44px。核对键盘、窄屏和关键状态，交付并同步预览、修改指引和设计规格。';
  }
- const api={groups,resolve,describe};
+ const limits={radius:[0,32],gap:[8,36],title:[20,54],bodySize:[14,20]};
+ function overrides(raw={}){
+  const out={};
+  for(const [k,[min,max]] of Object.entries(limits)){
+   if(raw[k]===undefined)continue;
+   if(!Number.isInteger(raw[k])||raw[k]<min||raw[k]>max)throw Error('设计参数超出范围 '+k);
+   out[k]=raw[k];
+  }
+  return out;
+ }
+ function tokens(state,raw={}){
+  const {style,color,font}=state;
+  const {radius,gap,title,bodySize}={bodySize:15,...styles[style],...overrides(raw)};
+  const [,bg,surface,ink,muted,accent,on]=colors[color];
+  const [,heading,body,lh]=fonts[font];
+  return {bg,surface,ink,muted,accent,on,title:heading,body,lh,r:radius+'px',size:title+'px',gap:gap+'px','body-size':bodySize+'px',
+   focus:accent,selected:accent,disabled:muted,'target-size':'44px',
+   line:'color-mix(in srgb,var(--ink) 17%,var(--surface))',tint:'color-mix(in srgb,var(--accent) 11%,var(--surface))'};
+ }
+ function css(state,raw={}){
+  return ':root {\n'+Object.entries(tokens(state,raw)).map(([key,v])=>'  --'+key+': '+v+';').join('\n')+'\n}\n';
+ }
+ const api={groups,resolve,describe,limits,overrides,tokens,css};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.PageKit=api;
 })(globalThis);

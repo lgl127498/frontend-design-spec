@@ -1,7 +1,7 @@
 (function(PageKit){
  const css=`
  *{box-sizing:border-box}
- body{margin:0;background:var(--bg);color:var(--ink);font:15px/var(--lh) var(--body);padding:clamp(14px,3.5vw,38px)}
+ body{margin:0;background:var(--bg);color:var(--ink);font:var(--body-size)/var(--lh) var(--body);padding:clamp(14px,3.5vw,38px)}
  .shell{max-width:1080px;margin:auto}
  h1,h2,p,figure{margin:0}h1,h2,.number,.brand,em{font-family:var(--title);font-style:normal;letter-spacing:-.035em}
  h1{font-size:var(--size);line-height:1.24;margin-bottom:8px}h2{font-size:18px}
@@ -9,11 +9,11 @@
  .brand:before{content:"";background:var(--accent);width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-35deg)}
  header,.row,.tabs,.choices{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
  header{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:calc(var(--gap) + 8px)}
- p,small,.muted{font-size:14px;color:var(--muted)}small{font-size:12px}small,em,.number{font-variant-numeric:tabular-nums}
- button,input,select{font:inherit;font-size:14px;min-height:44px;padding:7px 14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:min(12px,var(--r));cursor:pointer;max-width:100%}
+ p,small,.muted{font-size:calc(var(--body-size) - 1px);color:var(--muted)}small{font-size:12px}small,em,.number{font-variant-numeric:tabular-nums}
+ button,input,select{font:inherit;font-size:14px;min-height:var(--target-size);padding:7px 14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:min(12px,var(--r));cursor:pointer;max-width:100%}
  input{cursor:text;min-width:0}input::placeholder{color:var(--muted)}button{font-weight:600}
- button:hover{border-color:var(--accent)}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
- :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ button:hover{border-color:var(--accent)}button[aria-pressed=true]{color:var(--selected);border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+ :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
  .tabs,.choices{justify-content:flex-start;gap:7px}.tabs button{padding-inline:12px}
  .primary{color:var(--on);background:var(--accent);border-color:var(--accent);width:100%;height:50px}
  .grid,.split,.board,.metrics{display:grid;gap:var(--gap);margin-top:var(--gap)}
@@ -48,7 +48,7 @@
  .task button{padding:5px 9px;font-size:13px}.count{font-size:13px;color:var(--accent)}
  .task .kicker{letter-spacing:.2px}.empty{padding:18px 0;text-align:center}.board{margin-bottom:14px}
  .brand,h1,#customIntro{overflow-wrap:anywhere;min-width:0;max-width:100%}#customIntro{white-space:pre-wrap;margin:4px 0 12px}.poster #customIntro{color:inherit;background:var(--accent)}.poster h1{overflow-wrap:anywhere}
- .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dates button{padding:6px 0}.stack,.split>*{min-width:0}button:disabled{opacity:.58;cursor:default}
+ .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dates button{padding:6px 0}.stack,.split>*{min-width:0}button:disabled{color:var(--disabled);background:var(--surface);border-color:var(--line);cursor:default}
  #orders{margin:18px 0;gap:8px}#orders label{display:flex;align-items:center;gap:10px}#orders input{accent-color:var(--accent);width:19px;margin:0}
  .print{display:block;border-radius:var(--r);min-height:156px;background:radial-gradient(circle at 68% 41%,var(--on) 0 9%,transparent 9.5%),linear-gradient(149deg,transparent 54%,var(--accent) 54.2%),linear-gradient(32deg,var(--muted) 40%,var(--tint) 40.2%)}
  .p1{background:radial-gradient(circle at 30% 40%,var(--surface) 0 8%,transparent 8.5%),linear-gradient(175deg,var(--tint) 50%,var(--muted) 50.3%,var(--ink) 100%)}
@@ -132,8 +132,7 @@
     document.body.dataset.variant=t.variant;
     if(redraw)redraw();
    }
-   const [bg,surface,ink,muted,accent,on]=t.colors;
-   const vars={bg,surface,ink,muted,accent,on,title:t.fonts[0],body:t.fonts[1],lh:t.fonts[2],r:t.radius+'px',size:t.title+'px',gap:t.gap+'px',line:'color-mix(in srgb,var(--ink) 17%,var(--surface))',tint:'color-mix(in srgb,var(--accent) 11%,var(--surface))'};
+   const vars=t.tokens;
    for(const [k,v] of Object.entries(vars))document.body.style.setProperty('--'+k,v);
    document.body.dataset.style=t.style;
   }
@@ -390,17 +389,17 @@
    get('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.i);tasks[i][2]+=Number(b.dataset.shift);render(i)};render();
   }
  }
- function config(state,scene='',copy={},variant='',options={}){
+ function config(state,scene='',copy={},variant='',options={},custom={}){
   const choices=variants[scene||state.page];
   const selected=Object.hasOwn(choices,variant)?variant:Object.keys(choices)[0];
   const safeCopy={};
   for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens:PageKit.tokens(state,custom),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
- function html(state,scene='',copy={},variant='',options={}){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options)).replaceAll('<','\\u003c')+')<\/script></body></html>';
+ function html(state,scene='',copy={},variant='',options={},custom={}){
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options,custom)).replaceAll('<','\\u003c')+')<\/script></body></html>';
  }
  if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};
  else window.PageTemplates={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};

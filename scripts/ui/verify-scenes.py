@@ -79,6 +79,14 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.select_option('#variant','radio')
     p.click('#copyEditor summary')
     p.fill('#headlineText','云间工作室')
+    p.frames[1].wait_for_function("document.body.dataset.variant==='radio' && document.querySelector('h1').textContent==='云间工作室'",polling=50)
+    p.click('#system summary')
+    p.focus('#param-radius')
+    p.keyboard.press('End')
+    p.frames[1].wait_for_function("document.body.style.getPropertyValue('--r')==='32px'",polling=50)
+    with p.expect_download() as css:
+        p.click('#saveCss')
+    assert '--r: 32px;' in css.value.path().read_text()
     with p.expect_download() as archive:
         p.click('#bundle')
     folder=Path(tmp)/'export'
@@ -89,6 +97,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
             data=z.read(name).decode()
             assert '私人标记' not in data and '0.1.0' in data
         assert '云间工作室' in z.read('DESIGN.md').decode()
+        assert '--r: 32px;' in z.read('DESIGN.md').decode()
         z.extractall(folder)
     demo=b.new_page(offline=True,viewport={'width':390,'height':844})
     demo.goto((folder/'PREVIEW.html').as_uri())
@@ -110,6 +119,7 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.set_input_files('#projectFile',file)
     p.wait_for_function("document.getElementById('message').textContent.includes('已导入')")
     p.frames[1].wait_for_selector('#dates')
+    assert p.input_value('#param-radius')=='32'
     assert p.frames[1].inner_text('h1')=='云间工作室' and p.input_value('#variant')=='radio'
     p.set_input_files('#projectFile',{'name':'bad.json','mimeType':'application/json','buffer':b'{"ids":["PG99"]}'})
     p.wait_for_function("document.getElementById('message').textContent.includes('无法导入')")

@@ -11,7 +11,7 @@
   brand:['价值主张、试用入口、亮点与常见问题','点击体验工作手记，输入待办，检查本地记录提示。','突出文字可试单栏介绍，图文同等重要时用双栏。']
  };
  const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- function create({ids,scene='',variant,copy={},phone=false,flow={}}){
+ function create({ids,scene='',variant,copy={},phone=false,flow={},custom={}}){
   const f=templates.flow(flow);
   const extraCases={
    court:[f.sport+'场预约、场地选择、时段'+(f.price?'与总价':''),'选 A 场，'+(f.pair?'选择 12 点和 14 点应提示不连续，改选 13 点。':'选 12 点。')+(f.price?'核对总价 ¥'+(f.pair?140:70)+'。':'')+'确认后取消。','时段拥挤时改用清单，保留已占用状态。'],
@@ -22,7 +22,7 @@
   const state=kit.resolve(ids),{page,style,color,font}=state;
   const key=scene||page,options=templates.variants[key];
   if(!(Object.hasOwn(useCases,key)||Object.hasOwn(extraCases,key))||!options)throw Error('无法识别页面类型');
-  const cfg=templates.config(state,scene,copy,variant);
+  const cfg=templates.config(state,scene,copy,variant,f,custom);
   const [layout,check,tip]=extraCases[key]||useCases[key];
   const name=templates.scenes[scene]?.[0]||kit.groups.page[page].name;
   const version='0.1.0';
@@ -38,6 +38,7 @@
    color+' '+palette[0]+'。页面、表面、正文、辅助文字、强调色与强调底文字依次为 '+cfg.colors.join(' / ')+'。',
    font+' '+type[0]+'。标题字体 '+type[1]+'。正文字体 '+type[2]+'，行高 '+type[3]+'。',
    '共享布局规则为 740px 及以下收起看板和图表分栏，620px 及以下双栏与指标区改为单列。单列选项优先，触控按钮高度至少 44px。',
+   '基础字号 '+cfg.bodySize+'px，段落小一像素。交互状态使用焦点、选中和禁用变量。','## 可复用 CSS',kit.css(state,custom).trim().split('\n').map(line=>'    '+line).join('\n'),
    '## 验收',check,'在 390px 和宽屏下检查换行、焦点、键盘操作与横向溢出。实际数据、权限、并发提交、异常恢复及接口规则需在项目中确认。'].join('\n\n');
   const guide=['# '+name+' · 修改指引','版本 '+version,'[比较样式](PREVIEW.html#options) · [设计规格](DESIGN.md)',
    '## 先看当前版本',name+'使用'+current+'、'+look.name+'、'+palette[0]+'和'+type[0]+'。'+look.note,
@@ -54,7 +55,7 @@
    }).join('');
   }
   const extra='<footer id="options"><label>比较组件 <select id="switchView">'+Object.entries(options).map(([id,label])=>'<option value="'+id+'" '+(id===cfg.variant?'selected':'')+'>'+label+'</option>').join('')+'</select></label><details><summary>修改指引</summary>'+reader(guide)+'</details><details><summary>设计规格</summary>'+reader(design)+'</details></footer>';
-  const preview=templates.html(state,scene,cfg.copy,cfg.variant,f)
+  const preview=templates.html(state,scene,cfg.copy,cfg.variant,f,custom)
    .replace('<head>','<head><meta name="design-version" content="'+version+'"><style>footer{padding:24px 0;margin:24px auto;max-width:1080px;border-top:1px solid var(--muted)}footer p,footer pre{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}footer summary{font-weight:bold}footer pre{padding:12px;background:var(--surface)}footer h2{margin:18px 0}</style>')
    .replace('<main id="body"></main></div>',()=>'<main id="body"></main></div>'+extra);
   return {'PREVIEW.html':preview,'DESIGN.md':design,'GUIDE.md':guide};

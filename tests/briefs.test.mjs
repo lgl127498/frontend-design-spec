@@ -31,3 +31,18 @@ test('Brief fields retain actors, objects, actions, constraints, periods and exc
  assert.ok(!partial.constraints.includes('显示总价'));
  assert.ok(partial.exclusions.includes('显示总价'));
 });
+
+import kit from '../skills/frontend-design-spec/ui-library/page-kit.js';
+import templates from '../skills/frontend-design-spec/ui-library/page-templates.js';
+test('Design values remain consistent across CSS, all presets and manual overrides',()=>{
+ for(const color of Object.keys(kit.groups.color)){
+  const state=kit.resolve([color]),custom={title:41,bodySize:16,radius:12,gap:18};
+  const {tokens}=templates.config(state,'',{},'',{},custom);
+  for(const [k,v] of Object.entries(tokens))assert.ok(kit.css(state,custom).includes('--'+k+': '+v+';'));
+  assert.equal(tokens.r,'12px');
+  assert.equal(tokens.focus,tokens.accent);
+  assert.equal(tokens['target-size'],'44px');
+ }
+ assert.throws(()=>kit.overrides({radius:100}));
+ assert.throws(()=>kit.overrides({gap:'12px'}));
+});
