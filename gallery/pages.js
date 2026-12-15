@@ -243,7 +243,13 @@
    preview.style.height=Math.min(3200,Math.max(440,e.data.height+2))+'px';
   }
  });
+ $('pathMode').onchange=()=>{
+  flow={...flow,steps:$('pathMode').value==='steps'};render(true);
+  $('message').textContent='流程已切换，演示进度已重置。';
+ };
  function render(changePage){
+  $('pathPicker').hidden=!['court','booking'].includes(scene);
+  $('pathMode').value=flow.steps?'steps':'single';
   setOptions();showTokens();
   for(const [key,group] of Object.entries(groups)){
    $('select-'+key).value=state[key];
@@ -291,7 +297,7 @@
    const next=PageAdvice.recommend($('brief').value,window.galleryData.items);
    const nextScene=PageTemplates.sceneKey(next);
    flow=PageTemplates.layoutFor(next.intent);
-   const changed=!!next.intent.profile||state.page!==next.config.page||scene!==nextScene;scene=nextScene;
+   const changed=nextScene==='booking'||!!next.intent.profile||state.page!==next.config.page||scene!==nextScene;scene=nextScene;
    variant=next.components.find(c=>Object.hasOwn(PageTemplates.variants[scene||next.config.page],c.code))?.code||'';
    clearAdvice();plan=next;state={...next.config};phone=plan.device==='mobile';
    render(changed);audit();
@@ -390,6 +396,7 @@
   const active=source&&{...source,components:source.components.filter(c=>c.family!=='图表'||chart?.code===c.code)};
   $('prompt').value=source?PageAdvice.prompt(active,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
+  if(['court','booking'].includes(scene))$('prompt').value+='\n预约流程采用'+(flow.steps?'三页，选择时段后核对信息，再显示回执。返回修改保留选择，取消后解除锁定。':'单页。');
   const numeric=Object.entries(custom).filter(([k])=>parameterNames[k]);
   if(numeric.length)$('prompt').value+='\n以下手动参数优先（单位 px） '+numeric.map(([k,v])=>parameterNames[k]+' '+v).join('，');
   const palette=Object.keys(PageKit.roles).filter(k=>custom[k]);

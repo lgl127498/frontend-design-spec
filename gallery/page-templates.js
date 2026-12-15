@@ -1,6 +1,6 @@
 (function(PageKit){
  const css=`
- *{box-sizing:border-box}
+ *{box-sizing:border-box}[hidden]{display:none!important}
  body{margin:0;background:var(--bg);color:var(--ink);font:var(--body-size)/var(--lh) var(--body);padding:clamp(14px,3.5vw,38px)}
  .shell{max-width:1080px;margin:auto}
  h1,h2,p,figure{margin:0}h1,h2,.number,.brand,em{font-family:var(--title);font-style:normal;letter-spacing:-.035em}
@@ -99,17 +99,21 @@
   read:{side:'侧边目录',top:'顶部目录'},brand:{hero:'图文双栏',top:'单栏介绍'}
  };
  function flow(raw={}){
-  return {ascending:raw.ascending===true,sport:['羽毛球','篮球','网球'].includes(raw.sport)?raw.sport:'羽毛球',pair:raw.pair!==false,price:raw.price!==false,notify:raw.notify!==false,
+  return {steps:raw.steps===true,ascending:raw.ascending===true,sport:['羽毛球','篮球','网球'].includes(raw.sport)?raw.sport:'羽毛球',pair:raw.pair!==false,price:raw.price!==false,notify:raw.notify!==false,
    days:Number.isInteger(raw.days)&&raw.days>=1&&raw.days<=365?raw.days:30,
    metric:raw.metric==='转化率'?'转化率':'退款率',group:raw.group==='渠道'?'渠道':'门店'};
  }
  function route(scene,f){
+  if(f.steps&&scene==='booking')return 'steps';
+  if(f.steps&&scene==='court')return 'steps-'+route(scene,{...f,steps:false});
   if(scene==='court')return [['羽毛球','网球','篮球'].indexOf(f.sport),+f.pair,+f.price].join('-');
   if(scene==='rates')return [f.days,+(f.metric==='转化率'),+(f.group==='渠道')].join('-')+(f.ascending?'-1':'');
   if(scene==='shoes')return String(+f.notify);
   return '';
  }
  function unroute(scene,code){
+  if(scene==='booking'&&code==='steps')return flow({steps:true});
+  if(scene==='court'&&/^steps-[012]-[01]-[01]$/.test(code))return {...unroute(scene,code.slice(6)),steps:true};
   if(scene==='rates'&&/^\d{1,3}-[01]-[01]-1$/.test(code))return {...unroute(scene,code.slice(0,-2)),ascending:true};
   if(!code||!/^\d{1,3}(-[01]-[01])?$/.test(code))return flow();
   const [n,a,b]=code.split('-').map(Number);
@@ -119,7 +123,7 @@
  }
  function layoutFor(intent){
   const days=/(天|日|days?)$/i.test(intent.period||'')?Number(intent.period.match(/\d+/)?.[0]):undefined;
-  return flow({sport:intent.subject?.replace(/场$/,''),days,metric:/conversion|转化/i.test(intent.metric)?'转化率':'退款率',
+  return flow({steps:intent.constraints.includes('分步确认'),sport:intent.subject?.replace(/场$/,''),days,metric:/conversion|转化/i.test(intent.metric)?'转化率':'退款率',
    group:intent.subject,ascending:intent.constraints.includes('升序排列'),price:!intent.exclusions.some(x=>/价格|总价|费用|pric(?:e|ing)|cost|fees?/i.test(x)),notify:!intent.exclusions.some(x=>/订阅|通知|提醒/.test(x)),
    pair:intent.constraints.includes('连续两段')});
  }
@@ -173,6 +177,47 @@
   const scene=data.scene;
   const stack=(content)=>'<section class="box stack">'+content+'</section>';
   const act=(label,id)=>'<button id="'+id+'" class="primary">'+label+'</button>';
+  function connectSteps(){
+   if(!data.flow.steps)return;
+   const split=box.querySelector('.split'),first=split.firstElementChild,review=split.lastElementChild;
+   split.style.gridTemplateColumns='minmax(0,1fr)';
+   split.style.maxWidth='660px';
+   const step=document.createElement('p');step.id='progress';step.className='kicker';step.setAttribute('aria-live','polite');
+   split.before(step);
+   first.insertAdjacentHTML('beforeend','<p id="selectionNote" role="status"></p>'+act('下一步 · 核对预约','advance'));
+   review.insertAdjacentHTML('beforeend','<button id="revise">返回修改</button>');
+   split.insertAdjacentHTML('beforeend',stack('<h2 id="outcome"></h2><strong id="receipt"></strong><p>本次为本地演示，没有提交真实预约。</p><button id="cancelBooking">取消预约</button>'+act('重新选择','again')));
+   const receipt=split.lastElementChild,book=get('book');
+   let current=0;
+   const sections=[first,review,receipt];
+   function sync(){
+    get('advance').disabled=book.disabled;
+    get('selectionNote').textContent=get('result').textContent;
+    const booked=book.textContent==='取消预约';
+    get('revise').disabled=book.disabled;
+    if(current===1&&booked)show(2);
+    if(current===2){
+     get('outcome').textContent=book.disabled?'正在处理…':booked?'预约成功':'已取消预约';
+     get('cancelBooking').hidden=!booked||book.disabled;
+     get('again').hidden=booked||book.disabled;
+     get('receipt').textContent=scene==='court'?get('selection').textContent+' · '+get('sum').textContent:get('chosen').textContent;
+    }
+   }
+   function show(index){
+    current=index;
+    step.textContent=(index+1)+' / 3　'+['选择时段','核对信息','预约回执'][index];
+    sections.forEach((s,i)=>{s.hidden=index!==i});
+    const heading=sections[index].querySelector('h2');
+    heading.tabIndex=-1;if(index||document.activeElement!==document.body)heading.focus({preventScroll:true});
+   }
+   get('advance').onclick=()=>{if(!book.disabled)show(1)};
+   get('revise').onclick=()=>{if(!book.disabled)show(0)};
+   get('cancelBooking').onclick=()=>book.click();
+   get('again').onclick=()=>show(0);
+   const observer=new MutationObserver(sync);
+   for(const node of [book,get('result')])observer.observe(node,{childList:true,attributes:true,attributeFilter:['disabled']});
+   show(0);sync();
+  }
   if(scene==='court'){
    const {sport,pair,price}=data.flow;
    box.innerHTML='<div class="kicker">COURT RESERVATION　/　周六</div><h1>'+sport+'场预约</h1><div class="split">'+stack('<h2>选择场地</h2><div class="choices">'+button('A 场','courtA',true)+button('B 场','courtB',false)+'</div><h2>选择时段</h2><p>'+(pair?'请选择两个连续时段，每段 1 小时。':'选择一个时段，每段 1 小时。')+'</p><div id="slots" class="choices"></div>')+stack('<h2>预约明细</h2><p id="selection"></p><strong id="sum" class="number"></strong><p id="result" role="status"></p>'+act('确认预约','book'))+'</div>';
@@ -202,7 +247,7 @@
     get('result').textContent=note||(confirmed?'已预约 · 演示时段已锁定':price?'每小时 ¥'+cost:'请选择可用时段');
    }
    for(const [i,k] of ['courtA','courtB'].entries())get(k).onclick=()=>{if(court!==i){court=i;selected=[];draw('场地已切换，请重新选择时段。')}};
-   get('book').onclick=()=>{confirmed=!confirmed;draw(confirmed?'已预约，时段已锁定。':'已取消，可重新选择。')};draw();return;
+   get('book').onclick=()=>{confirmed=!confirmed;draw(confirmed?'已预约，时段已锁定。':'已取消，可重新选择。')};draw();connectSteps();return;
   }
   if(scene==='rates'){
    const {metric,group,days}=data.flow;
@@ -275,7 +320,7 @@
     refresh();get(b.id).focus();
    };
    get('book').onclick=()=>{pending=true;refresh();setTimeout(()=>{booked=!booked;pending=false;refresh();get('book').focus()},350)};
-   refresh();return;
+   refresh();connectSteps();return;
   }
   if(scene==='records'){
    const orders=['工作台灯','折叠边几','阅读灯','橡木托盘','白瓷杯'].map((name,i)=>({name,id:'NO. 10'+(28-i),done:i===2}));

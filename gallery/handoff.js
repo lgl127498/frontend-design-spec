@@ -23,7 +23,10 @@
   const key=scene||page,options=templates.variants[key];
   if(!(Object.hasOwn(useCases,key)||Object.hasOwn(extraCases,key))||!options)throw Error('无法识别页面类型');
   const cfg=templates.config(state,scene,copy,variant,f,custom);
-  const [layout,check,tip]=extraCases[key]||useCases[key];
+  const [baseLayout,baseCheck,tip]=extraCases[key]||useCases[key];
+  const steps=f.steps&&['booking','court'].includes(scene);
+  const layout=baseLayout+(steps?'。三页流程，选择时段 → 核对信息 → 预约回执':'');
+  const check=(steps?'点击下一步，在核对页返回修改并确认选择保留。再进入核对页提交，在回执页取消后重新选择。':'')+baseCheck;
   const name=templates.scenes[scene]?.[0]||kit.groups.page[page].name;
   const version='0.1.0';
   const look=kit.groups.style[style],palette=[kit.groups.color[color][0]+(Object.keys(kit.roles).some(k=>custom[k])?'（含项目覆盖）':'')],type=kit.groups.font[font];
