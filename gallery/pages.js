@@ -381,6 +381,10 @@
   const saved=previous;previous=null;restore(saved);
   $('message').textContent='已恢复导入前的设计。';
  };
+ $('exportCode').onclick=()=>{
+  download('adapters-'+(scene||state.page)+'.zip',Handoff.archive(Engineering.files(snapshot())),'application/zip');
+  $('message').textContent='已请求下载接入包。请先阅读包内 README.md，按目标框架选用文件。';
+ };
  $('bundle').onclick=()=>{
   download('design-'+(scene||state.page)+'.zip',Handoff.archive(Handoff.create(snapshot())),'application/zip');
   $('message').textContent='解压后打开 PREVIEW.html，底部可比较组件、阅读修改指引和设计规格。';
