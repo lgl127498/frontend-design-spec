@@ -120,3 +120,13 @@ test('New styles work with exclusions, the comparison view and handoff CSS',()=>
   assert.notEqual(a.config.color,'CL04');
  }
 });
+test('Multi-step reservations survive scene URLs without exposing user data',()=>{
+ for(const q of ['分步预约网球场，不要总价','分步预约瑜伽课']){
+  const a=plan(q),scene=templates.sceneKey(a),flow=templates.layoutFor(a.intent);
+  assert.equal(flow.steps,true);
+  const encoded=templates.route(scene,flow);
+  assert.match(encoded,/^steps(-1-0-0)?$/);
+  assert.equal(templates.unroute(scene,encoded).steps,true);
+  assert.equal(templates.unroute(scene,'steps-untrusted').steps,false);
+ }
+});

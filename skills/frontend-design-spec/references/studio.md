@@ -74,3 +74,9 @@ node scripts/find-ui.mjs 'PG03 VS03 CL06 TY02' --offline --export=product.html
 ## 参考截图
 
 打开「从参考截图提取配色」，选择 PNG、JPEG 或 WebP。图片仅在本地降采样，最长边限制为 480 像素。系统按色彩频率推测背景，尝试提取正文与强调色，并按横向颜色突变的比例建议一种风格。密度会受照片、缩放比例和文字影响，不能还原准确字体、圆角或布局。用取色器修正六个颜色角色，再选择「填入 CSS 并查看差异」。核对配色与警告后应用，也可以撤销。保存方案时只保留应用的参数。
+
+## 分步预约
+
+[球场](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile) · [课程](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&flow=steps&device=mobile)
+
+在「预约流程」选择三页，或输入“手机分步预约羽毛球场，连续两个时段”。选择时段后进入核对页，返回修改应保留选项，提交后在回执页取消才可重选。三页由同一份 HTML 切换视图。请使用页内的返回按钮。切换流程、重新载入或导出会从初始状态开始。

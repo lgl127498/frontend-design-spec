@@ -28,23 +28,26 @@
     click('#task0 button');contains('#summary','已移至进行中 · 显示 1 / 4 项');return ['搜索','推进任务'];
    },
    async booking(){
-    click('#date2');click('#slot1');contains('#chosen','10:30');click('#book');
+    click('#date2');click('#slot1');contains('#chosen','10:30');if(f.steps){await Promise.resolve();click('#advance')}click('#book');
     await new Promise(done=>setTimeout(done,450));
-    contains('#book','取消预约');check(el('#date0').disabled,'未锁定预约日期');return ['预约','锁定日期'];
+    contains('#book','取消预约');check(el('#date0').disabled,'未锁定预约日期');if(f.steps){contains('#outcome','预约成功');return ['预约','锁定日期','分步确认']}return ['预约','锁定日期'];
    },
    records(){click('[data-order]');click('#finish');contains('#result','已处理 1 条');return ['批量操作']},
    work(){click('#type2');click('.art');contains('#result','海雾');return ['筛选','作品详情']},
    read(){click('#next');contains('#chapterTitle','构图');return ['切换章节']},
    brand(){click('#try');el('#note').value='sample';el('#note').dispatchEvent(new Event('input'));contains('#result','已记录');return ['记录手记']},
-   court(){
+   async court(){
     click('#courtB');click('#slot0');
     if(f.pair){
      click('#slot4');contains('#result','不连续');check(el('#book').disabled,'单个时段可提交');
      click('#slot1');
     }
     contains('#sum',f.price?(f.pair?'¥180':'¥90'):(f.pair?'2 小时':'1 小时'));
-    click('#book');check(el('#courtA').disabled,'未锁定场地');click('#book');check(!el('#courtA').disabled,'取消后仍锁定');
-    return ['选场地','预约','取消预约',f.pair?'连续两段':'单个时段',f.price?'显示总价':'隐藏总价'];
+    if(f.steps){await Promise.resolve();click('#advance');click('#revise');click('#advance')}
+    click('#book');check(el('#courtA').disabled,'未锁定场地');
+    if(f.steps){await Promise.resolve();contains('#outcome','预约成功');click('#cancelBooking')}else click('#book');
+    check(!el('#courtA').disabled,'取消后仍锁定');
+    return [...(f.steps?['分步确认']:[]),'选场地','预约','取消预约',f.pair?'连续两段':'单个时段',f.price?'显示总价':'隐藏总价'];
    },
    rates(){
     contains('#formula',f.days+' 天');const first=read('.ranking');

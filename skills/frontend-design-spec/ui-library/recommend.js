@@ -78,7 +78,7 @@
   const period=q.match(/(?:近|过去|最近)?\s*\d+\s*(?:天|日|周|个月|days?)|本月|本周|上周|按周/i)?.[0]?.trim();
   const hits=rules=>rules.filter(([,rx])=>rx.test(q)).map(([name])=>name);
   const actions=hits([['选场地',/场地|球场|court/i],['预约',/预约|预订|约.{0,10}课|booking|book a/i],['查看排名',/排名|排行|ranking/i],['筛选',/筛选|filter/i],['选尺码',/尺码|鞋码|size/i],['选颜色',/颜色|配色|color/i],['订阅到货',/到货|补货|缺码|notify/i],['扫码',/扫码|扫条码|scan/i],['借阅',/借阅|借还|checkout/i],['续借',/续借|续期|renew/i],['归还',/归还|还书|return book/i],['批量操作',/批量|batch/i],['报名',/报名|注册参会|register/i],['候补',/候补|waitlist/i],['搜索',/搜索|search/i]]);
-  const constraints=hits([['升序排列',/从低到高|升序|ascending/i],['连续两段',/连续(?:的)?(?:两|2)个?时段|(?:两|2)个?连续时段|two consecutive/i],['显示总价',/总价|合计|total price/i],['缺货提醒',/缺码|缺货|到货|restock/i],['显示到期日',/期限|到期|应还日期|due date/i],['显示门店名',/门店名称|店名|store name/i]]);
+  const constraints=hits([['分步确认',/分步|多页|核对页|确认页|multi.step/i],['升序排列',/从低到高|升序|ascending/i],['连续两段',/连续(?:的)?(?:两|2)个?时段|(?:两|2)个?连续时段|two consecutive/i],['显示总价',/总价|合计|total price/i],['缺货提醒',/缺码|缺货|到货|restock/i],['显示到期日',/期限|到期|应还日期|due date/i],['显示门店名',/门店名称|店名|store name/i]]);
   let profile='';
   if(s.name==='预约服务'&&/球场|场地|court/i.test(q))profile='court';
   if(s.name==='数据分析'&&/退款率|转化率|refund rates?|conversion rates?/i.test(q))profile='rates';
