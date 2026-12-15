@@ -23,6 +23,7 @@
  $('undoLocal').onclick=()=>{if(past.length)applyLocal(past.pop(),future)};
  $('redoLocal').onclick=()=>{if(future.length)applyLocal(future.pop(),past)};
  function showTokens(){
+  showContrast();
   $('undoLocal').disabled=!past.length;$('redoLocal').disabled=!future.length;
   for(const k of Object.keys(PageKit.localOptions))$('local-'+k).value=custom[k]||'';
   const values=PageKit.tokens(state,custom);
@@ -45,6 +46,83 @@
  }
  $('resetTokens').onclick=()=>{for(const k of Object.keys(PageKit.limits))delete custom[k];showTokens();updateTheme()};
  $('saveCss').onclick=()=>download('design-tokens.css',PageKit.css(state,custom),'text/css;charset=utf-8');
+ function showContrast(){
+  const problems=PageKit.warnings(PageKit.tokens(state,custom));
+  $('contrast').textContent=problems.length?'建议提高文字对比度。'+problems.join('，'):'7 组基础文字配色的对比度均达到 4.5∶1。';
+  $('contrast').classList.toggle('warn',!!problems.length);
+ }
+ let staged=null,backup=null;
+ function discard(){
+  staged=null;$('applyTheme').disabled=true;$('diff').textContent='';
+ }
+ $('themeSource').oninput=discard;
+ $('readTheme').onclick=()=>{
+  discard();
+  try{
+   const {values,skipped}=PageKit.projectTokens($('themeSource').value);
+   const current=PageKit.tokens(state,custom);
+   const next=PageKit.tokens(state,{...custom,...values});
+   const changes=Object.keys(values).map(k=>{
+    const id=({radius:'r',title:'size',bodySize:'body-size'})[k]||k;
+    return (PageKit.roles[k]||parameterNames[k])+' '+current[id]+' → '+next[id];
+   });
+   const problems=PageKit.warnings(next);
+   $('diff').textContent=changes.join('\n')+(skipped.length?'\n已忽略 '+skipped.join('、'):'')+(problems.length?'\n注意对比度。'+problems.join('，'):'');
+   staged={values,at:fingerprint()};$('applyTheme').disabled=false;
+  }catch(e){$('diff').textContent=e.message}
+ };
+ $('applyTheme').onclick=()=>{
+  if(!staged||staged.at!==fingerprint()){discard();$('diff').textContent='当前方案已变化，请重新识别。';return}
+  backup=Object.fromEntries(Object.keys(staged.values).map(k=>[k,custom[k]]));
+  Object.assign(custom,staged.values);discard();$('undoTheme').disabled=false;
+  $('themeSource').value='';showTokens();updateTheme();
+ };
+ $('undoTheme').onclick=()=>{
+  if(!backup)return;
+  for(const [k,v] of Object.entries(backup)){if(v===undefined)delete custom[k];else custom[k]=v}
+  backup=null;$('undoTheme').disabled=true;discard();showTokens();updateTheme();
+ };
+ $('resetPalette').onclick=()=>{
+  for(const k of Object.keys(PageKit.roles))delete custom[k];
+  showTokens();updateTheme();
+ };
+ const compare=$('compareDialog');
+ compare.onclose=()=>{$('boards').replaceChildren();$('boardTabs').replaceChildren()};
+ $('compareDesigns').onclick=()=>{
+  const locked=$('brief').value.trim()?[...(plan?.locked||[])]:[];
+  if(Object.keys(PageKit.roles).some(k=>custom[k]))locked.push('color');
+  const options=PageKit.alternatives(state,locked,plan?.excluded);
+  const boards=$('boards'),tabs=$('boardTabs');
+  boards.replaceChildren();tabs.replaceChildren();
+  function select(i){
+   [...boards.children].forEach((b,j)=>b.classList.toggle('active',j===i));
+   [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  }
+  $('compareNote').textContent=options.length===1?'现有约束锁定了可选风格、字体和配色。可在工作室手动修改。':'每次只比较一项。使用相同文案和初始演示数据，应用后保留原页面的操作进度。';
+  options.forEach((option,i)=>{
+   const code='ABC'[i];
+   const card=document.createElement('section'),name=document.createElement('h3'),desc=document.createElement('p');
+   const changed=['style','font','color'].find(k=>option[k]!==state[k]);
+   const style=groups.style[option.style];
+   const t=PageKit.tokens(option,custom);
+   const title=changed==='font'?groups.font[option.font][0]:changed==='color'?groups.color[option.color][0]:style.name;
+   name.textContent=code+' · '+(i?title:'当前 · '+style.name);
+   desc.textContent=changed==='color'?'仅切换基础色板，项目色值优先。':changed==='font'?'仅替换标题与正文字体搭配。':style.note;
+   const sizes=document.createElement('small');
+   sizes.textContent='基础标题 '+t.size+' · 间距 '+t.gap+' · 圆角 '+t.r;
+   const frame=document.createElement('iframe');
+   frame.title=code+' 方案交互预览';frame.setAttribute('sandbox','allow-scripts');
+   frame.srcdoc=PageTemplates.html(option,scene,currentCopy(),variant,flow,custom);
+   const use=document.createElement('button');
+   use.textContent=i?'应用 '+code+' · '+title:'保留当前方案';
+   use.onclick=()=>{compare.close();if(i){state={...option};render(false)}};
+   card.append(name,desc,sizes,frame,use);boards.append(card);
+   const tab=document.createElement('button');tab.textContent=code;tab.setAttribute('aria-label',name.textContent);
+   tab.onclick=()=>select(i);tabs.append(tab);
+  });
+  select(0);compare.showModal();
+ };
+ $('closeCompare').onclick=()=>compare.close();
  const textFields=['brand','headline','intro'];
  function currentCopy(){return Object.fromEntries(textFields.map(k=>[k,$(k+'Text').value.trim()]))}
  function writeCopy(values){
@@ -58,7 +136,7 @@
  function sceneBrief(){
   if(scene==='court')return flow.sport+'场预约'+(flow.pair?'，两个连续时段':'，单时段')+(flow.price?'，显示总价':'，不要总价');
   if(scene==='shoes')return '跑鞋商品详情，选鞋码和颜色'+(flow.notify?'，订阅到货通知':'，不要通知');
-  if(scene==='rates')return flow.group+'近'+flow.days+'天'+flow.metric+'排名';
+  if(scene==='rates')return flow.group+'近'+flow.days+'天'+flow.metric+'排名'+(flow.ascending?'，升序':'');
   if(scene==='books')return '图书借阅扫码和续借';
   return PageTemplates.scenes[scene][0];
  }
@@ -143,9 +221,12 @@
    const pending=intent?[...intent.actions,...intent.constraints].filter(k=>!tested.includes(k)):[];
    for(const r of rows)line(r.width+'px · '+(r.issues.length?r.issues.join('，'):'无横向溢出，按钮高度与名称检查通过'));
    line('两端均已验证的操作与条件 · '+(tested.join('、')||'暂无'));
+   if(scene==='rates'&&intent?.period&&!rows.every(row=>row.tested.includes(parseInt(intent.period.match(/\d+/)?.[0],10)+' 天')&&/(天|日|days?)$/i.test(intent.period)))pending.push('统计周期 '+intent.period);
    if(intent?.exclusions.length)pending.push('排除项 '+intent.exclusions.join('、'));
    if(pending.length)line('需人工核对 · '+pending.join('、'));
-   const problems=rows.filter(r=>r.issues.length).length;
+   const colorIssues=PageKit.warnings(PageKit.tokens(state,custom));
+   if(colorIssues.length)line('文字对比度低于 4.5∶1 · '+colorIssues.join('，'));
+   const problems=colorIssues.length+rows.filter(r=>r.issues.length).length;
    $('auditState').textContent=problems?'发现问题，展开查看':pending.length?'样例通过，另有待核对项':'两种宽度的样例检查通过';
   }catch{
    if(id===revision)$('auditState').textContent='检查未完成，请重试';
@@ -263,6 +344,7 @@
  function restore(obj){
   clearAdvice();
   $('brief').value=obj.brief||'';fitBrief();
+  backup=null;discard();$('undoTheme').disabled=true;$('themeSource').value='';
   past.length=future.length=0;state=resolve(obj.ids);custom={...obj.custom};flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
   plan=obj.plan||null;
   for(const k of textFields)$(k+'Text').value=obj.copy[k];
@@ -307,6 +389,8 @@
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
   const numeric=Object.entries(custom).filter(([k])=>parameterNames[k]);
   if(numeric.length)$('prompt').value+='\n以下手动参数优先（单位 px） '+numeric.map(([k,v])=>parameterNames[k]+' '+v).join('，');
+  const palette=Object.keys(PageKit.roles).filter(k=>custom[k]);
+  if(palette.length)$('prompt').value+='\n项目颜色覆盖预设。'+palette.map(k=>PageKit.roles[k]+' '+custom[k]).join('，');
   if(PageKit.localStyle(custom))$('prompt').value+='\n局部样式优先。'+PageKit.localText(custom)+'。';
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
@@ -326,4 +410,5 @@
   plan=PageAdvice.recommend(sceneBrief()+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
  }
  render(true);
+ if(params.get('compare')==='design')$('compareDesigns').click();
 })();

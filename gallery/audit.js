@@ -45,10 +45,13 @@
     return ['选场地','预约','取消预约',f.pair?'连续两段':'单个时段',f.price?'显示总价':'隐藏总价'];
    },
    rates(){
-    contains('#formula',f.days+' 天');const first=read('.ranking');click('#sort');
+    contains('#formula',f.days+' 天');const first=read('.ranking');
+    const values=()=>[...document.querySelectorAll('.ranking strong')].map(n=>parseFloat(n.textContent));
+    const ordered=asc=>values().every((n,i,a)=>!i||(asc?n>=a[i-1]:n<=a[i-1]));
+    check(ordered(f.ascending),'初始排序不符');click('#sort');check(ordered(!f.ascending),'反向排序不符');
     check(first!==read('.ranking'),'排序未改变');
     if(f.group==='门店')check(read('.ranking').includes('店'),'没有店名');
-    return ['查看排名','切换排序',f.group==='门店'?'显示门店名':'显示渠道',f.days+' 天'];
+    return ['查看排名','切换排序',f.ascending?'升序排列':'降序排列',f.group==='门店'?'显示门店名':'显示渠道',f.days+' 天'];
    },
    shoes(){
     click('#size40');

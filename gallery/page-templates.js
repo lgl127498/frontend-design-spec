@@ -84,17 +84,18 @@
   read:{side:'侧边目录',top:'顶部目录'},brand:{hero:'图文双栏',top:'单栏介绍'}
  };
  function flow(raw={}){
-  return {sport:['羽毛球','篮球','网球'].includes(raw.sport)?raw.sport:'羽毛球',pair:raw.pair!==false,price:raw.price!==false,notify:raw.notify!==false,
+  return {ascending:raw.ascending===true,sport:['羽毛球','篮球','网球'].includes(raw.sport)?raw.sport:'羽毛球',pair:raw.pair!==false,price:raw.price!==false,notify:raw.notify!==false,
    days:Number.isInteger(raw.days)&&raw.days>=1&&raw.days<=365?raw.days:30,
    metric:raw.metric==='转化率'?'转化率':'退款率',group:raw.group==='渠道'?'渠道':'门店'};
  }
  function route(scene,f){
   if(scene==='court')return [['羽毛球','网球','篮球'].indexOf(f.sport),+f.pair,+f.price].join('-');
-  if(scene==='rates')return [f.days,+(f.metric==='转化率'),+(f.group==='渠道')].join('-');
+  if(scene==='rates')return [f.days,+(f.metric==='转化率'),+(f.group==='渠道')].join('-')+(f.ascending?'-1':'');
   if(scene==='shoes')return String(+f.notify);
   return '';
  }
  function unroute(scene,code){
+  if(scene==='rates'&&/^\d{1,3}-[01]-[01]-1$/.test(code))return {...unroute(scene,code.slice(0,-2)),ascending:true};
   if(!code||!/^\d{1,3}(-[01]-[01])?$/.test(code))return flow();
   const [n,a,b]=code.split('-').map(Number);
   if(scene==='court')return flow({sport:['羽毛球','网球','篮球'][n],pair:!!a,price:!!b});
@@ -102,9 +103,9 @@
   return flow({notify:!!n});
  }
  function layoutFor(intent){
-  const days=Number(intent.period?.match(/\d+/)?.[0]);
+  const days=/(天|日|days?)$/i.test(intent.period||'')?Number(intent.period.match(/\d+/)?.[0]):undefined;
   return flow({sport:intent.subject?.replace(/场$/,''),days,metric:/conversion|转化/i.test(intent.metric)?'转化率':'退款率',
-   group:intent.subject,price:!intent.exclusions.some(x=>/价格|总价|费用/.test(x)),notify:!intent.exclusions.some(x=>/订阅|通知|提醒/.test(x)),
+   group:intent.subject,ascending:intent.constraints.includes('升序排列'),price:!intent.exclusions.some(x=>/价格|总价|费用|pric(?:e|ing)|cost|fees?/i.test(x)),notify:!intent.exclusions.some(x=>/订阅|通知|提醒/.test(x)),
    pair:intent.constraints.includes('连续两段')});
  }
  const sceneKey=plan=>plan?.intent?.profile||Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
@@ -191,14 +192,14 @@
   if(scene==='rates'){
    const {metric,group,days}=data.flow;
    const names=group==='渠道'?['小程序','电商平台','线下零售','自营网站']:['南山店','滨河店','新城店','东湖店'];
-   let period=days,ascending=false;
+   let period=days,ascending=data.flow.ascending;
    box.innerHTML='<h1>'+group+metric+'排名</h1><div class="row"><div class="tabs" id="periods"></div><button id="sort">从高到低 ↓</button></div><div id="ranking" class="box" aria-live="polite"></div><p id="formula"></p>';
    const choices=[...new Set([days,7,30])];
    function draw(){
     get('sort').textContent=ascending?'从低到高 ↑':'从高到低 ↓';
     get('periods').innerHTML=choices.map(n=>button('近 '+n+' 天','days'+n,n===period)).join('');
     for(const n of choices)get('days'+n).onclick=()=>{period=n;draw();get('days'+n).focus()};
-    const records=names.map((name,i)=>({name,rate:((period*(i+2)+i*7)%53+8)/10})).sort((a,b)=>(ascending?1:-1)*(a.rate-b.rate));
+    const records=names.map((name,i)=>({name,rate:((period*(i+2)+i*7+i*i)%53+8)/10})).sort((a,b)=>(ascending?1:-1)*(a.rate-b.rate));
     get('ranking').innerHTML='<h2>'+group+'名称 · '+metric+'</h2>'+records.map(({name,rate},i)=>'<div class="ranking"><b>'+(i+1)+'　'+name+'</b><div class="track"><b style="width:'+100*rate/Math.max(...records.map(x=>x.rate))+'%"></b></div><strong>'+rate.toFixed(1)+'%</strong></div>').join('');
     get('formula').textContent='近 '+period+' 天 · '+(metric==='退款率'?'退款订单数 ÷ 已支付订单数':'成交人数 ÷ 访问人数')+' · 模拟数据';
    }
@@ -398,7 +399,8 @@
   for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens:PageKit.tokens(state,custom),localCss:PageKit.localStyle(PageKit.overrides(custom)),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  const tokens=PageKit.tokens(state,custom);
+  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens,localCss:PageKit.localStyle(PageKit.overrides(custom)),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:Object.keys(PageKit.roles).map(k=>tokens[k]),fonts:fonts[font].slice(1)};
  }
  function html(state,scene='',copy={},variant='',options={},custom={}){
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options,custom)).replaceAll('<','\\u003c')+')<\/script></body></html>';

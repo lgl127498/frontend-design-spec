@@ -15,7 +15,7 @@
   const f=templates.flow(flow);
   const extraCases={
    court:[f.sport+'场预约、场地选择、时段'+(f.price?'与总价':''),'选 A 场，'+(f.pair?'选择 12 点和 14 点应提示不连续，改选 13 点。':'选 12 点。')+(f.price?'核对总价 ¥'+(f.pair?140:70)+'。':'')+'确认后取消。','时段拥挤时改用清单，保留已占用状态。'],
-   rates:['近 '+f.days+' 天'+f.group+f.metric+'排名','核对'+f.group+'名称和'+f.metric+'，反转排序并切换时间范围。指标分母需业务确认。','比较高低用横条，精确核对数值用排名表。'],
+   rates:['近 '+f.days+' 天'+f.group+f.metric+'排名，默认'+(f.ascending?'升序':'降序'),'核对'+f.group+'名称和'+f.metric+'，反转排序并切换时间范围。指标分母需业务确认。','比较高低用横条，精确核对数值用排名表。'],
    shoes:['跑鞋颜色、鞋码与库存','选择海盐蓝 40 码，'+(f.notify?'订阅到货通知，切换颜色后再返回，确认订阅保留。':'确认缺码时无法加购。')+'通知仅在本地模拟。','鞋码需要扫读时选按钮，长说明用列表。'],
    books:['图书借还与续借','模拟扫码，核对到期日 2027-01-08。续借一次至 2027-01-22，归还后禁止续借。','手机上可改用单栏操作，先显示识别结果。']
   };
@@ -26,11 +26,12 @@
   const [layout,check,tip]=extraCases[key]||useCases[key];
   const name=templates.scenes[scene]?.[0]||kit.groups.page[page].name;
   const version='0.1.0';
-  const look=kit.groups.style[style],palette=kit.groups.color[color],type=kit.groups.font[font];
+  const look=kit.groups.style[style],palette=[kit.groups.color[color][0]+(Object.keys(kit.roles).some(k=>custom[k])?'（含项目覆盖）':'')],type=kit.groups.font[font];
   const lines=['品牌','主标题','补充说明'];
   const text=['brand','headline','intro'].map((k,i)=>lines[i]+'　'+(cfg.copy[k]||'沿用演示')).join('\n');
   const current=options[cfg.variant];
   const alternate=Object.entries(options).find(([id])=>id!==cfg.variant)[1];
+  const issues=kit.warnings(cfg.tokens);
   const design=['# '+name+' · 设计规格','版本 '+version,'[打开交互预览](PREVIEW.html) · [修改指引](GUIDE.md)',
    '## 页面与行为',layout+'。当前采用'+current+'。'+(phone?'优先核对手机端。':'优先核对宽屏。')+'所有数据均为本地演示，刷新后恢复初始状态。','## 页面文案',
    text.split('\n').map(line=>'    '+line).join('\n'),'## 视觉参数',ids.join(' · '),
@@ -39,7 +40,7 @@
    font+' '+type[0]+'。标题字体 '+type[1]+'。正文字体 '+type[2]+'，行高 '+type[3]+'。',
    '共享布局规则为 740px 及以下收起看板和图表分栏，620px 及以下双栏与指标区改为单列。单列选项优先，触控按钮高度至少 44px。',
    '基础字号 '+cfg.bodySize+'px，段落小一像素。交互状态使用焦点、选中和禁用变量。','局部样式。'+kit.localText(custom)+'。','## 可复用 CSS',kit.css(state,custom).trim().split('\n').map(line=>'    '+line).join('\n'),
-   '## 验收',check,'在 390px 和宽屏下检查换行、焦点、键盘操作与横向溢出。实际数据、权限、并发提交、异常恢复及接口规则需在项目中确认。'].join('\n\n');
+   '## 验收',...(issues.length?['待修正的基础文字对比度（低于 4.5∶1） '+issues.join('，')]:[]),check,'在 390px 和宽屏下检查换行、焦点、键盘操作与横向溢出。实际数据、权限、并发提交、异常恢复及接口规则需在项目中确认。'].join('\n\n');
   const guide=['# '+name+' · 修改指引','版本 '+version,'[比较样式](PREVIEW.html#options) · [设计规格](DESIGN.md)',
    '## 先看当前版本',name+'使用'+current+'、'+look.name+'、'+palette[0]+'和'+type[0]+'。'+look.note,
    '## 只改一个区域',kit.localText(custom)+'。在工作室打开「只改一个区域」。标题想突出层级可选左侧标记，想居中可选居中。按钮可换为胶囊形或直角形。选择跟随风格可单独恢复。',
