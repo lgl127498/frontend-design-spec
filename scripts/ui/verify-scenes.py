@@ -24,6 +24,16 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
             f.click('#book')
             f.wait_for_function("document.querySelector('#book').textContent==='取消预约'")
             p.click('#CL02')
+            p.click('#copyEditor summary')
+            payload='海岸 </script><script>throw 42</script>'
+            p.fill('#brandText','春日工作室')
+            p.fill('#headlineText',payload)
+            p.fill('#introText','体验课预约')
+            f.wait_for_function("document.getElementById('customIntro')?.textContent==='体验课预约'")
+            assert f.inner_text('h1')==payload
+            p.click('#use')
+            assert '春日工作室' in p.input_value('#prompt')
+            p.keyboard.press('Escape')
             assert '10:30' in f.inner_text('#chosen') and f.is_disabled('#date0')
             f.click('#book')
             f.wait_for_function("!document.querySelector('#date0').disabled")
@@ -49,5 +59,8 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         download.value.save_as(saved)
         p.goto(saved.as_uri())
         p.wait_for_selector(el)
+        if key=='booking':
+            assert p.inner_text('h1')==payload
+            assert p.inner_text('#brand')=='春日工作室'
     assert not errors,errors
     print('Five scene flows and standalone exports passed')

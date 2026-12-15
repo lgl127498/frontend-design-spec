@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. Recommend layouts, styles and components from a brief. 支持按需求推荐页面方案、整页模板、风格、配色、字体搭配、前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Frontend Design Spec

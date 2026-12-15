@@ -47,6 +47,7 @@
  .task{margin-top:12px}.task strong{display:block;margin:5px 0 12px;overflow-wrap:anywhere}.task .row{gap:5px}
  .task button{padding:5px 9px;font-size:13px}.count{font-size:13px;color:var(--accent)}
  .task .kicker{letter-spacing:.2px}.empty{padding:18px 0;text-align:center}.board{margin-bottom:14px}
+ .brand,h1,#customIntro{overflow-wrap:anywhere;min-width:0;max-width:100%}#customIntro{white-space:pre-wrap;margin:4px 0 12px}.poster #customIntro{color:inherit;background:var(--accent)}.poster h1{overflow-wrap:anywhere}
  .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dates button{padding:6px 0}.stack,.split>*{min-width:0}button:disabled{opacity:.58;cursor:default}
  #orders{margin:18px 0;gap:8px}#orders label{display:flex;align-items:center;gap:10px}#orders input{accent-color:var(--accent);width:19px;margin:0}
  .print{display:block;border-radius:var(--r);min-height:156px;background:radial-gradient(circle at 68% 41%,var(--on) 0 9%,transparent 9.5%),linear-gradient(149deg,transparent 54%,var(--accent) 54.2%),linear-gradient(32deg,var(--muted) 40%,var(--tint) 40.2%)}
@@ -61,6 +62,21 @@
  };
  const sceneKey=plan=>Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
  function run(data){
+  let defaults;
+  function applyCopy(t){
+   const heading=box.querySelector('h1');
+   if(!heading)return;
+   if(!defaults){
+    defaults={brand:get('brand').textContent,headline:heading.textContent};
+    const line=document.createElement('p');line.id='customIntro';heading.after(line);
+   }
+   const custom=t.copy||{};
+   get('brand').textContent=custom.brand||defaults.brand;
+   heading.textContent=custom.headline||defaults.headline;
+   get('customIntro').textContent=custom.intro||'';
+   get('customIntro').hidden=!custom.intro;
+  }
+  queueMicrotask(()=>applyCopy(data));
   const get=id=>document.getElementById(id),box=get('body');
   const {page,brand,tag}=data;
   function theme(t){
@@ -74,7 +90,7 @@
   get('tag').textContent=tag+' · 演示';
   if(parent!==window&&location.href==='about:srcdoc'){
    addEventListener('message',e=>{
-    if(e.source===parent&&e.data?.type==='theme'&&e.data.value?.page===page)theme(e.data.value);
+    if(e.source===parent&&e.data?.type==='theme'&&e.data.value?.page===page){theme(e.data.value);applyCopy(e.data.value)}
    });
    const resize=()=>parent.postMessage({type:'resize',page,height:Math.ceil(document.body.getBoundingClientRect().height)},'*');
    new ResizeObserver(resize).observe(document.body);
@@ -224,13 +240,15 @@
    get('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.i);tasks[i][2]+=Number(b.dataset.shift);render(i)};render();
   }
  }
- function config(state,scene=''){
+ function config(state,scene='',copy={}){
+  const safeCopy={};
+  for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
- function html(state,scene=''){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene))+')<\/script></body></html>';
+ function html(state,scene='',copy={}){
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy)).replaceAll('<','\\u003c')+')<\/script></body></html>';
  }
  if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey};
  else window.PageTemplates={html,config,scenes,sceneKey};
