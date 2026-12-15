@@ -8,6 +8,11 @@ export function suggestion(query,items,options={}){
  const report=pagePlan(Object.values(plan.config).join(' '),{...options,device:plan.device});
  const sample=report.results[0];
  report.scene=templates.sceneKey(plan);
+ report.view=plan.components.find(v=>Object.hasOwn(templates.variants[report.scene||plan.config.page],v.code))?.code;
+ if(report.view){
+  delete sample.image;
+  if(sample.url)sample.url+='&view='+report.view;
+ }
  if(report.scene){
   delete sample.image;
   if(sample.url){const url=new URL(sample.url);url.searchParams.set('scene',report.scene);sample.url=url.href.replaceAll('%2C',',')}

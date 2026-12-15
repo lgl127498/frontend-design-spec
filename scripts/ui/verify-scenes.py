@@ -23,6 +23,8 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
             assert f.is_disabled('#slot2')
             f.click('#book')
             f.wait_for_function("document.querySelector('#book').textContent==='取消预约'")
+            p.select_option('#variant','radio')
+            f.wait_for_function("document.body.dataset.variant==='radio'")
             p.click('#CL02')
             p.click('#copyEditor summary')
             payload='海岸 </script><script>throw 42</script>'
@@ -62,5 +64,14 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
         if key=='booking':
             assert p.inner_text('h1')==payload
             assert p.inner_text('#brand')=='春日工作室'
+    p.goto(studio)
+    p.locator('[data-brief]').first.click()
+    f=p.frames[1]
+    f.wait_for_selector('.rank')
+    f.click('#month')
+    for variant,selector in [('Q03','.donut'),('Q01','polyline'),('Q04','.rank')]:
+        p.select_option('#variant',variant)
+        f.wait_for_selector(selector)
+        assert '每四天' in f.inner_text('#range')
     assert not errors,errors
     print('Five scene flows and standalone exports passed')
