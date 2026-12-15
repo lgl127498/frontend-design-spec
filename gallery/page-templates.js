@@ -47,9 +47,19 @@
  .task{margin-top:12px}.task strong{display:block;margin:5px 0 12px;overflow-wrap:anywhere}.task .row{gap:5px}
  .task button{padding:5px 9px;font-size:13px}.count{font-size:13px;color:var(--accent)}
  .task .kicker{letter-spacing:.2px}.empty{padding:18px 0;text-align:center}.board{margin-bottom:14px}
+ .dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.dates button{padding:6px 0}.stack,.split>*{min-width:0}button:disabled{opacity:.58;cursor:default}
+ #orders{margin:18px 0;gap:8px}#orders label{display:flex;align-items:center;gap:10px}#orders input{accent-color:var(--accent);width:19px;margin:0}
+ .print{display:block;border-radius:var(--r);min-height:156px;background:radial-gradient(circle at 68% 41%,var(--on) 0 9%,transparent 9.5%),linear-gradient(149deg,transparent 54%,var(--accent) 54.2%),linear-gradient(32deg,var(--muted) 40%,var(--tint) 40.2%)}
+ .p1{background:radial-gradient(circle at 30% 40%,var(--surface) 0 8%,transparent 8.5%),linear-gradient(175deg,var(--tint) 50%,var(--muted) 50.3%,var(--ink) 100%)}
+ .p2,.hero{background:repeating-radial-gradient(ellipse at 0% 100%,var(--accent) 0 8%,var(--tint) 8.5% 13%,var(--ink) 13.5% 15%)}
+ .p3{transform:scaleX(-1)}.art{text-align:left}.art .row{margin-top:10px}.works{margin-bottom:14px}summary{cursor:pointer;padding:16px 0}
  @media(max-width:740px){.board,.grid{grid-template-columns:1fr}.board .box{padding:12px}}
  @media(max-width:620px){.split,.metrics{grid-template-columns:1fr}header{margin-bottom:18px}.poster{min-height:210px}.poster h1{font-size:38px}.poster svg{height:95%;right:-18%}.product{min-height:210px}.product svg{height:220px}h1{font-size:min(29px,var(--size))}.metrics{gap:7px}.metrics .box{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 12px}.number{font-size:23px}.metrics .number{margin:0}.bar small{font-size:10px}.bars{gap:2%}.tabs button{padding:6px 10px}.stack{gap:12px}.stack button.row{padding-inline:10px}header small{font-size:11px}.brand{font-size:16px}.choices button{padding-inline:10px}.box{padding:min(var(--gap),16px)}}
  `;
+ const scenes={
+  booking:['预约服务','山间瑜伽','Yoga studio'],records:['记录管理','商店工作台','Orders'],work:['作品展示','映像档案','Portfolio'],read:['内容阅读','日光书房','Journal'],brand:['品牌落地页','页间','Field Notes']
+ };
+ const sceneKey=plan=>Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
  function run(data){
   const get=id=>document.getElementById(id),box=get('body');
   const {page,brand,tag}=data;
@@ -70,6 +80,88 @@
    new ResizeObserver(resize).observe(document.body);
   }
   function button(label,id,chosen){return '<button id="'+id+'" aria-pressed="'+chosen+'">'+label+'</button>'}
+  const scene=data.scene;
+  const stack=(content)=>'<section class="box stack">'+content+'</section>';
+  const act=(label,id)=>'<button id="'+id+'" class="primary">'+label+'</button>';
+  if(scene==='booking'){
+   box.innerHTML='<div class="kicker">STUDIO 02　/　12 月</div><h1>晨间流瑜伽</h1><p>林老师 · 50 分钟 · 零基础可参加</p><div class="split">'+
+    stack('<h2>选择日期</h2><div class="dates" id="dates"></div><h2>选择时段</h2><div id="slots" class="stack"></div>')+
+    stack('<h2>预约详情</h2><strong id="chosen"></strong><p>二楼日光教室 · 提前 10 分钟签到</p><p role="status" id="result"></p>'+act('确认预约','book'))+'</div>';
+   let date=0,slot=0,booked=false,pending=false;
+   const times=['08:00','10:30','16:00'];
+   const days=['一','二','三','四','五','六','日'];
+   const slots=get('slots'),dates=get('dates');
+   function refresh(){
+    dates.innerHTML=days.map((day,i)=>button(day+'<br><b>'+(21+i)+'</b>','date'+i,i===date)).join('');
+    slots.innerHTML=times.map((time,i)=>button(time+'　'+(i===2?'已满':'余 '+(4+date%3-i-(booked&&slot===i?1:0))+' 位'),'slot'+i,i===slot)).join('');
+    get('chosen').textContent='12 月 '+(date+21)+' 日 · 周'+days[date]+'　'+times[slot];
+    get('result').textContent=pending?'正在确认…':booked?'已预约 · 演示名额已保留':'确认前可随时更改日期与时段';
+    get('book').textContent=pending?'请稍候':booked?'取消预约':'确认预约';
+    get('book').disabled=pending;
+    for(const el of box.querySelectorAll('#dates button,#slots button'))el.disabled=pending||booked||el.id==='slot2';
+   }
+   for(const el of [dates,slots])el.onclick=e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(el===dates)date=+b.id.slice(4);else slot=+b.id.slice(4);
+    refresh();get(b.id).focus();
+   };
+   get('book').onclick=()=>{pending=true;refresh();setTimeout(()=>{booked=!booked;pending=false;refresh();get('book').focus()},350)};
+   refresh();return;
+  }
+  if(scene==='records'){
+   const orders=['工作台灯','折叠边几','阅读灯','橡木托盘','白瓷杯'].map((name,i)=>({name,id:'NO. 10'+(28-i),done:i===2}));
+   box.innerHTML='<h1>订单处理</h1><div class="row"><input type="search" id="recordsQuery" aria-label="按品名搜索" placeholder="搜索商品"><select id="stageFilter" aria-label="订单状态"><option>全部状态</option><option>待处理</option><option>已处理</option></select></div><div id="orders" class="stack"></div><div class="row"><p role="status" id="result"></p><button id="finish">批量处理</button></div>';
+   const picked=new Set();
+   function draw(msg=''){
+    const rows=orders.filter(o=>o.name.includes(get('recordsQuery').value.trim())&&(!get('stageFilter').selectedIndex||get('stageFilter').selectedIndex===1+Number(o.done)));
+    get('orders').innerHTML=rows.map(o=>'<div class="box row"><label><input type="checkbox" '+(o.done?'disabled':'')+' data-order="'+orders.indexOf(o)+'" '+(picked.has(o)?'checked':'')+'> '+o.name+'</label><small>'+o.id+'</small><strong>'+(o.done?'已处理':'待处理')+'</strong></div>').join('')||'<p>没有匹配的订单，试试其他条件。</p>';
+    get('result').textContent=msg+'共 '+rows.length+' 条 · 已选 '+picked.size+' 条';get('finish').disabled=!picked.size;
+   }
+   get('orders').onchange=e=>{const o=orders[e.target.dataset.order];if(e.target.checked)picked.add(o);else picked.delete(o);draw();get('orders').querySelector('[data-order="'+orders.indexOf(o)+'"]').focus()};
+   get('recordsQuery').oninput=get('stageFilter').onchange=()=>{picked.clear();draw()};
+   get('finish').onclick=()=>{const n=picked.size;for(const o of picked)o.done=true;picked.clear();draw('已处理 '+n+' 条。')};
+   draw();return;
+  }
+  if(scene==='work'){
+   const works=['雨后的桥','雾与海','回声剧场','山间小屋'];
+   box.innerHTML='<div class="row"><h1>浮光作品集</h1><div class="tabs">'+['全部','建筑','自然'].map((n,i)=>button(n,'type'+i,!i)).join('')+'</div></div><p>2024 — 2026　/　空间与风景习作</p><div class="split works" id="works"></div><p id="result" role="status"></p>';
+   function filter(kind){
+    get('works').innerHTML=works.map((n,i)=>!kind||kind===1+i%2?'<button class="box art" data-index="'+i+'"><span class="print p'+i+'"></span><span class="row">'+n+'<small>0'+(i+1)+' ↗</small></span></button>':'').join('');
+    for(let i=0;i<3;i++)get('type'+i).setAttribute('aria-pressed',i===kind);
+    get('result').textContent='选择作品查看创作说明';
+   }
+   for(let i=0;i<3;i++)get('type'+i).onclick=()=>filter(i);
+   get('works').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const i=+b.dataset.index;
+    get('result').textContent=works[i]+' · '+['用桥拱框住雨后低垂的云层。','在日出前记录海雾的层次。','以剧场的曲线表现回声。','把小屋藏在清晨的树影里。'][i];
+    for(const card of get('works').children)card.setAttribute('aria-pressed',card===b);
+    get('result').scrollIntoView({block:'nearest'});
+   };
+   filter(0);return;
+  }
+  if(scene==='read'){
+   const chapters=[['寻找光线','清晨走到窗前，观察桌面的阴影。柔和的侧光会把纸张上的细小纹理一层层显出来。','先关掉室内灯，让画面里只保留一种光源。'],['选择构图','试着沿着窗框取景，保留一点墙面和天空。让主体偏离中心，给视线留出移动的空间。','分别拍一张横幅与竖幅，比较留白。'],['编辑成组','把照片按色温和明暗摊开。保留一张安静的远景，让它和细节照片交替出现。','删掉内容重复的照片，再读一遍整个故事。']];
+   box.innerHTML='<p>影像笔记　/　入门指南</p><h1>自然光摄影手记</h1><div class="grid">'+stack('<small id="chapterNo"></small><h2 id="chapterTitle"></h2><div class="print p1"></div><div id="copyText"></div><p id="tip"></p><div class="row"><button id="back">上一章</button><button id="next">下一章</button></div>')+stack('<h2>章节目录</h2>'+chapters.map(([n],i)=>button(n,'chapter'+i,false)).join(''))+'</div>';
+   let pos=0;
+   function read(i){
+    pos=i;get('chapterNo').textContent='第 '+(i+1)+' / 3 章';get('chapterTitle').textContent=chapters[i][0];
+    get('copyText').textContent=chapters[i][1];get('tip').textContent='练习 · '+chapters[i][2];
+    get('back').disabled=!i;get('next').disabled=i===2;
+    for(let j=0;j<3;j++)get('chapter'+j).setAttribute('aria-pressed',i===j);
+   }
+   for(let i=0;i<3;i++)get('chapter'+i).onclick=()=>read(i);
+   get('next').onclick=()=>read(pos+1);get('back').onclick=()=>read(pos-1);read(0);return;
+  }
+  if(scene==='brand'){
+   box.innerHTML='<div class="split">'+stack('<div class="kicker">FIELD NOTES　/　01</div><h1>为团队留一本工作手记</h1><p>把会议、灵感与待办收在同一页。项目负责人可以直接查看本周的三件要事。</p>'+act('体验工作手记','try')+'<p id="result" role="status"></p>')+'<div class="print hero"></div></div><div class="metrics">'+['随手记录','同步进度','按周回顾'].map((n,i)=>stack('<small>0'+(i+1)+'</small><h2>'+n+'</h2>')).join('')+'</div><details><summary>设计团队怎样使用？</summary><p>每周一列出目标，周五把完成的设计稿整理成一份回顾。</p></details>';
+   get('try').onclick=()=>{
+    if(get('note')){get('note').focus();return}
+    const input=document.createElement('input');input.id='note';input.placeholder='写下第一条待办';input.setAttribute('aria-label',input.placeholder);
+    get('try').after(input);input.focus();input.oninput=()=>get('result').textContent=input.value?'已记录在本次演示，刷新后清空。':'';
+   };
+   return;
+  }
   if(page==='PG01'){
    box.innerHTML='<div class="row"><div><h1>访问概览</h1><p id="range"></p></div><div class="tabs">'+button('近 7 天','week',true)+button('近 28 天','month',false)+'</div></div><div id="stats" aria-live="polite"></div>';
    function chart(month){
@@ -132,14 +224,14 @@
    get('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.i);tasks[i][2]+=Number(b.dataset.shift);render(i)};render();
   }
  }
- function config(state){
+ function config(state,scene=''){
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,...pages[page],...styles[style],colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
- function html(state){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+PageKit.groups.page[state.page].name+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state))+')<\/script></body></html>';
+ function html(state,scene=''){
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene))+')<\/script></body></html>';
  }
- if(typeof module==='object'&&module.exports)module.exports={html,config};
- else window.PageTemplates={html,config};
+ if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey};
+ else window.PageTemplates={html,config,scenes,sceneKey};
 })(typeof module==='object'&&module.exports?require('./page-kit.js'):window.PageKit);
