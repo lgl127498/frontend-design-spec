@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import advice from '../skills/frontend-design-spec/ui-library/recommend.js';
+import {catalog} from '../skills/frontend-design-spec/scripts/find-ui.mjs';
+const data=await readFile(new URL('../evaluations/briefs/cases.json',import.meta.url));
+const cases=JSON.parse(data);
+const {items}=await catalog();
+const plan=q=>advice.recommend(q,items);
+test('Fixed routing set covers scenario, device and clarification',()=>{
+ assert.equal(createHash('sha256').update(data).digest('hex'),'2146b292d7d182b073cb0fff49ba4947e8223bd9818c00ab833a7c504f345386');
+ for(const [q,expected,device] of cases){
+  if(!device){assert.throws(()=>plan(q),/主要操作|首要任务/);continue}
+  const r=plan(q);
+  assert.equal(r.scenario,expected,q);
+  assert.equal(r.device,device,q);
+ }
+});
+test('Brief fields retain actors, objects, actions, constraints, periods and exclusions',()=>{
+ const results=cases.map(([q],i)=>i<4?plan(q).intent:null);
+ assert.deepEqual(results.slice(0,4).map(r=>r.profile),['court','rates','shoes','books']);
+ assert.deepEqual(results[0].constraints,['连续两段','显示总价']);
+ assert.equal(results[1].user,'运营团队');
+ assert.equal(results[1].period,'近30天');
+ assert.equal(results[1].metric,'退款率');
+ assert.equal(results[1].subject,'门店');
+ assert.ok(results[2].actions.includes('订阅到货'));
+ assert.ok(results[3].actions.includes('续借'));
+ const partial=plan('手机预约球场，不要显示总价').intent;
+ assert.ok(!partial.constraints.includes('显示总价'));
+ assert.ok(partial.exclusions.includes('显示总价'));
+});

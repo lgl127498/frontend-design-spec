@@ -23,9 +23,9 @@ export function suggestion(query,items,options={}){
 }
 export function suggestionReply(report,caps){
  const {advice:a,results:[sample]}=report;
- const out=['**'+a.scenario+' · '+(a.device==='mobile'?'手机优先':'自适应')+'**',a.layout];
+ const out=['**'+a.scenario+' · '+(a.device==='mobile'?'手机优先':'自适应')+'**',advice.summary(a.intent),a.layout];
  if(sample.image&&caps.includes('inline')&&caps.includes('local'))out.push('![内置模板效果]('+encodeURI(report.base+sample.image)+')');
- const title=report.scene?'场景交互演示':'内置模板演示';
+ const title=a.intent.profile?'当前仅提供基础风格参考':report.scene?'场景交互演示':'内置模板演示';
  out.push(title+'。组件样件可单独查看。'+(sample.url?' [预览搭配]('+sample.url+')':caps.includes('local')?' [工作室]('+encodeURI(report.base+report.studio)+')，按名称依次选择。':''));
  out.push(a.choices.map(c=>'- **'+c.id+' '+c.name+'**　'+c.reason).join('\n'));
  if(a.components.length)out.push(a.components.map(c=>{

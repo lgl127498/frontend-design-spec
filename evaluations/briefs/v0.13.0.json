@@ -1,0 +1,54 @@
+{
+  "total": 30,
+  "passed": 22,
+  "failed": [
+    {
+      "id": 2,
+      "expected": "数据分析",
+      "actual": "任务协作",
+      "pass": false
+    },
+    {
+      "id": 4,
+      "expected": "图书借阅",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 7,
+      "expected": "数据分析",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 8,
+      "expected": "数据分析",
+      "actual": "品牌落地页",
+      "pass": false
+    },
+    {
+      "id": 9,
+      "expected": "数据分析",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 25,
+      "expected": "品牌落地页",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 27,
+      "expected": "图书借阅",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 28,
+      "expected": "图书借阅",
+      "actual": "澄清",
+      "pass": false
+    }
+  ]
+}

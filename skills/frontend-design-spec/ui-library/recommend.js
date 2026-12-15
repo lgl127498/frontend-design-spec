@@ -1,7 +1,12 @@
 // Shared deterministic matcher. Only catalog IDs cross the preview boundary.
 (function(kit){
  const scenarios=[
-  {name:'数据分析',page:'PG01',match:/数据看板|仪表盘|数据大屏|经营分析|运营分析|数据分析|报表|雷达|dashboard|analytics|reporting/i,
+  {name:'图书借阅',page:'PG04',preset:['VS01','CL02','TY01'],match:/图书借阅|借还书|续借|借书|还书|借阅期限|library (book|loan)|book renewal/i,
+   cues:[/借阅|借还/i,/读者证|library card/i],
+   layout:'识别图书 → 借阅期限 → 续借或归还 → 操作回执',why:'先确认图书和到期日，再决定是否续借。',
+   parts:[['I01','定位图书'],['K01','区分续借和归还'],['X01','反馈处理结果']],
+   guard:'归还后停止续借，续借后更新到期日。'},
+  {name:'数据分析',page:'PG01',match:/退款率|转化率|排名|排行|趋势|refund rates?|conversion rates?|ranking|数据看板|仪表盘|数据大屏|经营分析|运营分析|数据分析|报表|雷达|dashboard|analytics|reporting/i,
    cues:[/指标|访问量|流量|销售额|营收|metrics?|revenue/i,/趋势|环比|同比|trends?/i,/分析|统计|监测|monitor/i],
    layout:'时间范围 → 核心指标 → 趋势与来源 → 详情入口',why:'先确认统计范围，再比较变化和来源。',
    parts:[['Y04','快速切换常用时间段'],['O03','把指标与变化方向放在一起'],['Q01','查看连续周期的走势']],
@@ -58,13 +63,36 @@
  };
  const labels={style:'风格',color:'配色',font:'字体'};
  const keyFor=id=>Object.keys(kit.groups).find(k=>Object.hasOwn(kit.groups[k],id));
- function rank(s,q){return (s.match.test(q)?4:0)+s.cues.filter(rx=>rx.test(q)).length}
+ function rank(s,q){
+  let score=(s.match.test(q)?4:0)+s.cues.filter(rx=>rx.test(q)).length;
+  if(s.name==='数据分析'&&/退款率|转化率|趋势|排行|排名|refund rate/i.test(q))score+=4;
+  if(s.name==='品牌落地页'&&/官网|落地页|marketing site/i.test(q))score+=3;
+  return score;
+ }
+ function parseIntent(q,s,device,exclusions){
+  const user=q.match(/运营团队|运营同事|客服|读者|研发成员|项目经理|设计师|商家|会员|摄影师|顾客|管理员|学生|教师|消费者|店长|管理员|manager|customer|reader|member/i)?.[0];
+  const subject=q.match(/羽毛球场|网球场|篮球场|球场|运动场地|门店|分店|渠道|跑鞋|运动鞋|球鞋|鞋码|图书|咖啡机|订单|工单|团队任务|任务|文章|作品集|产品|瑜伽课|课程|store|branch|shoe|book|court|order/i)?.[0];
+  const metric=q.match(/退款率|转化率|销售额|访客|访问量|营收|refund rates?|conversion rates?/i)?.[0];
+  const period=q.match(/(?:近|过去|最近)?\s*\d+\s*(?:天|日|周|个月|days?)|本月|本周|上周|按周/i)?.[0]?.trim();
+  const hits=rules=>rules.filter(([,rx])=>rx.test(q)).map(([name])=>name);
+  const actions=hits([['选场地',/场地|球场|court/i],['预约',/预约|预订|booking|book a/i],['查看排名',/排名|排行|ranking/i],['筛选',/筛选|filter/i],['选尺码',/尺码|鞋码|size/i],['选颜色',/颜色|color/i],['订阅到货',/到货|补货|缺码|notify/i],['扫码',/扫码|scan/i],['借阅',/借阅|借还|checkout/i],['续借',/续借|renew/i],['归还',/归还|还书|return book/i],['批量操作',/批量|batch/i],['报名',/报名|注册参会|register/i],['候补',/候补|waitlist/i],['搜索',/搜索|search/i]]);
+  const constraints=hits([['连续两段',/连续(?:的)?(?:两|2)个?时段|(?:两|2)个?连续时段|two consecutive/i],['显示总价',/总价|合计|total price/i],['缺货提醒',/缺码|缺货|到货|restock/i],['显示到期日',/期限|到期|due date/i],['显示门店名',/门店名称|店名|store name/i]]);
+  let profile='';
+  if(s.name==='预约服务'&&/球场|场地|court/i.test(q))profile='court';
+  if(s.name==='数据分析'&&/退款率|转化率|refund rates?|conversion rates?/i.test(q))profile='rates';
+  if(s.name==='商品选购'&&/鞋|shoe|sneaker/i.test(q))profile='shoes';
+  if(s.name==='图书借阅')profile='books';
+  return {user:user||null,subject:subject||s.name,device,actions,metric:metric||null,period:period||null,constraints,exclusions,profile};
+ }
+ function summary(intent){
+  return [intent.user,intent.subject,intent.device==='mobile'?'手机':'自适应',intent.metric,intent.period,...intent.actions,...intent.constraints,...intent.exclusions.map(v=>'排除'+v)].filter(Boolean).join(' · ');
+ }
  function recommend(brief,items,options={}){
   const text=brief.trim();
   if(!text||text.length>600)throw Error('请用 1 到 600 个字符描述谁在什么设备上完成什么操作。');
   const pins={},excluded=new Set(),omitted=new Set(),required=new Set();
   const pieces=text.replace(/(不要|避免|不用|不想要|不需要)(深色|暗色|黑白|蓝色|红色|紫色|卡片|弹窗|表格|衬线)(?:风格|主题|模式)?(?:的|用|做|想要)/g,'$1$2，').split(/[,，。；;！!？?\n]|(?:但|改用|换成|而是|只要)/i);
-  const positive=[];
+  const positive=[],exclusions=[];
   for(const part of pieces){
    const chunks=part.split(/(不要|不需要|避免|不用|不想要|去掉|不使用|不含|禁止|排除|\b(?:avoid|without|no|not)\b)/i);
    chunks.forEach((section,i)=>{
@@ -84,6 +112,7 @@
      }
     }
     if(negative){
+     if(section.trim())exclusions.push(section.trim());
      for(const list of Object.values(signals))for(const [id,rx] of list){
       if(id==='TY02'&&/无衬线|sans[- ]?serif/i.test(section))continue;
       if(rx.test(section))excluded.add(id);
@@ -103,6 +132,7 @@
   if(!pins.page&&!ranked[0].n)throw Error('还无法判断主要操作。请补充具体任务，例如查趋势、选场次、预约时段或处理订单。');
   if(!matching&&(ranked[0].n===ranked[1].n||(!pins.page&&ranked[1].n>=4&&ranked[0].n-ranked[1].n<=1)))throw Error('请指出首要任务，或用模板编号区分「'+ranked[0].s.name+'」和「'+ranked[1].s.name+'」。');
   const s=(matching||ranked[0]).s;
+  const intent=parseIntent(q,s,device,exclusions);
   const config=kit.resolve([pins.page||s.page,...(s.preset||[])]);
   if(excluded.has(config.page))throw Error('匹配到的模板已被排除，请选择其他模板编号。');
   if(/浅色|亮色|light (mode|theme)/i.test(q))excluded.add('CL04');
@@ -136,6 +166,9 @@
    parts[parts.findIndex(([id])=>id.startsWith('Q'))]=['Q03','展示各部分占总量的比例'];
    layout=layout.replace(/趋势与来源|指标排名/,'占比构成');
   }
+  if(intent.profile==='court')layout='选择场地 → 选择时段 → 核对总价 → 确认预约';
+  if(intent.profile==='rates')layout='统计周期 → '+(intent.subject==='渠道'?'渠道':'门店')+' → '+intent.metric+'排名';
+  if(intent.profile==='shoes')layout='颜色与尺码 → 库存 → 加购或到货提醒';
   const entries=[];
   function add(code,reason){
    if(omitted.has(code)){
@@ -156,7 +189,7 @@
    else add('S02','收起菜单，为主区保留宽度');
   }
   if(/搜索|search/i.test(q))add('I01','在当前结果中即时查找');
-  return {brief:text,scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:s.guard,config,device,notes,components:entries};
+  return {brief:text,intent,scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:s.guard,config,device,notes,components:entries};
  }
  function explain(plan,state=plan.config){
   return Object.entries(state).map(([key,id])=>{
@@ -173,7 +206,7 @@
    components?'候选组件为 '+components+'。':'',...visual,
    '以上为候选参数，已有品牌与明确的修改边界优先。'+plan.guard+' 核对键盘、触控、空状态和异常恢复。同步预览、修改指引和设计规格。'].filter(Boolean).join('\n');
  }
- const api={recommend,explain,prompt};
+ const api={recommend,explain,prompt,summary};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else window.PageAdvice=api;
 })(typeof module==='object'&&module.exports?require('./page-kit.js'):window.PageKit);
