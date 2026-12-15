@@ -25,6 +25,11 @@
 <div class="why-row"><a id="jump" href="#preview">查看预览 ↓</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
 </div>
 </section>
+<details class="drawer project" id="project"><summary>保存与恢复方案</summary>
+<p>保存配色、字体、设备、场景、组件样式与自定义文案。文件不含需求原文、操作进度和推荐理由。</p>
+<div class="row"><button id="saveProject">下载方案 JSON</button><button id="openProject">导入方案</button><button id="undoProject" disabled>撤销导入</button></div>
+<input type="file" hidden id="projectFile" accept=".json,application/json">
+</details>
 <div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
 <div class="layout">
 <aside aria-label="方案设置">
