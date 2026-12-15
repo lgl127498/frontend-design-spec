@@ -40,8 +40,10 @@ textarea{margin-top:10px;line-height:1.65}
 <div id="pair"></div>
 <section class="promptBox" aria-label="复用案例">
 <div class="row"><h2>把这个改法用到项目里</h2><button id="copyCase" class="primary">复制修改指令</button></div>
-<p>已安装 Skill 的项目可直接使用。Claude Code 将开头的 $ 换成 /。</p>
+<div class="formatRow"><label for="promptFormat">提示词格式</label>
+<select id="promptFormat"><option value="plain">通用 AI</option><option value="dollar">Skill · $</option><option value="slash">Skill · /</option></select></div>
+<p id="formatHint"></p>
 <textarea id="instruction" rows="5" readonly aria-label="完整修改指令"></textarea><div id="status" role="status"></div>
 <p>根据常见业务需求制作，使用模拟数据。两版可分别操作，进入工作室后会从初始数据开始。</p>
 </section></main>
-<script src="setup.js"></script><script src="page-kit.js"></script><script src="page-templates.js"></script><script src="cases.js"></script></body></html>
+<script src="setup.js"></script><script src="prompt-format.js"></script><script src="page-kit.js"></script><script src="page-templates.js"></script><script src="cases.js"></script></body></html>

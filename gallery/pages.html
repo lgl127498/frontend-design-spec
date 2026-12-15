@@ -100,8 +100,11 @@
 <dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
 <div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
 <p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
-<p class="start">要在项目中使用这条指令？<button data-install>安装 Skill</button></p>
+<div class="formatRow"><label for="promptFormat">提示词格式</label>
+<select id="promptFormat"><option value="plain">通用 AI</option><option value="dollar">Skill · $</option><option value="slash">Skill · /</option></select></div>
+<p id="formatHint"></p>
+<p class="start">需要在项目里直接调用？<button data-install>安装 Skill</button></p>
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
-<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="artwork.js"></script><script src="pages.js"></script>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="prompt-format.js"></script><script src="artwork.js"></script><script src="pages.js"></script>
 </body></html>

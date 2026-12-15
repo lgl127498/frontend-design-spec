@@ -136,7 +136,8 @@
   const content=prompt(list,mode);
   const brief=by('brief').value.trim();
   const prefix='$frontend-design-spec '+mode+' ';
-  by('prompt').value=list.length?prefix+(brief?brief+'。':'')+content.slice(prefix.length):'';
+  const command=list.length?prefix+(brief?brief+'。':'')+content.slice(prefix.length):'';
+  by('prompt').value=PromptFormat.format(command,list);
   by('notice').textContent=list.length?'复制后粘贴给助手执行。每类只保留最后选中的一款。':'请先在卡片上选择要组合的样件。';
   by('copy').disabled=!list.length;
   by('clear').hidden=Boolean(single)||!list.length;
@@ -162,6 +163,7 @@
  by('basket').onclick=()=>show(null);
  by('close').onclick=()=>by('commands').close();
  by('clear').onclick=()=>{selected.clear();updateCards();by('commands').close()};
+ PromptFormat.onChange(updatePrompt);
  by('brief').oninput=updatePrompt;
  for(const id of ['edit','full'])by(id).onclick=()=>{mode=id;updatePrompt()};
  by('copy').onclick=async()=>{
