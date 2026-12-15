@@ -119,9 +119,40 @@
    if(plan.device!==device)plan=PageAdvice.recommend(plan.brief,window.galleryData.items,{device});
    showAdvice();
   }
+  invalidate();
   if(web)history.replaceState(null,'',url());
  }
- function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant,flow,custom)},'*')}
+ let revision=0,checked='';
+ function fingerprint(){return JSON.stringify([snapshot(),plan?.intent])}
+ function invalidate(){
+  if(!checked||checked===fingerprint())return;
+  checked='';revision++;$('runAudit').disabled=false;
+  $('auditReport').replaceChildren();$('auditState').textContent='方案已变化，请重新检查';
+ }
+ async function audit(){
+  const id=++revision;
+  checked=fingerprint();$('runAudit').disabled=true;
+  $('auditReport').replaceChildren();$('auditState').textContent='正在检查…';
+  const line=text=>{const li=document.createElement('li');li.textContent=text;$('auditReport').append(li)};
+  try{
+   const html=PageTemplates.html(state,scene,currentCopy(),variant,flow,custom);
+   const rows=await StudioAudit(html,scene||state.page,PageTemplates.flow(flow));
+   if(id!==revision)return;
+   const tested=rows[0].tested.filter(k=>rows[1].tested.includes(k));
+   const intent=plan?.intent;
+   const pending=intent?[...intent.actions,...intent.constraints].filter(k=>!tested.includes(k)):[];
+   for(const r of rows)line(r.width+'px · '+(r.issues.length?r.issues.join('，'):'无横向溢出，按钮高度与名称检查通过'));
+   line('两端均已验证的操作与条件 · '+(tested.join('、')||'暂无'));
+   if(intent?.exclusions.length)pending.push('排除项 '+intent.exclusions.join('、'));
+   if(pending.length)line('需人工核对 · '+pending.join('、'));
+   const problems=rows.filter(r=>r.issues.length).length;
+   $('auditState').textContent=problems?'发现问题，展开查看':pending.length?'样例通过，另有待核对项':'两种宽度的样例检查通过';
+  }catch{
+   if(id===revision)$('auditState').textContent='检查未完成，请重试';
+  }finally{if(id===revision)$('runAudit').disabled=false}
+ }
+ $('runAudit').onclick=audit;
+ function updateTheme(){invalidate();preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant,flow,custom)},'*')}
  preview.onload=updateTheme;
  window.addEventListener('message',e=>{
   if(e.source===preview.contentWindow&&e.data?.type==='resize'&&e.data.page===state.page&&Number.isFinite(e.data.height)){
@@ -179,7 +210,7 @@
    const changed=!!next.intent.profile||state.page!==next.config.page||scene!==nextScene;scene=nextScene;
    variant=next.components.find(c=>Object.hasOwn(PageTemplates.variants[scene||next.config.page],c.code))?.code||'';
    clearAdvice();plan=next;state={...next.config};phone=plan.device==='mobile';
-   render(changed);
+   render(changed);audit();
    $('message').textContent='';
   }catch(err){leavePlan();$('issue').textContent=err.message;$('brief').focus()}
  };
@@ -190,6 +221,7 @@
  function leavePlan(){
   clearAdvice();
   if(scene){scene='';render(true)}
+  invalidate();
  }
  $('brief').oninput=()=>{leavePlan();fitBrief()};
  $('brief').onkeydown=e=>{
