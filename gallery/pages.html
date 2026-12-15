@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>页面设计工作室 · Frontend Design Spec</title>
+<meta property="og:title" content="同一页，三种设计 · Frontend Design Spec">
+<meta property="og:description" content="比较能操作的页面，选一版，再改细节。免费在线体验 13 个场景。">
+<meta property="og:image" content="https://lgl127498.github.io/frontend-design-spec/images/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/lgl.svg">
 <link rel="stylesheet" href="pages.css">
 </head>
@@ -10,7 +14,7 @@
 <header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="LGL">页面设计工作室</div><a href="cases.html">设计案例</a><a id="gallery" href="index.html">组件图鉴 ↗</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
 <main class="wrap">
 <div class="intro row"><div><h1>选一版，再改细节</h1><p>用内置样例试设计。切换模板会重置演示进度。</p></div>
-<div class="row actions"><button id="share">复制链接</button><button id="export">导出 HTML</button><button id="bundle">三文件 ZIP</button><button id="use" class="primary">引用方案 ↗</button></div></div>
+<div class="row actions"><button id="share">复制链接</button><button id="art" aria-haspopup="dialog">分享图片</button><button id="export">导出 HTML</button><button id="bundle">三文件 ZIP</button><button id="use" class="primary">引用方案 ↗</button></div></div>
 <section class="advisor" aria-label="需求推荐">
 <form id="suggest" autocomplete="off">
 <label for="brief">你想设计什么？</label>
@@ -80,16 +84,24 @@
 </details>
 </main>
 <dialog id="compareDialog" aria-labelledby="compareTitle">
-<div class="row"><h2 id="compareTitle">比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="closeCompare">返回编辑</button></div></div>
+<div class="row"><h2 id="compareTitle" tabindex="-1" autofocus>比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="closeCompare">去编辑</button></div></div>
 <p id="compareNote"></p>
-<a class="caseLink" href="cases.html">看修改前后与提示词 →</a>
+<div class="row shareRow"><a class="caseLink" href="cases.html">修改案例 →</a><button id="shareCompare">复制对比链接</button></div>
+<p id="compareStatus" role="status"></p><input hidden id="compareManual" readonly aria-label="手动复制对比链接">
 <div id="boardTabs" aria-label="切换设计方案"></div>
 <div id="boards"></div></dialog>
+<dialog id="artDialog" aria-labelledby="artTitle">
+<div class="row"><h2 id="artTitle">分享图片</h2><button id="closeArt">关闭</button></div>
+<p>使用当前设计与初始演示数据。图片包含手动样式，不含需求原文和操作进度。</p>
+<label class="variation">图片类型<select id="artMode"><option value="card">方案卡片 · 3∶4</option><option value="page">整页效果图 · 2 倍</option></select></label>
+<label class="row" id="consent"><input type="checkbox" id="artCopy">包含自定义文案</label>
+<div class="row"><p id="artStatus" role="status"></p><button id="saveArt" class="primary" disabled>下载 PNG</button></div>
+<img id="artPreview" alt="待保存图片预览" hidden></dialog>
 <dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
 <div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
 <p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
 <p class="start">要在项目中使用这条指令？<button data-install>安装 Skill</button></p>
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
-<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="pages.js"></script>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="artwork.js"></script><script src="pages.js"></script>
 </body></html>

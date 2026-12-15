@@ -73,7 +73,6 @@ summary{cursor:pointer;color:#4539ad;font-size:14px;line-height:44px;width:fit-c
  #compareDialog .compareTools{width:100%;justify-content:flex-start;margin-bottom:5px}
  .compareTools a,.compareTools button{font-size:13px;padding-inline:7px}
  #closeCompare{margin-left:auto}
- #boards iframe{height:clamp(210px,calc(91dvh - 366px),570px)}
  #boards h3{font-size:15px}
  #boards p{font-size:13px}
  #setup h2{font-size:16px}
@@ -84,5 +83,35 @@ summary{cursor:pointer;color:#4539ad;font-size:14px;line-height:44px;width:fit-c
 #compareNote{margin-bottom:0}
 @media(max-width:620px){
  header .wrap>a{padding-inline:4px;font-size:12px}
- #boards iframe{height:clamp(205px,calc(91dvh - 410px),570px)}
+}
+#consent{justify-content:flex-start;cursor:pointer;font-size:14px;min-height:44px}
+#consent input{width:19px;height:19px;margin:0}
+#artPreview{display:block;width:auto;max-width:100%;max-height:52dvh;margin:12px auto 0;border:1px solid #e1e4ef}
+#artDialog>p{margin:10px 0}
+#artDialog .variation{padding-inline:0}
+.shareRow{margin-bottom:8px}
+#compareStatus:not(:empty){margin:4px 0 8px;color:#4733c9}
+#compareManual{font-size:14px}
+@media(max-width:620px){
+ #compareNote{font-size:12px}
+ #boards iframe{height:clamp(235px,calc(94dvh - 350px),640px)}
+ #boards h3{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #boards small{margin:0 0 6px}
+ #boards p{line-height:1.4}
+ #compareDialog>.row:first-child{gap:0}
+ #compareDialog .compareTools{display:contents}
+ #compareDialog h2{font-size:16px}
+ .compareTools a,.compareTools button{font-size:12px;padding-inline:4px}
+ #closeCompare{margin-left:0}
+ .shareRow{margin-bottom:5px}
+ #compareDialog{max-height:98dvh}
+ #boardTabs button{font-size:12px}
+
+ #shareCompare{font-size:13px}
+ .actions button:last-child{grid-column:1/-1}
+}
+#compareTitle:focus{outline:none}
+@media(max-width:360px){
+ #compareDialog h2{font-size:14px}
+ .compareTools a,.compareTools button{font-size:12px;padding-inline:2px}
 }

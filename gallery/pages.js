@@ -86,12 +86,41 @@
   for(const k of Object.keys(PageKit.roles))delete custom[k];
   showTokens();updateTheme();
  };
+ $('art').onclick=()=>showArtwork(snapshot());
  const compare=$('compareDialog');
- compare.onclose=()=>{$('boards').replaceChildren();$('boardTabs').replaceChildren()};
+ // Validate every optional alternative. Do not pass through user text or arbitrary parameters.
+ function sharedOptions(base){
+  const raw=params.get('options');
+  if(!raw||params.get('compare')!=='design')return;
+  const parts=raw.split(',');
+  if(parts.length>2||new Set(parts).size!==parts.length)return;
+  const options=[base];
+  for(const id of parts){
+   const key=['style','font','color'].find(k=>Object.hasOwn(groups[k],id));
+   if(!key||base[key]===id)return;
+   options.push({...base,[key]:id});
+  }
+  return options;
+ }
+ let incoming;
+
+ compare.onclose=()=>{
+  if(web&&!compare.open)history.replaceState(null,'',url());
+  $('boards').replaceChildren();$('boardTabs').replaceChildren()};
  $('compareDesigns').onclick=()=>{
   const locked=$('brief').value.trim()?[...(plan?.locked||[])]:[];
   if(Object.keys(PageKit.roles).some(k=>custom[k]))locked.push('color');
-  const options=PageKit.alternatives(state,locked,plan?.excluded);
+  const options=incoming||PageKit.alternatives(state,locked,plan?.excluded);
+  incoming=null;
+  const ids=options.slice(1).map(o=>['style','font','color'].map(k=>o[k]!==state[k]?o[k]:'').join(''));
+  $('compareManual').hidden=true;$('compareStatus').textContent='';
+  $('shareCompare').hidden=options.length<2;
+  const link=web?url():'https://lgl127498.github.io/frontend-design-spec/gallery/pages.html'+new URL(url()).search;
+  const value=link+'&compare=design'+(ids.length?'&options='+ids.join(','):'');
+  if(web&&ids.length)history.replaceState(null,'',value);
+  $('shareCompare').onclick=()=>{
+   copy(value,$('compareManual'),$('compareStatus'),'已复制预设对比链接。');
+  };
   const boards=$('boards'),tabs=$('boardTabs');
   boards.replaceChildren();tabs.replaceChildren();
   function select(i){
@@ -99,6 +128,7 @@
    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   }
   $('compareNote').textContent=options.length===1?'现有约束锁定了可选风格、字体和配色。可在工作室手动修改。':(scene==='court'?'试着选场地和时段。':'试用不同风格。')+'各版独立试用，应用后只改设计，保留主预览进度。';
+  if(options.length>1)$('compareNote').textContent+=' 链接仅分享预设。';
   options.forEach((option,i)=>{
    const code='ABC'[i];
    const card=document.createElement('section'),name=document.createElement('h3'),desc=document.createElement('p');
@@ -434,5 +464,7 @@
   plan=PageAdvice.recommend(sceneBrief()+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
  }
  render(true);
- if(landing||(params.get('compare')==='design'&&params.get('install')!=='1'))$('compareDesigns').click();
+ if(landing||(params.get('compare')==='design'&&params.get('install')!=='1')){
+  incoming=sharedOptions(state);$('compareDesigns').click();
+ }
 })();
