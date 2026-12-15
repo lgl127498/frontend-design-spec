@@ -71,7 +71,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
             fits(frame)
         for width in [320,390,621,741,960]:
             doc.set_viewport_size({'width':width,'height':300})
-            for style in ['VS01','VS02','VS03','VS04']:
+            for style in ['VS01','VS02','VS03','VS04','VS05','VS06','VS07','VS08']:
                 for font in ['TY01','TY02','TY03']:
                     html = outer.evaluate('ids=>PageTemplates.html(PageKit.resolve(ids))',[code,style,font])
                     doc.set_content(html)
@@ -161,4 +161,4 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     assert not outer.is_visible('#advice') and not outer.input_value('#prompt')
     assert not errors, errors
     browser.close()
-    print('Studio passed, 240 viewport / template / style / font checks, four offline exports.')
+    print('Studio passed, 480 viewport / template / style / font checks, four offline exports.')

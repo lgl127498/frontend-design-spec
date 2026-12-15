@@ -10,9 +10,9 @@ import templates from '../skills/frontend-design-spec/ui-library/page-templates.
 import {pagePlan,isPageQuery,exportPage} from '../skills/frontend-design-spec/scripts/page-query.mjs';
 import {catalog} from '../skills/frontend-design-spec/scripts/find-ui.mjs';
 
-test('All 288 page combinations use the same tokens for preview and prompts',()=>{
+test('All 576 page combinations use the same tokens for preview and prompts',()=>{
  const combinations=Object.values(kit.groups).reduce((rows,g)=>rows.flatMap(r=>Object.keys(g).map(k=>[...r,k])),[[]]);
- assert.equal(combinations.length,288);
+ assert.equal(combinations.length,576);
  for(const ids of combinations){
   const c=kit.resolve(ids);
   assert.deepEqual(Object.values(c),ids);
@@ -56,7 +56,7 @@ test('Page queries preserve component ID space and only use matching real screen
  }
  assert.ok(isPageQuery('手机商品详情有哪些风格'));
  assert.equal(isPageQuery('商品详情页的按钮有哪些样式'),false);
- assert.deepEqual(pagePlan('手机商品详情有哪些风格').results.map(r=>r.config.page),Array(4).fill('PG03'));
+ assert.deepEqual(pagePlan('手机商品详情有哪些风格').results.map(r=>r.config.page),Array(8).fill('PG03'));
  assert.equal(pagePlan('PG02 配色方案').results.length,6);
  assert.equal(pagePlan('PG02 CL01').results[0].image,undefined);
  assert.equal(pagePlan('PG01 PG03 CL02').results[1].config.color,'CL02');

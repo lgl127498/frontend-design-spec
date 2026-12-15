@@ -110,3 +110,13 @@ test('A table reservation keeps capacity manual and flight bookings need clarifi
  assert.ok(dining.intent.constraints.includes('用餐人数'));
  assert.throws(()=>plan('A one way flight reservation'),/主要操作/);
 });
+
+test('New styles work with exclusions, the comparison view and handoff CSS',()=>{
+ for(const [style,word] of Object.entries({VS05:'点阵',VS06:'柔光',VS07:'票根',VS08:'色带'})){
+  const a=plan('球场预约，'+word+'，不要深色');
+  assert.equal(a.config.style,style);
+  assert.equal(kit.alternatives(a.config).length,3);
+  assert.ok(templates.html(a.config,'court').includes('[data-style='+style+']'));
+  assert.notEqual(a.config.color,'CL04');
+ }
+});

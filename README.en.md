@@ -2,7 +2,7 @@
 
 **Turn a short brief into an interactive prototype, a revision guide and a design spec your team can test.**
 
-[Open the studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.20.0/frontend-design-spec-v0.20.0-skill.zip) · [简体中文](README.md)
+[Open the studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.21.0/frontend-design-spec-v0.21.0-skill.zip) · [简体中文](README.md)
 
 [![Actual desktop chart and mobile booking prototypes](docs/media/studio-en.png)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)
 
@@ -28,7 +28,7 @@ The studio matches briefs locally against built-in examples. Its interface and s
 
 ## Install in your project
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.20.0/frontend-design-spec-v0.20.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.21.0/frontend-design-spec-v0.21.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.

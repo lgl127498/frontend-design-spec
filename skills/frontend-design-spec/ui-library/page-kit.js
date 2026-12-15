@@ -10,6 +10,10 @@
   VS01:{name:'轻盈卡片',radius:18,gap:20,title:30,note:'柔和阴影与分区卡片，适合分层浏览。'},
   VS02:{name:'海报主义',radius:4,gap:22,title:42,note:'粗边框、大标题、硬投影，突出核心动作。'},
   VS03:{name:'编辑排版',radius:0,gap:26,title:36,note:'以留白和细线划分内容，适合品牌与长阅读。'},
+  VS05:{name:'工程网格',radius:2,gap:16,title:32,note:'点阵底纹、定位线和窄标记条适合数据工具。密集数据需注意底纹干扰。'},
+  VS06:{name:'柔光浮层',radius:24,gap:24,title:34,note:'渐变光晕与悬浮面板强化主次。密集操作时留白较多。'},
+  VS07:{name:'票券印刷',radius:10,gap:18,title:36,note:'虚线分隔与票根细节突出确认信息，适合报名和预订。'},
+  VS08:{name:'色带分区',radius:14,gap:20,title:32,note:'反白页眉和面板色带划分区域。适合分步骤的工作台。'},
   VS04:{name:'紧凑工具',radius:8,gap:12,title:25,note:'缩紧容器与标题，保留触控面积，适合高频操作。'}
  };
  // canvas, surface, primary ink, secondary ink, accent, on-accent
@@ -75,7 +79,7 @@
    if(visual.some(k=>next[k]!==state[k]&&(locked.includes(k)||excluded.includes(next[k]))))return;
    if(!result.some(existing=>visual.every(k=>existing[k]===next[k])))result.push(next);
   }
-  for(const style of preferred[state.style])add({style});
+  for(const style of new Set([...(preferred[state.style]||['VS01','VS04']),...Object.keys(styles)]))add({style});
   for(const k of ['font','color'])for(const value of Object.keys(groups[k]))add({[k]:value});
   return result.slice(0,3);
  }
