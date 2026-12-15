@@ -2,6 +2,14 @@
  const $=id=>document.getElementById(id);
  const {groups,resolve,describe}=PageKit;
  const preview=$('preview');
+ const textFields=['brand','headline','intro'];
+ function currentCopy(){return Object.fromEntries(textFields.map(k=>[k,$(k+'Text').value.trim()]))}
+ function writeCopy(values){
+  for(const k of textFields)$(k+'Text').value=values[k]||'';
+  updateTheme();
+ }
+ for(const k of textFields)$(k+'Text').oninput=()=>updateTheme();
+ $('clearCopy').onclick=()=>writeCopy({});
  const params=new URLSearchParams(location.search);
  const labels={page:'页面模板',style:'视觉风格',color:'配色',font:'字体搭配'};
  let plan=null;
@@ -48,7 +56,7 @@
   }
   if(web)history.replaceState(null,'',url());
  }
- function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene)},'*')}
+ function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy())},'*')}
  preview.onload=updateTheme;
  window.addEventListener('message',e=>{
   if(e.source===preview.contentWindow&&e.data?.type==='resize'&&e.data.page===state.page&&Number.isFinite(e.data.height)){
@@ -65,7 +73,7 @@
   $('sampleNote').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · 模拟数据。编号链接可单独试用，部分组件仅供参考。';
   $('name').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · '+groups.style[state.style].name;
   $('note').textContent=groups.style[state.style].note;$('cost').textContent=scene?(plan?.guard||'切换模板可返回基础演示。'):groups.page[state.page].cost;
-  if(changePage)preview.srcdoc=PageTemplates.html(state,scene);else updateTheme();
+  if(changePage)preview.srcdoc=PageTemplates.html(state,scene,currentCopy());else updateTheme();
   device(phone);
  }
  function clearAdvice(){
@@ -125,7 +133,7 @@
  $('wide').onclick=()=>device(false);$('phone').onclick=()=>device(true);
  $('reset').onclick=()=>{state=plan?{...plan.config}:resolve([state.page]);render(false);$('message').textContent='已恢复推荐搭配。'};
  $('export').onclick=()=>{
-  const blob=new Blob([PageTemplates.html(state,scene)],{type:'text/html;charset=utf-8'});
+  const blob=new Blob([PageTemplates.html(state,scene,currentCopy())],{type:'text/html;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(scene?scene+'-':'')+Object.values(state).join('-')+'.html';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
@@ -133,6 +141,8 @@
  function setMode(m){
   mode=m;$('notice').hidden=!plan;
   $('prompt').value=plan?PageAdvice.prompt(plan,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
+  const copy=currentCopy();
+  if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
   for(const key of ['full','edit'])$(key).setAttribute('aria-pressed',mode===key);
  }
  $('full').onclick=()=>setMode('full');$('edit').onclick=()=>setMode('edit');

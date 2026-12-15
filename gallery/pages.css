@@ -40,3 +40,5 @@ summary{cursor:pointer;color:#4539ad;font-size:14px;line-height:44px;width:fit-c
 #jump{float:right;padding-inline:4px;font-size:13px}#notice{margin-bottom:8px}
 @media(max-width:620px){#brief{min-height:72px}.entry button{align-self:stretch}#privacy{width:100%}.why-row summary{font-size:13px}}
 #sampleNote{padding:0 12px 8px;font-size:13px}#stage{scroll-margin-top:36px}
+.drawer{padding:0 14px;border-top:1px solid #e1e4ef}.drawer[open]{padding-bottom:12px}.drawer summary{font-weight:650}.fields{display:grid;grid-template-columns:1fr 2fr;gap:10px;font-size:13px}.fields input,.fields textarea{font-size:16px;margin:4px 0 0}.fields label{min-width:0}.fields .span{grid-column:1/-1}.drawer>.row{margin-top:8px}
+@media(max-width:620px){.fields{grid-template-columns:1fr}.drawer>.row p{font-size:12px}}
