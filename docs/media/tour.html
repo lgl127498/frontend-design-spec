@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Frontend Design Spec · Studio tour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 55%,#6251d5,transparent 60%),#15162f;color:white;font:24px system-ui,sans-serif;display:flex;align-items:center;height:620px;padding:0 56px;justify-content:space-between}
+main{width:560px}header{font-size:23px;font-weight:600;display:flex;gap:14px;align-items:center}
+section{margin:96px 0 80px}b{font:600 19px monospace;color:#beb6ff}h1{font-size:42px;letter-spacing:-1.6px;margin:14px 0}p{margin:0;color:#d9d8ec}
+footer{display:flex;gap:9px}i{width:52px;height:6px;border-radius:9px;background:#ffffff36}i.on{background:#bcb6ff}
+iframe{border:0;border-radius:22px;width:390px;height:720px;box-shadow:0 10px 44px #07052257;pointer-events:none;transform:scale(.8);transform-origin:center}
+</style>
+<main><header><img width="42" src="../../skills/frontend-design-spec/assets/lgl.svg" alt="LGL">Frontend Design Spec</header>
+<section><b></b><h1></h1><p></p></section><footer><i></i><i></i><i></i><i></i><i></i></footer></main>
+<iframe title="Court booking" sandbox=""></iframe>
+<script>
+function caption(i,[title,desc]){
+ document.querySelector('b').textContent='0'+(i+1)+' / 05';
+ document.querySelector('h1').textContent=title;
+ document.querySelector('p').textContent=desc;
+ document.querySelectorAll('i').forEach((el,j)=>el.classList.toggle('on',i===j));
+}
+</script>

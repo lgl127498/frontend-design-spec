@@ -1,10 +1,20 @@
 # Frontend Design Spec
 
-**Turn a short brief into an interactive prototype, a revision guide and a design spec your team can test.**
+**Try three designs. Pick one. Tell your AI assistant exactly what to change.**
 
-[Open the studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.24.0/frontend-design-spec-v0.24.0-skill.zip) · [简体中文](README.md)
+[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip) · [简体中文](README.md)
 
-[![Actual desktop chart and mobile booking prototypes](docs/media/studio-en.png)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)
+[![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
+
+Explore built-in examples in the browser. Install the Skill for Codex or Claude Code to turn your own brief into an HTML prototype, a revision guide and a design spec.
+
+Install in your project for **Codex** with Git, Node.js 22.20+ and npm. This skips confirmation. Back up any existing installation.
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```
+
+[Claude Code command and examples](#install-in-your-project)
 
 ## Try it before installing
 
@@ -31,7 +41,13 @@ The studio matches briefs locally against built-in examples. Its interface and s
 
 ## Install in your project
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.24.0/frontend-design-spec-v0.24.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+**Claude Code** · Run in the project directory. This copies the default branch and skips confirmation.
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
+```
+
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.
@@ -46,21 +62,6 @@ $frontend-design-spec recommend A weekly sales dashboard with comparable ranking
 ```
 
 Use `full` for all three files, `spec` for just the specification, `preview` for a prototype or `quick` for a small component. Ask about a component by name to browse visual examples.
-
-<details>
-<summary>Install with the Skills CLI</summary>
-
-Run one command in the project directory. These copy the default branch and skip confirmation. Back up an existing installation first.
-
-```bash
-npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
-```
-
-```bash
-npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
-```
-
-</details>
 
 ## Data and scope
 
