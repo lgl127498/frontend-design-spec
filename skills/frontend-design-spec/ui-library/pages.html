@@ -9,8 +9,22 @@
 <body>
 <header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="LGL">页面设计工作室</div><a id="gallery" href="library.html">组件图鉴 ↗</a><button id="reset">恢复推荐</button></div></header>
 <main class="wrap">
-<div class="intro row"><div><h1>挑一套页面方案</h1><p>先选模板，再试不同的视觉搭配。换模板会重置演示进度。</p></div>
+<div class="intro row"><div><h1>页面方案推荐</h1><p>描述你的需求，或直接选择模板。换模板会重置演示进度。</p></div>
 <div class="row actions"><button id="share">复制链接</button><button id="export">导出 HTML</button><button id="use" class="primary">引用方案 ↗</button></div></div>
+<section class="advisor" aria-label="需求推荐">
+<form id="suggest" autocomplete="off">
+<label for="brief">你想设计什么？</label>
+<div class="entry"><textarea id="brief" rows="1" maxlength="600" spellcheck="false" placeholder="例如，手机上预约瑜伽课，想要温暖、轻盈的风格" aria-describedby="privacy"></textarea><button type="submit" class="primary" id="recommend">推荐方案</button></div>
+<div class="presets"><span>试一试</span><button type="button" data-brief="运营团队用电脑看销售额趋势与排名，蓝色，数字对齐">销售分析</button><button type="button" data-brief="手机上预约瑜伽课，选日期和时段，暖色卡片">课程预约</button><button type="button" data-brief="在手机上展示摄影作品集，黑白极简，衬线标题">摄影作品集</button><span id="privacy">仅在本页匹配，分享不含需求原文</span></div>
+</form>
+<p id="issue" role="alert"></p>
+<div id="advice" hidden>
+<div class="row"><strong id="scenario" role="status"></strong><button id="dismiss" type="button">清除推荐</button></div>
+<p id="structure"></p>
+<div id="parts"></div>
+<div class="why-row"><a id="jump" href="#preview">查看预览 ↓</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
+</div>
+</section>
 <div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
 <div class="layout">
 <aside aria-label="方案设置">
@@ -19,13 +33,15 @@
 </aside>
 <section class="canvas" aria-label="模板预览">
 <div class="bar row"><span id="recipe"></span><div class="row"><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
+<p id="sampleNote" hidden></p>
 <div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
 </section>
 </div>
 </main>
 <dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
 <div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
+<p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
-<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="pages.js"></script>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="pages.js"></script>
 </body></html>

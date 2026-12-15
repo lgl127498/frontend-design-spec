@@ -1,9 +1,9 @@
 ---
 name: frontend-design-spec
 license: MIT
-description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. 支持整页模板、风格、配色、字体搭配、前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
+description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. Recommend layouts, styles and components from a brief. 支持按需求推荐页面方案、整页模板、风格、配色、字体搭配、前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Frontend Design Spec
@@ -14,6 +14,7 @@ Create a frontend design understandable without the original conversation. Respo
 
 Honor explicit deliverables, paths and exclusions before defaults. A request for advice or evaluation alone does not authorize creating files. Interpret these optional leading words after the skill name as modes, not as a required CLI syntax:
 
+- **recommend** (also when asked which design fits a brief): follow [recommendation guidance](references/recommend.md). Give a concrete layout, relevant catalog examples, visual parameters, rationale and a testable acceptance step. Treat local matching as a starting point and verify user constraints. For full and edit requests use this reasoning within the requested mode. Recommendation alone creates no files and changes no project.
 - **styles** (also the default for a bare component name such as “侧边菜单栏” or “sidebar”, a request for variants, or a visual choice): follow [visual selection](references/style-selection.md). Use [chat display rules](references/display.md). Lead with the matching real screenshots in the reply when supported. For an interactive comparison or a request to try catalog samples, stay in styles mode and use the offline gallery or standalone HTML export. Apply the scope rules below before inspecting any project. Explain tradeoffs and supply a copyable prompt. Do not modify the user's current design until they request an edit.
 - **full** (default for a page or flow): produce exactly `DESIGN.md`, `GUIDE.md`, `PREVIEW.html` in one task directory. Include a visual design modification guide and an offline reading view for the documents. Start the handoff with the preview.
 - **quick** (default when asked to build a specific small component): concise rationale, parameters and edit tips inline plus a working `PREVIEW.html`. Do not inflate a small component into a page.

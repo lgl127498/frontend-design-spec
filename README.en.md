@@ -8,6 +8,16 @@
 
 Describe a page to your coding assistant. Test the flow in a browser, choose what to change, then hand off the interaction rules and acceptance criteria. The public demo and gallery work without installation. The demo UI and catalog are in Chinese. The Skill asks your assistant to respond in your language.
 
+## Get a recommendation
+
+In the [studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html), enter a brief and select **推荐方案**. Open a component link to try it, inspect the rationale, then select **引用方案** to copy a prompt. Review the original brief included in that prompt.
+
+```text
+$frontend-design-spec recommend Mobile class booking for a yoga studio. Pick a date and time first. Warm colors, no popups.
+```
+
+The studio and CLI match nine scenarios with local rules. Four built-in templates serve as visual references. Component samples open separately. Your assistant adapts the recommendation to the actual project. Share links and exported templates omit the brief.
+
 ## Try a page before installing
 
 [Open the mobile product page](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?ids=PG03,VS03,CL03,TY02&device=mobile). Choose a lamp color and add it to the bag. Change the palette and check that the selection stays intact. Combine 4 templates, 4 styles, 6 palettes and 3 system font pairings. Use **引用方案** for a generation or revision prompt and **导出 HTML** for a standalone demo. Sharing includes only built-in IDs and device mode. Exports start with fresh sample data.
@@ -53,7 +63,7 @@ Claude Code
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.7.0/frontend-design-spec-v0.7.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
+**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.8.0/frontend-design-spec-v0.8.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
 
 Start a new project session. In Claude Code use `/frontend-design-spec` in place of `$frontend-design-spec`. Both project installation paths have been tested. Model execution depends on the host and its credentials. See [compatibility notes](docs/compatibility.md).
 

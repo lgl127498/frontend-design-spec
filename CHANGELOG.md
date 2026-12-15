@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.8.0 — 2026-12-15
+
+- 增加 [recommend 模式](skills/frontend-design-spec/references/recommend.md)，根据需求推荐页面结构、视觉参数、组件和验收动作。
+- 工作室支持本地需求匹配、示例填入、推荐解释和手动调整。见[发行说明](docs/releases/v0.8.0.md)。
+
 ## 0.7.0 — 2026-12-15
 
 - [页面设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html)提供 4 个交互模板、4 种视觉风格、6 套配色和 3 组字体搭配。

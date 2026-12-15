@@ -29,7 +29,15 @@ if(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])==
  if(!['mobile','desktop'].includes(device))throw Error('Invalid device');
  const capabilities=option('caps')?.split(',')||(args.includes('--reply')?['text']:[]);
  const site=option('site')??process.env.FDS_GALLERY_BASE??(capabilities.includes('link')?'https://lgl127498.github.io/frontend-design-spec/':undefined);
- if(isPageQuery(query)){
+ if(args.includes('--recommend')||/^(recommend\b|推荐方案|需求推荐)/i.test(query)){
+  try{
+   const {suggestion,suggestionReply}=await import('./recommend.mjs');
+   const {items}=await catalog();
+   const report=suggestion(query,items,{device:option('device'),capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
+   if(option('export'))await exportPage(report,option('export'));
+   console.log(args.includes('--reply')?suggestionReply(report,capabilities):JSON.stringify(report,null,2));
+  }catch(e){console.error(e.message);process.exitCode=1}
+ }else if(isPageQuery(query)){
   try{
    const report=pagePlan(query,{device,capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
    if(option('export'))await exportPage(report,option('export'));

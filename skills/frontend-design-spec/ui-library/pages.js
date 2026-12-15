@@ -4,13 +4,14 @@
  const preview=$('preview');
  const params=new URLSearchParams(location.search);
  const labels={page:'页面模板',style:'视觉风格',color:'配色',font:'字体搭配'};
+ let plan=null;
  let state,mode='full',phone=params.get('device')==='mobile';
  try{state=resolve((params.get('ids')||'PG01').split(',').map(s=>s.toUpperCase()))}
  catch{state=resolve();$('message').textContent='链接中有无效或重复的方案编号，已显示默认方案。'}
  function choose(key,id){
   $('message').textContent='';$('manual').hidden=true;
   if(id===state[key])return;
-  if(key==='page'){state=resolve([id]);render(true)}
+  if(key==='page'){clearAdvice();state=resolve([id]);render(true)}
   else{state[key]=id;render(false)}
  }
  for(const [key,group] of Object.entries(groups)){
@@ -39,6 +40,11 @@
   phone=mobile;preview.classList.toggle('phone',phone);
   $('wide').setAttribute('aria-pressed',!phone);$('phone').setAttribute('aria-pressed',phone);
   $('manual').hidden=true;
+  if(plan){
+   const device=phone?'mobile':'desktop';
+   if(plan.device!==device)plan=PageAdvice.recommend(plan.brief,window.galleryData.items,{device});
+   showAdvice();
+  }
   if(web)history.replaceState(null,'',url());
  }
  function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state)},'*')}
@@ -54,13 +60,64 @@
    for(const id of Object.keys(group))$(id).setAttribute('aria-pressed',state[key]===id);
   }
   $('recipe').textContent=Object.values(state).join(' · ');
+  $('sampleNote').hidden=!plan;
+  $('sampleNote').textContent=groups.page[state.page].name+'模板演示，导出不含需求原文和额外组件。';
   $('name').textContent=groups.page[state.page].name+' · '+groups.style[state.style].name;
   $('note').textContent=groups.style[state.style].note;$('cost').textContent=groups.page[state.page].cost;
   if(changePage)preview.srcdoc=PageTemplates.html(state);else updateTheme();
   device(phone);
  }
+ function clearAdvice(){
+  plan=null;$('sampleNote').hidden=true;$('advice').hidden=true;$('issue').textContent='';$('why').open=false;
+  $('prompt').value='';$('message').textContent='';$('manual').hidden=true;
+ }
+ function showAdvice(){
+  $('advice').hidden=false;
+  $('scenario').textContent=plan.scenario+' · '+state.page+(plan.reference?' 风格参考':' 模板预览');
+  $('structure').textContent=plan.layout;
+  $('parts').replaceChildren();
+  for(const v of plan.components){
+   const a=document.createElement('a');
+   a.href=web?$('gallery').href+'?id='+v.code+'&live=1'+(phone?'&device=mobile':''):v.source;
+   a.textContent=v.code+' '+v.name+' ↗';a.target='_blank';a.rel='noopener';a.title=v.reason;
+   $('parts').append(a);
+  }
+  $('rationale').replaceChildren();
+  for(const v of [...PageAdvice.explain(plan,state),...plan.components]){
+   const line=document.createElement('p');
+   const name=document.createElement('strong');
+   name.textContent=(v.id||v.code)+' '+v.name;
+   line.append(name,document.createTextNode(v.reason+(v.tradeoff?'。'+v.tradeoff+'。':'')));
+   $('rationale').append(line);
+  }
+  $('guard').textContent=plan.guard+' 组件链接为独立样件，预览与导出只展示内置模板。';
+ }
+ $('suggest').onsubmit=e=>{
+  e.preventDefault();
+  try{
+   const next=PageAdvice.recommend($('brief').value,window.galleryData.items);
+   const changed=state.page!==next.config.page;
+   clearAdvice();plan=next;state={...next.config};phone=plan.device==='mobile';
+   render(changed);
+   $('message').textContent='';
+  }catch(err){clearAdvice();$('issue').textContent=err.message;$('brief').focus()}
+ };
+ function fitBrief(){
+  $('brief').style.height='auto';
+  $('brief').style.height=Math.min(136,$('brief').scrollHeight+2)+'px';
+ }
+ $('brief').oninput=()=>{clearAdvice();fitBrief()};
+ $('brief').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('suggest').requestSubmit()}
+ };
+ $('jump').onclick=e=>{e.preventDefault();preview.focus({preventScroll:true});$('stage').scrollIntoView()};
+
+ for(const btn of document.querySelectorAll('[data-brief]'))btn.onclick=()=>{
+  $('brief').value=btn.dataset.brief;fitBrief();$('suggest').requestSubmit();
+ };
+ $('dismiss').onclick=()=>{clearAdvice();$('brief').value='';fitBrief();$('brief').focus()};
  $('wide').onclick=()=>device(false);$('phone').onclick=()=>device(true);
- $('reset').onclick=()=>{state=resolve([state.page]);render(false);$('message').textContent='已恢复当前模板推荐搭配。'};
+ $('reset').onclick=()=>{state=plan?{...plan.config}:resolve([state.page]);render(false);$('message').textContent='已恢复推荐搭配。'};
  $('export').onclick=()=>{
   const blob=new Blob([PageTemplates.html(state)],{type:'text/html;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=Object.values(state).join('-')+'.html';a.click();
@@ -68,8 +125,8 @@
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
  };
  function setMode(m){
-  mode=m;
-  $('prompt').value=describe(state,mode);$('status').textContent='';
+  mode=m;$('notice').hidden=!plan;
+  $('prompt').value=plan?PageAdvice.prompt(plan,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   for(const key of ['full','edit'])$(key).setAttribute('aria-pressed',mode===key);
  }
  $('full').onclick=()=>setMode('full');$('edit').onclick=()=>setMode('edit');

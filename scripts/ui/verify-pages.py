@@ -85,6 +85,27 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
                 doc.set_content(outer.evaluate('id=>PageTemplates.html(PageKit.resolve([id]))', code))
                 doc.screenshot(path=shots/(code+('-mobile' if width==390 else '')+'.png'),full_page=True)
         print(code, 'OK', flush=True)
+    for width in [320,390,768,1440]:
+        outer.set_viewport_size({'width':width,'height':844})
+        outer.goto(studio)
+        outer.locator('[data-brief]').nth(1).click()
+        assert '预约服务' in outer.inner_text('#scenario')
+        assert 'PG02 · VS01 · CL03 · TY01' in outer.inner_text('#recipe')
+        outer.click('summary')
+        assert 'Y01' in outer.inner_text('#rationale')
+        fits(outer)
+        assert outer.locator('#parts a').first.get_attribute('href').endswith('component.html')
+        outer.click('#jump')
+        outer.frames[1].wait_for_selector('#book')
+        outer.click('#use')
+        assert '瑜伽' in outer.input_value('#prompt')
+        assert '音乐会' not in outer.input_value('#prompt')
+        outer.keyboard.press('Escape')
+        outer.click('#dismiss')
+        assert not outer.is_visible('#advice') and not outer.input_value('#brief')
+        outer.fill('#brief','想要好看的')
+        outer.click('#recommend')
+        assert '主要操作' in outer.inner_text('#issue')
     outer.goto(studio+'?ids=PG99')
     assert '无效' in outer.inner_text('#message')
     outer.set_viewport_size({'width':390,'height':844})
@@ -99,7 +120,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     site='https://example.org/sub/gallery/'
     def mock(route):
         name=route.request.url.split('?')[0].split('/')[-1]
-        if name in ['pages.html','pages.css','pages.js','page-kit.js','page-templates.js']:
+        if name in ['pages.html','pages.css','pages.js','catalog.js','recommend.js','page-kit.js','page-templates.js']:
             route.fulfill(path=root/name)
         else:
             route.abort()
@@ -109,6 +130,35 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     outer.click('#phone')
     outer.click('#share')
     assert outer.url == outer.input_value('#manual') == site+'pages.html?ids=PG04,VS04,CL02,TY03&device=mobile'
+    secret='手机商品详情，深色卡片，私人标记 <b>private</b>'
+    outer.fill('#brief',secret)
+    outer.press('#brief','Enter')
+    outer.frames[1].wait_for_selector('#bag')
+    assert outer.url == site+'pages.html?ids=PG03,VS01,CL04,TY02&device=mobile'
+    assert outer.locator('#parts a').first.get_attribute('href')==site+'library.html?id=R02&live=1&device=mobile'
+    outer.frames[1].click('#bag')
+    outer.select_option('#select-color','CL02')
+    outer.click('#use')
+    outer.click('#edit')
+    assert secret in outer.input_value('#prompt') and 'CL02' in outer.input_value('#prompt')
+    outer.keyboard.press('Escape')
+    outer.click('#reset')
+    assert 'CL04' in outer.inner_text('#recipe')
+    assert '购物袋 1 件' in outer.frames[1].inner_text('#stock')
+    outer.click('#share')
+    assert 'private' not in outer.input_value('#manual')
+    with outer.expect_download() as download:
+        outer.click('#export')
+    exported=Path(tmp)/'custom.html'
+    download.value.save_as(exported)
+    assert 'private' not in exported.read_text()
+    outer.fill('#brief','桌面订单管理后台，批量处理')
+    outer.click('#recommend')
+    assert 'D03' in outer.inner_text('#parts')
+    outer.click('#phone')
+    assert 'V03' in outer.inner_text('#parts') and 'D03' not in outer.inner_text('#parts')
+    outer.fill('#brief','新的需求')
+    assert not outer.is_visible('#advice') and not outer.input_value('#prompt')
     assert not errors, errors
     browser.close()
     print('Studio passed, 240 viewport / template / style / font checks, four offline exports.')
