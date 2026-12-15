@@ -4,7 +4,7 @@
 
 按场景征求建议时，先按[需求推荐流程](recommend.md)选择结构与样件。
 
-## 四个可操作模板
+## 四个基础模板
 
 | 模板 | 推荐搭配 | 可试的动作 | 原始截图 |
 | --- | --- | --- | --- |
@@ -12,6 +12,10 @@
 | PG02 活动报名 | VS02 CL04 TY02 | 选择满员场，加入候补再撤回 | [桌面](../ui-library/page-shots/PG02.png) · [手机](../ui-library/page-shots/PG02-mobile.png) |
 | PG03 商品详情 | VS03 CL03 TY02 | 换颜色，核对价格、库存，加入购物袋 | [桌面](../ui-library/page-shots/PG03.png) · [手机](../ui-library/page-shots/PG03-mobile.png) |
 | PG04 任务看板 | VS04 CL02 TY03 | 搜索、推进、退回任务，核对计数 | [桌面](../ui-library/page-shots/PG04.png) · [手机](../ui-library/page-shots/PG04-mobile.png) |
+
+## 五个扩展场景
+
+预约、记录管理、作品展示、文章和品牌页可以直接操作。路径与可替换布局见[工作室指引](studio.md)。
 
 ## 独立调整三项
 

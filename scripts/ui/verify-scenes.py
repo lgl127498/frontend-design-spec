@@ -1,4 +1,5 @@
 from pathlib import Path
+import zipfile
 from playwright.sync_api import sync_playwright
 from tempfile import TemporaryDirectory
 studio=(Path(__file__).resolve().parents[2]/'skills/frontend-design-spec/ui-library/pages.html').as_uri()
@@ -78,6 +79,26 @@ with TemporaryDirectory() as tmp,sync_playwright() as pw:
     p.select_option('#variant','radio')
     p.click('#copyEditor summary')
     p.fill('#headlineText','云间工作室')
+    with p.expect_download() as archive:
+        p.click('#bundle')
+    folder=Path(tmp)/'export'
+    with zipfile.ZipFile(archive.value.path()) as z:
+        assert set(z.namelist())=={'PREVIEW.html','DESIGN.md','GUIDE.md'}
+        assert z.testzip() is None
+        for name in z.namelist():
+            data=z.read(name).decode()
+            assert '私人标记' not in data and '0.1.0' in data
+        assert '云间工作室' in z.read('DESIGN.md').decode()
+        z.extractall(folder)
+    demo=b.new_page(offline=True,viewport={'width':390,'height':844})
+    demo.goto((folder/'PREVIEW.html').as_uri())
+    assert demo.inner_text('h1')=='云间工作室'
+    demo.click('#slot1')
+    demo.select_option('#switchView','cards')
+    assert '10:30' in demo.inner_text('#chosen')
+    demo.click('footer details:first-of-type summary')
+    assert '$frontend-design-spec edit' in demo.inner_text('footer')
+    demo.close()
     p.click('#project summary')
     with p.expect_download() as data:
         p.click('#saveProject')

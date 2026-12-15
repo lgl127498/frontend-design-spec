@@ -1,10 +1,10 @@
 {
   "name": "frontend-design-spec",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "license": "MIT",
   "author": "linguoliang",
-  "description": "Implementation-ready UI specifications for AI coding assistants; distributed as files, not an npm service",
+  "description": "Turn UI briefs into interactive HTML prototypes, design specs and revision guides. Explore 100 components and nine scenes offline.",
   "scripts": {
     "ui:build": "node scripts/ui/build.mjs",
     "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py && python3 scripts/ui/verify-pages.py --capture",

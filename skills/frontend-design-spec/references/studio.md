@@ -1,0 +1,33 @@
+# 页面工作室
+
+[在线试用](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [离线入口](../ui-library/pages.html) · [推荐方法](recommend.md)
+
+用一句话描述希望完成的操作，或直接选择基础模板。下表中的链接只用于允许访问公共样例的环境。离线时用本地工作室输入对应名称，或导出独立 HTML，不给本地路径拼接查询参数。
+
+| 场景 | 可以尝试 |
+| --- | --- |
+| [数据分析](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?ids=PG01&view=Q01) | 切换周期，再比较折线、排名和来源占比 |
+| [活动报名](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?ids=PG02) | 加入候补，切换场次展示方式，再撤回 |
+| [商品选购](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?ids=PG03) | 选择规格，检查价格和购物袋 |
+| [任务协作](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?ids=PG04) | 搜索、推进、退回任务 |
+| [预约服务](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&device=mobile) | 选择日期和时段，确认后取消 |
+| [记录管理](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=records) | 按状态筛选，勾选并批量处理 |
+| [作品展示](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=work) | 筛选分类，查看作品说明 |
+| [内容阅读](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=read) | 切换目录位置，按章节浏览 |
+| [品牌落地页](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=brand) | 试用工作手记，比较图文和单栏布局 |
+
+## 改动与分享
+
+- **改页面**　用「组件样式」比较该场景支持的布局。用「编辑文案」修改品牌、标题和补充说明，切换模板前先保存方案。编号链接中的其他组件可单独参考。
+- **继续编辑**　用「保存与恢复方案」下载 JSON，换设备后导入。可以撤销最近一次导入。文件包含自定义文案与设计参数，排除需求原文、推荐理由与操作进度。
+- **请人试用**　「复制链接」分享内置场景、样式编号和设备。自定义文案只随 JSON、引用指令或交付文件传递。引用指令还会带上需求原文。
+- **交付示例**　用「三文件 ZIP」，解压后先打开 PREVIEW.html。页面底部可临时比较组件、阅读设计规格与修改指引。示例数据刷新后恢复，真实业务、后端与权限规则需另行实现和验证。
+
+在 Skill 目录可以导出内置示例。命令行仅在明确需要生成文件时使用。
+
+```sh
+node scripts/find-ui.mjs 'recommend 手机预约瑜伽课，暖色卡片' --offline --bundle=booking.zip
+node scripts/find-ui.mjs 'PG03 VS03 CL06 TY02' --offline --export=product.html
+```
+
+文件名已存在时导出停止。公开样例使用中文和合成数据。用户要求定制页面时，按[完整交付规则](delivery.md)根据用户语言与流程编写并验证，不能直接用样例替代。

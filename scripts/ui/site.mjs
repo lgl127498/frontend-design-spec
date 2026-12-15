@@ -14,7 +14,7 @@ export async function buildSite(folder){
   await mkdir(join(target,'..'),{recursive:true});
   await copyFile(src,target);
  }
- const paths=['recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','workspace.html','search.js','catalog.js',
+ const paths=['handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','workspace.html','search.js','catalog.js',
   ...items.flatMap(x=>[x.preview,x.mobilePreview,x.source]),...groups.map(g=>g.comparison),
   ...Object.values(sheets).flatMap(devices=>Object.values(devices).flat().map(s=>s.image))];
  for(const file of paths)await copy(file,'gallery/'+file);
@@ -32,14 +32,14 @@ export async function buildSite(folder){
  await writeFile(join(folder,'gallery/index.html'),gallery.replace('<button id="share">',demoLink+'<button id="share">'));
  await mkdir(join(folder,'demo'),{recursive:true});
  await copyFile(new URL('../../examples/04-live-set/PREVIEW.html',import.meta.url),join(folder,'demo/PREVIEW.html'));
- await copyFile(new URL('../../docs/media/cover-zh.png',import.meta.url),join(folder,'images/cover.png'));
+ await copyFile(new URL('../../docs/media/studio-zh.png',import.meta.url),join(folder,'images/cover.png'));
  const legacy=await readFile(new URL('../assets/style-library.html',base),'utf8');
  await writeFile(join(folder,'assets/style-library.html'),legacy.replaceAll('../ui-library/library.html','../gallery/index.html'));
  await writeFile(join(folder,'.nojekyll'),'');
  await writeFile(join(folder,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <title>Frontend Design Spec · 组件图鉴</title>
 <meta property="og:title" content="Frontend Design Spec · 100 款交互样件">
-<meta property="og:description" content="浏览组件，试用四套交互模板，自选配色和字体。">
+<meta property="og:description" content="试用九类页面场景和 100 款组件，导出原型、设计规格和修改指引。">
 <meta property="og:image" content="https://lgl127498.github.io/frontend-design-spec/images/cover.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
 <a href="gallery/index.html">打开组件图鉴</a> · <a href="gallery/pages.html">挑选页面方案</a> · <a href="demo/PREVIEW.html">试用完整报名页</a>

@@ -1,7 +1,7 @@
 interface:
-  display_name: "前端设计规格"
-  short_description: "Compare UI styles, preview designs and guide revisions"
+  display_name: "Frontend Design Spec · 前端设计"
+  short_description: "从一句需求生成可交互原型、设计规格和修改指引，也可对比组件样式"
   icon_small: "./assets/lgl.png"
   icon_large: "./assets/lgl.svg"
   brand_color: "#5448F5"
-  default_prompt: "使用 $frontend-design-spec 设计页面，提供可比较的样式、设计修改指引、设计规格和交互预览。"
+  default_prompt: "使用 $frontend-design-spec 根据我的需求选择布局和组件，制作可交互的页面，并给出设计规格和下一步修改指引。"

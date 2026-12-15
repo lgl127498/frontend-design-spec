@@ -1,14 +1,25 @@
 ---
 name: frontend-design-spec
 license: MIT
-description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. Recommend layouts, styles and components from a brief. 支持按需求推荐页面方案、整页模板、风格、配色、字体搭配、前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
+description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Recommend layouts, compare component screenshots or edit an existing interface. 用于前端页面设计、交互原型、设计规格与修改指引。支持按需求推荐方案、按名称或编号对比组件、选择配色字体及修改现有界面。
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Frontend Design Spec
 
 Create a frontend design understandable without the original conversation. Respond in the user's language and preserve their platform, brand, stack and scope.
+
+## Start with the user’s goal
+
+| Request | First useful result |
+| --- | --- |
+| “哪些弹窗适合手机？” | Show real mobile examples and explain the differences. |
+| “帮我选一套课程预约页的设计” | Recommend a layout and link the matching interactive scene. |
+| “做一个可以预约和取消的页面” | Deliver a working flow with a revision guide and a specification. |
+| “只把时段改成单选列表” | Edit that selection control and preserve the rest of the design. |
+
+See the [studio workflow](references/studio.md) for live examples, editable copy, component variations, portable JSON and three-file ZIP exports. Reuse the user's constraints. A preset is a starting point. For custom work implement the requested behavior and test it before claiming delivery.
 
 ## Choose the delivery
 

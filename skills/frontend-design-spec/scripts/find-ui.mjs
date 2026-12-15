@@ -1,4 +1,4 @@
-import {isPageQuery,pagePlan,pageReply,exportPage} from './page-query.mjs';
+import {isPageQuery,pagePlan,pageReply,exportPage,exportBundle} from './page-query.mjs';
 import { existsSync, realpathSync } from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -34,12 +34,14 @@ if(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])==
    const {suggestion,suggestionReply}=await import('./recommend.mjs');
    const {items}=await catalog();
    const report=suggestion(query,items,{device:option('device'),capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
+   if(option('bundle'))await exportBundle(report,option('bundle'));
    if(option('export'))await exportPage(report,option('export'));
    console.log(args.includes('--reply')?suggestionReply(report,capabilities):JSON.stringify(report,null,2));
   }catch(e){console.error(e.message);process.exitCode=1}
  }else if(isPageQuery(query)){
   try{
    const report=pagePlan(query,{device,capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
+   if(option('bundle'))await exportBundle(report,option('bundle'));
    if(option('export'))await exportPage(report,option('export'));
    console.log(args.includes('--reply')?pageReply(report,capabilities):JSON.stringify(report,null,2));
   }catch(e){console.error(e.message);process.exitCode=1}
