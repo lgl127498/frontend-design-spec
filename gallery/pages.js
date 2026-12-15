@@ -94,7 +94,8 @@
  }
  function showAdvice(){
   $('advice').hidden=false;
-  $('scenario').textContent=plan.scenario+' · 交互预览';
+  $('scenario').textContent=plan.scenario+(plan.intent.profile?' · 基础风格参考':' · 交互预览');
+  $('intent').textContent=PageAdvice.summary(plan.intent);
   $('structure').textContent=plan.layout;
   $('parts').replaceChildren();
   const chart=window.galleryData.items.find(v=>v.code===variant);
