@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.27.0 — 2026-12-15
+
+- [三组可以操作的修改前后案例](docs/releases/v0.27.0.md)。[设计案例](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html)把需求、两版交互、取舍和验收步骤放在一起，可复制修改指令，或选一版进入工作室。
+
 ## 0.26.0 — 2026-12-15
 
 - [打开工作室即试三版](docs/releases/v0.26.0.md)。[在线工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html)首次进入直接比较三种预约页。手机切换标签，宽屏并排试用，选定后定位到主预览。工作室与组件图鉴共用安装面板。

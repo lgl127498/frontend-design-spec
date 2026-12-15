@@ -45,6 +45,39 @@ with TemporaryDirectory() as temp, sync_playwright() as pw:
         p.goto(url+'?scene=booking&device=mobile')
         assert not p.is_visible('#compareDialog')
         p.frames[1].wait_for_selector('#dates')
+    cases = url.replace('pages.html','cases.html')
+    for w in [320,390,1280]:
+        p.set_viewport_size(dict(width=w,height=844))
+        for scene in ('court','rates','shoes'):
+            p.goto(cases+'#'+scene)
+            p.wait_for_selector(f'body[data-scene="{scene}"]')
+            for i in range(2):
+                if w<=800:
+                    p.locator('.switcher button').nth(i).click()
+                f = p.locator('article').nth(i).frame_locator('iframe')
+                if scene=='court':
+                    f.locator('#slot0').click()
+                    f.locator('#slot1').click()
+                    assert '140' in f.locator('#sum').inner_text()
+                elif scene=='rates':
+                    f.locator('#days7').click()
+                    f.locator('#sort').click()
+                    assert '7 天' in f.locator('#formula').inner_text()
+                else:
+                    f.locator('#size40').click()
+                    f.locator('#bag').click()
+                    assert '已订阅' in f.locator('#stock').inner_text()
+                assert f.locator('html').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            p.click('#copyCase')
+            assert '验收要求' in p.input_value('#instruction')
+            assert '手动复制' in p.inner_text('#status')
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            p.locator('article a').last.click()
+            assert 'scene='+scene in p.url and not p.is_visible('#compareDialog')
+            if scene=='court':
+                assert p.input_value('#select-style')=='VS04'
+            else:
+                assert p.input_value('#variant')==('list' if scene=='rates' else 'radio')
     assert not errors,errors
     print('Studio landing, nested installation, application and direct links passed')
     b.close()
