@@ -12,7 +12,15 @@
  $('clearCopy').onclick=()=>writeCopy({});
  const params=new URLSearchParams(location.search);
  const labels={page:'页面模板',style:'视觉风格',color:'配色',font:'字体搭配'};
+ function sceneBrief(){
+  if(scene==='court')return flow.sport+'场预约'+(flow.pair?'，两个连续时段':'，单时段')+(flow.price?'，显示总价':'，不要总价');
+  if(scene==='shoes')return '跑鞋商品详情，选鞋码和颜色'+(flow.notify?'，订阅到货通知':'，不要通知');
+  if(scene==='rates')return flow.group+'近'+flow.days+'天'+flow.metric+'排名';
+  if(scene==='books')return '图书借阅扫码和续借';
+  return PageTemplates.scenes[scene][0];
+ }
  let plan=null;
+ let flow=PageTemplates.flow();
  let variant=params.get('view')||'';
  function setOptions(){
   const variants=PageTemplates.variants[scene||state.page];
@@ -25,7 +33,8 @@
  };
  let scene=Object.hasOwn(PageTemplates.scenes,params.get('scene'))?params.get('scene'):'';
  let state,mode='full',phone=params.get('device')==='mobile';
- const sceneDefaults={booking:'PG02,VS01,CL02,TY01',work:'PG03,VS03,CL06,TY02',records:'PG01,VS04,CL02,TY03',read:'PG03',brand:'PG03,VS01,CL01,TY01'};
+ flow=PageTemplates.unroute(scene,params.get('flow'));
+ const sceneDefaults={court:'PG02,VS01,CL02,TY01',rates:'PG01',shoes:'PG03',books:'PG04,VS01,CL02,TY01',booking:'PG02,VS01,CL02,TY01',work:'PG03,VS03,CL06,TY02',records:'PG01,VS04,CL02,TY03',read:'PG03',brand:'PG03,VS01,CL01,TY01'};
  try{state=resolve((params.get('ids')||sceneDefaults[scene]||'PG01').split(',').map(s=>s.toUpperCase()))}
  catch{state=resolve();$('message').textContent='链接中有无效或重复的方案编号，已显示默认方案。'}
  function choose(key,id){
@@ -53,6 +62,8 @@
  function url(){
   const url=new URL(location.href);
   url.search='?ids='+codes()+(scene?'&scene='+scene:'')+(phone?'&device=mobile':'')+($('variant').selectedIndex>0?'&view='+variant:'');url.hash='';
+  const code=PageTemplates.route(scene,flow);
+  if(code)url.search+='&flow='+code;
   return url.href;
  }
  const web=['https:','http:'].includes(location.protocol);
@@ -67,7 +78,7 @@
   }
   if(web)history.replaceState(null,'',url());
  }
- function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant)},'*')}
+ function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant,flow)},'*')}
  preview.onload=updateTheme;
  window.addEventListener('message',e=>{
   if(e.source===preview.contentWindow&&e.data?.type==='resize'&&e.data.page===state.page&&Number.isFinite(e.data.height)){
@@ -85,7 +96,7 @@
   $('sampleNote').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · 模拟数据。编号链接可单独试用，部分组件仅供参考。';
   $('name').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · '+groups.style[state.style].name;
   $('note').textContent=groups.style[state.style].note;$('cost').textContent=scene?(plan?.guard||'切换模板可返回基础演示。'):groups.page[state.page].cost;
-  if(changePage)preview.srcdoc=PageTemplates.html(state,scene,currentCopy(),variant);else updateTheme();
+  if(changePage)preview.srcdoc=PageTemplates.html(state,scene,currentCopy(),variant,flow);else updateTheme();
   device(phone);
  }
  function clearAdvice(){
@@ -94,7 +105,7 @@
  }
  function showAdvice(){
   $('advice').hidden=false;
-  $('scenario').textContent=plan.scenario+(plan.intent.profile?' · 基础风格参考':' · 交互预览');
+  $('scenario').textContent=plan.scenario+' · 交互预览';
   $('intent').textContent=PageAdvice.summary(plan.intent);
   $('structure').textContent=plan.layout;
   $('parts').replaceChildren();
@@ -121,7 +132,8 @@
   try{
    const next=PageAdvice.recommend($('brief').value,window.galleryData.items);
    const nextScene=PageTemplates.sceneKey(next);
-   const changed=state.page!==next.config.page||scene!==nextScene;scene=nextScene;
+   flow=PageTemplates.layoutFor(next.intent);
+   const changed=!!next.intent.profile||state.page!==next.config.page||scene!==nextScene;scene=nextScene;
    variant=next.components.find(c=>Object.hasOwn(PageTemplates.variants[scene||next.config.page],c.code))?.code||'';
    clearAdvice();plan=next;state={...next.config};phone=plan.device==='mobile';
    render(changed);
@@ -155,7 +167,7 @@
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
  }
  function snapshot(){
-  return {format:'frontend-design-spec/1',ids:Object.values(state),scene,variant,phone,copy:currentCopy()};
+  return {format:'frontend-design-spec/1',ids:Object.values(state),scene,variant,phone,flow,copy:currentCopy()};
  }
  function parseProject(raw){
   const obj=JSON.parse(raw);
@@ -170,13 +182,13 @@
    if(typeof v!=='string'||v.length>$(k+'Text').maxLength)throw Error();
    copy[k]=v;
   }
-  return {ids:Object.values(next),scene:obj.scene,variant:obj.variant,phone:obj.phone,copy};
+  return {ids:Object.values(next),flow:PageTemplates.flow(obj.flow),scene:obj.scene,variant:obj.variant,phone:obj.phone,copy};
  }
  let previous=null;
  function restore(obj){
   clearAdvice();
   $('brief').value=obj.brief||'';fitBrief();
-  state=resolve(obj.ids);scene=obj.scene;phone=obj.phone;variant=obj.variant;
+  state=resolve(obj.ids);flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
   plan=obj.plan||null;
   for(const k of textFields)$(k+'Text').value=obj.copy[k];
   render(true);
@@ -208,12 +220,12 @@
   $('message').textContent='解压后打开 PREVIEW.html，底部可比较组件、阅读修改指引和设计规格。';
  };
  $('export').onclick=()=>{
-  download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant),'text/html;charset=utf-8');
+  download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant,flow),'text/html;charset=utf-8');
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
  };
  function setMode(m){
   mode=m;$('notice').hidden=!plan;
-  const source=plan||(scene?PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'}):null);
+  const source=plan||(scene?PageAdvice.recommend(sceneBrief()+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'}):null);
   const chart=window.galleryData.items.find(v=>v.code===variant);
   const active=source&&{...source,components:source.components.filter(c=>c.family!=='图表'||chart?.code===c.code)};
   $('prompt').value=source?PageAdvice.prompt(active,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
@@ -233,7 +245,7 @@
  $('share').textContent=web?'复制链接':'复制编号';
  $('share').onclick=()=>copy(web?url():(!scene&&$('variant').selectedIndex===0?Object.values(state).join(' '):[PageTemplates.scenes[scene]?.[0],...Object.values(state),$('variant').selectedOptions[0].textContent].filter(Boolean).join(' ')),$('manual'),$('message'),web?'已复制方案链接，演示数据不会分享。':'已复制编号，可粘贴给助手。');
  if(scene){
-  plan=PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
+  plan=PageAdvice.recommend(sceneBrief()+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
  }
  render(true);
 })();

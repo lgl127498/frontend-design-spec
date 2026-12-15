@@ -11,12 +11,19 @@
   brand:['价值主张、试用入口、亮点与常见问题','点击体验工作手记，输入待办，检查本地记录提示。','突出文字可试单栏介绍，图文同等重要时用双栏。']
  };
  const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- function create({ids,scene='',variant,copy={},phone=false}){
+ function create({ids,scene='',variant,copy={},phone=false,flow={}}){
+  const f=templates.flow(flow);
+  const extraCases={
+   court:[f.sport+'场预约、场地选择、时段'+(f.price?'与总价':''),'选 A 场，'+(f.pair?'选择 12 点和 14 点应提示不连续，改选 13 点。':'选 12 点。')+(f.price?'核对总价 ¥'+(f.pair?140:70)+'。':'')+'确认后取消。','时段拥挤时改用清单，保留已占用状态。'],
+   rates:['近 '+f.days+' 天'+f.group+f.metric+'排名','核对'+f.group+'名称和'+f.metric+'，反转排序并切换时间范围。指标分母需业务确认。','比较高低用横条，精确核对数值用排名表。'],
+   shoes:['跑鞋颜色、鞋码与库存','选择海盐蓝 40 码，'+(f.notify?'订阅到货通知，切换颜色后再返回，确认订阅保留。':'确认缺码时无法加购。')+'通知仅在本地模拟。','鞋码需要扫读时选按钮，长说明用列表。'],
+   books:['图书借还与续借','模拟扫码，核对到期日 2027-01-08。续借一次至 2027-01-22，归还后禁止续借。','手机上可改用单栏操作，先显示识别结果。']
+  };
   const state=kit.resolve(ids),{page,style,color,font}=state;
   const key=scene||page,options=templates.variants[key];
-  if(!Object.hasOwn(useCases,key)||!options)throw Error('无法识别页面类型');
+  if(!(Object.hasOwn(useCases,key)||Object.hasOwn(extraCases,key))||!options)throw Error('无法识别页面类型');
   const cfg=templates.config(state,scene,copy,variant);
-  const [layout,check,tip]=useCases[key];
+  const [layout,check,tip]=extraCases[key]||useCases[key];
   const name=templates.scenes[scene]?.[0]||kit.groups.page[page].name;
   const version='0.1.0';
   const look=kit.groups.style[style],palette=kit.groups.color[color],type=kit.groups.font[font];
@@ -47,7 +54,7 @@
    }).join('');
   }
   const extra='<footer id="options"><label>比较组件 <select id="switchView">'+Object.entries(options).map(([id,label])=>'<option value="'+id+'" '+(id===cfg.variant?'selected':'')+'>'+label+'</option>').join('')+'</select></label><details><summary>修改指引</summary>'+reader(guide)+'</details><details><summary>设计规格</summary>'+reader(design)+'</details></footer>';
-  const preview=templates.html(state,scene,cfg.copy,cfg.variant)
+  const preview=templates.html(state,scene,cfg.copy,cfg.variant,f)
    .replace('<head>','<head><meta name="design-version" content="'+version+'"><style>footer{padding:24px 0;margin:24px auto;max-width:1080px;border-top:1px solid var(--muted)}footer p,footer pre{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}footer summary{font-weight:bold}footer pre{padding:12px;background:var(--surface)}footer h2{margin:18px 0}</style>')
    .replace('<main id="body"></main></div>',()=>'<main id="body"></main></div>'+extra);
   return {'PREVIEW.html':preview,'DESIGN.md':design,'GUIDE.md':guide};
