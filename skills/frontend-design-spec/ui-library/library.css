@@ -103,3 +103,7 @@ textarea{resize:vertical;background:var(--paper);margin:12px 0 6px;font-size:14p
 @media(max-width:800px){.legacy{display:none}.small-link:not(.mobileCombo){display:inline-flex}}
 @media(max-width:680px){.combo{display:none}.mobileCombo{margin-right:14px}#installSkill{margin-left:auto;font-size:14px;padding:4px 9px}#setup .line button{padding-inline:8px;font-size:14px}#setupClose{flex:none}#setup h2{font-size:16px}}
 @media(max-width:360px){#installSkill{font-size:13px;padding-inline:6px}.top .identity img{display:none}#setup .switch button{padding-inline:9px}}
+
+#tools .switch{order:-1}
+.pageStudio{margin-right:auto;padding:0 6px;font-size:14px}
+@media(max-width:680px){.pageStudio{font-size:13px;min-height:44px;padding:0}#tools{gap:5px}#tools .switch button{padding-inline:7px}#tools a{margin-left:0!important}#tools #share{padding-inline:4px}}

@@ -1,9 +1,9 @@
 ---
 name: frontend-design-spec
 license: MIT
-description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. 支持前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
+description: Turn ideas or existing UI into an interactive preview, design specification and visual revision guide. Show rendered UI screenshots, compare interactive HTML samples and provide edit prompts when given a component name. 支持整页模板、风格、配色、字体搭配、前端设计、样式选型、按名称或编号查找和引用导航、弹窗、按钮、表单、日期、上传、反馈、空状态、图表、卡片等组件、设计修改指引和交互原型，按需只输出规格。
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
 ---
 
 # Frontend Design Spec
@@ -29,6 +29,10 @@ Use the requested location or local project convention, otherwise `design-specs/
 - **Scenario only.** Tailor advice to constraints the user supplied, such as a wide table or a phone. Do not infer an existing implementation from a scenario.
 - **Project-specific.** Use project material only when the user identifies a target for this task or clearly continues work on one established in this conversation. Inspect only the relevant target. If a general comparison is useful without resolving an ambiguous target, give it directly. Clarify an unresolved target before edits.
 - **Stop after lookup.** For catalog questions use the existing index and images. Show categories and counts for a catalog overview, or the matching image, choices, tradeoffs and a neutral follow-up prompt for a family. Do not run the page design, specification or handoff workflow for these questions.
+
+## Resolve page references
+
+For page templates, visual styles, palettes, font pairings or PG/VS/CL/TY codes, use [page selection](references/page-styles.md). Treat browsing as styles mode. Use the exact preset screenshot or render the chosen combination. Offer a working link or offline export when supported. Apply only requested dimensions in an edit. Resolve component codes separately for mixed requests.
 
 ## Resolve component references
 

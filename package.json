@@ -1,16 +1,16 @@
 {
   "name": "frontend-design-spec",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "license": "MIT",
   "author": "linguoliang",
   "description": "Implementation-ready UI specifications for AI coding assistants; distributed as files, not an npm service",
   "scripts": {
     "ui:build": "node scripts/ui/build.mjs",
-    "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py",
+    "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py && python3 scripts/ui/verify-pages.py --capture",
     "ui:sheets": "python3 scripts/ui/chat-sheets.py",
     "site:build": "node scripts/ui/site.mjs",
-    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py",
+    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "release:build": "node scripts/build-release.mjs"

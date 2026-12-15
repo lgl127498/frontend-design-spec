@@ -1,3 +1,4 @@
+import {isPageQuery,pagePlan,pageReply,exportPage} from './page-query.mjs';
 import { existsSync, realpathSync } from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -28,24 +29,32 @@ if(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])==
  if(!['mobile','desktop'].includes(device))throw Error('Invalid device');
  const capabilities=option('caps')?.split(',')||(args.includes('--reply')?['text']:[]);
  const site=option('site')??process.env.FDS_GALLERY_BASE??(capabilities.includes('link')?'https://lgl127498.github.io/frontend-design-spec/':undefined);
- const {groups,items}=await catalog();
- const results=search(items,query);
- const {unknown}=resolveIds(items,query);
- const kind=browseKind(query);
- const report={base:fileURLToPath(base),unknown,results:results.map(({aliases,...v})=>v)};
- if(query)report.display=deliveryPlan({items,results,overview:kind==='overview',phone:device==='mobile',
-  sheets:await json(new URL('sheets.json',base)),capabilities,publicBase:args.includes('--offline')?undefined:site,live:args.includes('--live')});
- if(kind==='overview'){
-  report.groups=Object.entries(ui.sections).flatMap(([section,keys])=>keys.map(key=>({
-   key,section,name:groups.find(g=>g.key===key).name,count:items.filter(x=>x.component===key).length
-  })));
-  report.total=items.length;
-  report.gallery='library.html';
-  report.results=[];
+ if(isPageQuery(query)){
+  try{
+   const report=pagePlan(query,{device,capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
+   if(option('export'))await exportPage(report,option('export'));
+   console.log(args.includes('--reply')?pageReply(report,capabilities):JSON.stringify(report,null,2));
+  }catch(e){console.error(e.message);process.exitCode=1}
+ }else{
+  const {groups,items}=await catalog();
+  const results=search(items,query);
+  const {unknown}=resolveIds(items,query);
+  const kind=browseKind(query);
+  const report={base:fileURLToPath(base),unknown,results:results.map(({aliases,...v})=>v)};
+  if(query)report.display=deliveryPlan({items,results,overview:kind==='overview',phone:device==='mobile',
+   sheets:await json(new URL('sheets.json',base)),capabilities,publicBase:args.includes('--offline')?undefined:site,live:args.includes('--live')});
+  if(kind==='overview'){
+   report.groups=Object.entries(ui.sections).flatMap(([section,keys])=>keys.map(key=>({
+    key,section,name:groups.find(g=>g.key===key).name,count:items.filter(x=>x.component===key).length
+   })));
+   report.total=items.length;
+   report.gallery='library.html';
+   report.results=[];
+  }
+  if(kind==='navigation')report.coverage='图鉴包含侧边栏、顶部导航和底部导航。';
+  if(query&&args.includes('--reply')){
+   console.log(reply(report));
+  }else console.log(JSON.stringify(query?report:groups,null,2));
+  if(!results.length||unknown.length)process.exitCode=1;
  }
- if(kind==='navigation')report.coverage='图鉴包含侧边栏、顶部导航和底部导航。';
- if(query&&args.includes('--reply')){
-  console.log(reply(report));
- }else console.log(JSON.stringify(query?report:groups,null,2));
- if(!results.length||unknown.length)process.exitCode=1;
 }

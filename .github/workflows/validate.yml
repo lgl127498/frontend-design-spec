@@ -50,7 +50,7 @@ jobs:
           prefix="dist/frontend-design-spec-$GITHUB_REF_NAME"
           base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           {
-            echo "[在线体验](https://lgl127498.github.io/frontend-design-spec/) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)"
+            echo "[页面设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [在线体验](https://lgl127498.github.io/frontend-design-spec/) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)"
             echo
             echo "下载 **skill.zip** 结尾的安装包，解压后将整个 \`frontend-design-spec/\` 文件夹复制到项目的 \`.agents/skills/\` 或 \`.claude/skills/\`。"
             echo

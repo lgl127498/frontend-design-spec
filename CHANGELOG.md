@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.7.0 — 2026-12-15
+
+- [页面设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html)提供 4 个交互模板、4 种视觉风格、6 套配色和 3 组字体搭配。
+- 支持按编号查询、手机预览、方案分享、导出离线 HTML 和生成新建或修改指令。见[发行说明](docs/releases/v0.7.0.md)。
+
 ## 0.6.1 — 2026-12-15
 
 - [在线图鉴](https://lgl127498.github.io/frontend-design-spec/)开放试用，增加助手安装提示词、项目安装命令及调用示例。
