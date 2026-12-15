@@ -110,6 +110,11 @@
    document.body.dataset.style=t.style;
   }
   theme(data);
+  const switchView=get('switchView');
+  if(switchView)switchView.onchange=()=>{
+   document.body.dataset.variant=switchView.value;
+   if(redraw)redraw();
+  };
   get('brand').textContent=brand;
   get('tag').textContent=tag+' · 演示';
   if(parent!==window&&location.href==='about:srcdoc'){

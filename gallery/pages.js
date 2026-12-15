@@ -25,7 +25,8 @@
  };
  let scene=Object.hasOwn(PageTemplates.scenes,params.get('scene'))?params.get('scene'):'';
  let state,mode='full',phone=params.get('device')==='mobile';
- try{state=resolve((params.get('ids')||'PG01').split(',').map(s=>s.toUpperCase()))}
+ const sceneDefaults={booking:'PG02,VS01,CL02,TY01',work:'PG03,VS03,CL06,TY02',records:'PG01,VS04,CL02,TY03',read:'PG03',brand:'PG03,VS01,CL01,TY01'};
+ try{state=resolve((params.get('ids')||sceneDefaults[scene]||'PG01').split(',').map(s=>s.toUpperCase()))}
  catch{state=resolve();$('message').textContent='链接中有无效或重复的方案编号，已显示默认方案。'}
  function choose(key,id){
   $('message').textContent='';$('manual').hidden=true;
@@ -96,14 +97,16 @@
   $('scenario').textContent=plan.scenario+' · 交互预览';
   $('structure').textContent=plan.layout;
   $('parts').replaceChildren();
-  for(const v of plan.components){
+  const chart=window.galleryData.items.find(v=>v.code===variant);
+  const parts=plan.components.map(v=>v.family==='图表'&&chart?{...chart,reason:'按预览中当前选择的图表展示'}:v);
+  for(const v of parts){
    const a=document.createElement('a');
    a.href=web?$('gallery').href+'?id='+v.code+'&live=1'+(phone?'&device=mobile':''):v.source;
    a.textContent=v.code+' '+v.name+' ↗';a.target='_blank';a.rel='noopener';a.title=v.reason;
    $('parts').append(a);
   }
   $('rationale').replaceChildren();
-  for(const v of [...PageAdvice.explain(plan,state),...plan.components]){
+  for(const v of [...PageAdvice.explain(plan,state),...parts]){
    const line=document.createElement('p');
    const name=document.createElement('strong');
    name.textContent=(v.id||v.code)+' '+v.name;
@@ -199,6 +202,10 @@
   const saved=previous;previous=null;restore(saved);
   $('message').textContent='已恢复导入前的设计。';
  };
+ $('bundle').onclick=()=>{
+  download('design-'+(scene||state.page)+'.zip',Handoff.archive(Handoff.create(snapshot())),'application/zip');
+  $('message').textContent='解压后打开 PREVIEW.html，底部可比较组件、阅读修改指引和设计规格。';
+ };
  $('export').onclick=()=>{
   download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant),'text/html;charset=utf-8');
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
@@ -206,7 +213,9 @@
  function setMode(m){
   mode=m;$('notice').hidden=!plan;
   const source=plan||(scene?PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'}):null);
-  $('prompt').value=source?PageAdvice.prompt(source,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
+  const chart=window.galleryData.items.find(v=>v.code===variant);
+  const active=source&&{...source,components:source.components.filter(c=>c.family!=='图表'||chart?.code===c.code)};
+  $('prompt').value=source?PageAdvice.prompt(active,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
@@ -221,7 +230,7 @@
  }
  $('copy').onclick=()=>copy($('prompt').value,$('prompt'),$('status'),'指令已复制');
  $('share').textContent=web?'复制链接':'复制编号';
- $('share').onclick=()=>copy(web?url():Object.values(state).join(' '),$('manual'),$('message'),web?'已复制方案链接，演示数据不会分享。':'已复制编号，可粘贴给助手。');
+ $('share').onclick=()=>copy(web?url():(!scene&&$('variant').selectedIndex===0?Object.values(state).join(' '):[PageTemplates.scenes[scene]?.[0],...Object.values(state),$('variant').selectedOptions[0].textContent].filter(Boolean).join(' ')),$('manual'),$('message'),web?'已复制方案链接，演示数据不会分享。':'已复制编号，可粘贴给助手。');
  if(scene){
   plan=PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
  }
