@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Compare real UI examples, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可查组件样式、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.21.0"
+  version: "0.22.0"
 ---
 
 # Frontend Design Spec
@@ -26,6 +26,8 @@ For a blind evaluation, freeze the tasks and scoring before looking at outputs. 
 ## Compare alternatives and fit an existing project
 
 When asked to compare page designs, keep the task, copy, dataset and viewport fixed. Show the current design and up to two working alternatives. Change one dimension per alternative and describe the visible tradeoff. Honor locked choices and exclusions even when that leaves fewer options. For a built-in sample, use the [studio comparison](references/studio.md#对比方案) only when it fits the constraints. For custom work render the actual alternatives in the preview or show their real screenshots. Do not silently apply a winner.
+
+For reference screenshots, distinguish sampled colors and observed hierarchy from inferred fonts, spacing and behavior. Use the [local screenshot tool](references/studio.md#参考截图) for an editable palette. Verify real text contrast on the target and preserve the user's own branding. Never infer exact font files or responsive rules from a single screenshot.
 
 For an existing project, inspect the relevant page, shared components, active theme, CSS variables and breakpoints first. Map the proposed properties to existing tokens and reuse the nearest component. List any conflicting values and the scope of each override. Compare the same interaction before and after, checking both viewport sizes. Keep unrelated files, data, routes, permissions, focus and form state intact. See [project styling](references/studio.md#沿用项目样式).
 
