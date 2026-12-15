@@ -62,9 +62,65 @@
  function localText(raw){
   return Object.entries(localOptions).filter(([k])=>raw[k]!==undefined).map(([k,[title,choices]])=>title+'采用'+choices[raw[k]][0]).join('，')||'各区域跟随全局风格';
  }
+ // Keep the live page, business rules and all explicit constraints fixed.
+ function alternatives(state,locked=[],excluded=[]){
+  const visual=['style','font','color'];
+  const result=[{...state}];
+  const preferred={
+   VS01:['VS04','VS02','VS03'],VS02:['VS01','VS04','VS03'],
+   VS03:['VS02','VS01','VS04'],VS04:['VS01','VS03','VS02']
+  };
+  function add(change){
+   const next={...state,...change};
+   if(visual.some(k=>next[k]!==state[k]&&(locked.includes(k)||excluded.includes(next[k]))))return;
+   if(!result.some(existing=>visual.every(k=>existing[k]===next[k])))result.push(next);
+  }
+  for(const style of preferred[state.style])add({style});
+  for(const k of ['font','color'])for(const value of Object.keys(groups[k]))add({[k]:value});
+  return result.slice(0,3);
+ }
+ const roles={bg:'背景',surface:'面板',ink:'正文',muted:'辅助文字',accent:'强调色',on:'强调底文字'};
+ function projectTokens(source){
+  if(typeof source!=='string'||source.length>16000)throw Error('请粘贴一组不超过 16000 字的变量。');
+  const parsed={},skipped=new Set();
+  const aliases={background:'bg',text:'ink',primary:'accent','on-primary':'on',r:'radius',size:'title','body-size':'bodySize',spacing:'gap'};
+  const declarations=source.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/(?:^|[;{])\s*--([\w-]+)\s*:\s*([^;{}]+)(?=[;}]|$)/g);
+  for(const [,name,v] of declarations){
+   const key=Object.hasOwn(aliases,name)?aliases[name]:name;
+   const value=v.trim();
+   if(Object.hasOwn(roles,key)&&/^#[a-f0-9]{6}$/i.test(value)){
+    if(Object.hasOwn(parsed,key))throw Error('重复变量 '+name+'，请只保留一套主题。');
+    parsed[key]=value.toLowerCase();
+   }else if(Object.hasOwn(limits,key)&&/^\d+px$/.test(value)){
+    if(Object.hasOwn(parsed,key))throw Error('重复变量 '+name+'，请只保留一套主题。');
+    parsed[key]=parseInt(value,10);
+   }else skipped.add(name);
+  }
+  if(!Object.keys(parsed).length)throw Error('没有可用的变量，请检查名称、六位色值和 px 单位。');
+  return {values:overrides(parsed),skipped:[...skipped]};
+ }
+ function contrast(a,b){
+  function light(hex){
+   const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+   return r*.2126+g*.7152+b*.0722;
+  }
+  const x=light(a),y=light(b);
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+ }
+ function warnings(t){
+  return [['ink','bg'],['ink','surface'],['muted','bg'],['muted','surface'],['accent','surface'],['accent','bg'],['on','accent']].flatMap(([fg,bg])=>{
+   const ratio=contrast(t[fg],t[bg]);
+   return ratio<4.5?[roles[fg]+'与'+roles[bg]+' '+ratio.toFixed(2)+'∶1']:[];
+  });
+ }
  function overrides(raw={}){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('参数无效');
   const out={};
+  for(const k of Object.keys(roles)){
+   if(raw[k]===undefined)continue;
+   if(typeof raw[k]!=='string'||!/^#[0-9a-f]{6}$/i.test(raw[k]))throw Error('颜色无效 '+k);
+   out[k]=raw[k];
+  }
   for(const [k,[min,max]] of Object.entries(limits)){
    if(raw[k]===undefined)continue;
    if(!Number.isInteger(raw[k])||raw[k]<min||raw[k]>max)throw Error('设计参数超出范围 '+k);
@@ -80,16 +136,16 @@
  function tokens(state,raw={}){
   const {style,color,font}=state;
   const {radius,gap,title,bodySize}={bodySize:15,...styles[style],...overrides(raw)};
-  const [,bg,surface,ink,muted,accent,on]=colors[color];
   const [,heading,body,lh]=fonts[font];
-  return {bg,surface,ink,muted,accent,on,title:heading,body,lh,r:radius+'px',size:title+'px',gap:gap+'px','body-size':bodySize+'px',
-   focus:accent,selected:accent,disabled:muted,'target-size':'44px',
+  const values=Object.fromEntries(Object.keys(roles).map((key,i)=>[key,raw[key]??colors[color][i+1]]));
+  return {...values,title:heading,body,lh,r:radius+'px',size:title+'px',gap:gap+'px','body-size':bodySize+'px',
+   focus:values.accent,selected:values.accent,disabled:values.muted,'target-size':'44px',
    line:'color-mix(in srgb,var(--ink) 17%,var(--surface))',tint:'color-mix(in srgb,var(--accent) 11%,var(--surface))'};
  }
  function css(state,raw={}){
   return ':root {\n'+Object.entries(tokens(state,raw)).map(([key,v])=>'  --'+key+': '+v+';').join('\n')+'\n}\n'+localStyle(overrides(raw));
  }
- const api={groups,resolve,describe,localOptions,localStyle,localText,limits,overrides,tokens,css};
+ const api={alternatives,roles,projectTokens,warnings,contrast,groups,resolve,describe,localOptions,localStyle,localText,limits,overrides,tokens,css};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else root.PageKit=api;
 })(globalThis);

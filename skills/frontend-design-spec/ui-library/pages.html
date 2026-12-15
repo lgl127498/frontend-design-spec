@@ -43,13 +43,19 @@
 <div class="details"><strong id="name"></strong><p id="note"></p><p id="cost"></p></div>
 </aside>
 <section class="canvas" aria-label="模板预览">
-<div class="bar row"><span id="recipe"></span><div class="row"><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
+<div class="bar row"><span id="recipe"></span><div class="row"><button id="compareDesigns">对比方案</button><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
 <p id="sampleNote" hidden></p>
 <label class="variation">组件样式<select id="variant"></select></label>
 <details class="drawer" id="localEditor"><summary>只改一个区域</summary>
 <div class="fields" id="localFields"></div>
 <p>局部选择会随方案 JSON 保存。选择「跟随风格」可单独还原，其他区域与操作进度保持不变。</p>
 <div class="row"><button id="undoLocal" disabled>撤销局部修改</button><button id="redoLocal" disabled>重做</button></div></details>
+<details class="drawer" id="projectStyle"><summary>沿用项目 CSS 变量</summary>
+<label for="themeSource">粘贴单一主题的变量声明</label>
+<textarea id="themeSource" rows="3" maxlength="16000" placeholder=":root { --primary: #3446bd; --on-primary: #ffffff; --radius: 12px; }"></textarea>
+<p>颜色支持 --bg、--surface、--ink、--muted、--accent、--on 的六位色值。尺寸支持 --radius、--gap、--size、--body-size 的整数 px。只读取常量，原文不执行、不分享。</p>
+<div class="row"><button id="readTheme">查看差异</button><button id="applyTheme" disabled>应用变量</button><button id="undoTheme" disabled>撤销套用</button><button id="resetPalette">恢复预设配色</button></div>
+<p id="diff" role="status"></p><p id="contrast"></p></details>
 <details class="drawer" id="system"><summary>设计参数与 CSS</summary>
 <div id="tokens"></div><div id="parameters" class="fields"></div>
 <p>手动值优先于风格默认值。小屏标题和局部组件保留尺寸限制。分享链接只带预设，完整参数请用 JSON。</p>
@@ -62,6 +68,11 @@
 </section>
 </div>
 </main>
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+<div class="row"><h2 id="compareTitle">比较设计方案</h2><button id="closeCompare">关闭</button></div>
+<p id="compareNote"></p>
+<div id="boardTabs" aria-label="切换设计方案"></div>
+<div id="boards"></div></dialog>
 <dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
 <div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
 <p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>

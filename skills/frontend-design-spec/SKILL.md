@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Compare real UI examples, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可查组件样式、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.18.0"
+  version: "0.19.0"
 ---
 
 # Frontend Design Spec
@@ -22,6 +22,12 @@ Create a frontend design understandable without the original conversation. Respo
 See the [studio workflow](references/studio.md) for live examples, editable copy, scoped edits, CSS tokens, component variations, portable JSON and three-file ZIP exports. For a scoped edit, preserve unrelated regions, data and behavior. Show the changed property and how to restore it. Reuse the user's constraints. A preset is a starting point. For custom work implement the requested behavior and test it before claiming delivery.
 
 For a design review, map each requested action or constraint to observed evidence or an explicit manual check. The studio's built-in checks cover sample flows at 390px and 1280px. Never apply their results to a custom artifact. Check the actual deliverable and flag untested states.
+
+## Compare alternatives and fit an existing project
+
+When asked to compare page designs, keep the task, copy, dataset and viewport fixed. Show the current design and up to two working alternatives. Change one dimension per alternative and describe the visible tradeoff. Honor locked choices and exclusions even when that leaves fewer options. For a built-in sample, use the [studio comparison](references/studio.md#对比方案) only when it fits the constraints. For custom work render the actual alternatives in the preview or show their real screenshots. Do not silently apply a winner.
+
+For an existing project, inspect the relevant page, shared components, active theme, CSS variables and breakpoints first. Map the proposed properties to existing tokens and reuse the nearest component. List any conflicting values and the scope of each override. Compare the same interaction before and after, checking both viewport sizes. Keep unrelated files, data, routes, permissions, focus and form state intact. See [project styling](references/studio.md#沿用项目样式).
 
 ## Choose the delivery
 

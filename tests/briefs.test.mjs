@@ -56,3 +56,51 @@ test('Scoped edits use fixed selectors and reject injected CSS',()=>{
  assert.throws(()=>kit.css(s,{control:'pill; background:url(test)'}));
  assert.throws(()=>kit.overrides({masthead:['bold']}));
 });
+test('Fresh brief set is frozen and includes constraints beyond routing',async()=>{
+ const raw=await readFile(new URL('../evaluations/transfer/cases.json',import.meta.url));
+ assert.equal(createHash('sha256').update(raw).digest('hex'),'ad889e9ab36b006606a050291bc64cf6fef0413c84e5a529b91d96a33a46c365');
+ const inputs=JSON.parse(raw);
+ for(const [q,scenario,device] of inputs){
+  if(!device){assert.throws(()=>plan(q),/主要操作|首要任务/);continue}
+  const r=plan(q);
+  assert.equal(r.scenario,scenario);
+  assert.equal(r.device,device);
+ }
+ const rules=i=>templates.layoutFor(plan(inputs[i][0]).intent);
+ assert.equal(rules(1).price,false);
+ assert.equal(rules(3).sport,'网球');
+ assert.equal(rules(3).price,false);
+ assert.equal(rules(3).pair,true);
+ const r=rules(2);
+ assert.deepEqual([r.group,r.days,r.ascending],['渠道',14,true]);
+ const restored=templates.unroute('rates',templates.route('rates',r));
+ for(const k of ['group','days','ascending','metric'])assert.equal(restored[k],r[k]);
+ const court=templates.unroute('court',templates.route('court',rules(3)));
+ for(const k of ['sport','price','pair'])assert.equal(court[k],rules(3)[k]);
+});
+test('Theme parser accepts only supported constants, CSS export preserves actual colors',()=>{
+ const {values,skipped}=kit.projectTokens(':root { --primary:#005544; --on-primary:#FFFFFF; --gap:18px; --extra:url(x); }');
+ assert.deepEqual(values,{accent:'#005544',on:'#ffffff',gap:18});
+ assert.deepEqual(skipped,['extra']);
+ const s=kit.resolve();
+ assert.match(kit.css(s,values),/--accent: #005544/);
+ assert.equal(templates.config(s,'',{},'',{},values).colors[4],'#005544');
+ assert.deepEqual(kit.projectTokens(kit.css(s,values)).values.accent,'#005544');
+ for(const css of ['--gap:100px','--ink:url(x)','--ink:#ffffff;--text:#000000;'])assert.throws(()=>kit.projectTokens(css));
+ assert.throws(()=>kit.overrides({accent:'url(x)'}));
+ assert.equal(kit.contrast('#000000','#ffffff'),21);
+ assert.ok(kit.warnings(kit.tokens(s,{accent:'#ffffff'})).length);
+ for(const c in kit.groups.color)assert.deepEqual(kit.warnings(kit.tokens(kit.resolve([c]))),[]);
+});
+test('Alternatives keep locked properties, explicit exclusions and the same task',()=>{
+ const a=plan('瑜伽课预约，蓝色，不要海报');
+ const results=kit.alternatives(a.config,a.locked,a.excluded);
+ assert.equal(results.length,3);
+ for(const opt of results){
+  assert.equal(opt.page,a.config.page);
+  assert.equal(opt.color,'CL02');
+  assert.notEqual(opt.style,'VS02');
+  assert.ok(Object.keys(opt).filter(k=>opt[k]!==a.config[k]).length<=1);
+ }
+ assert.equal(kit.alternatives(a.config,['style','color','font']).length,1);
+});

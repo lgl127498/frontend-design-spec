@@ -1,0 +1,18 @@
+{
+  "total": 12,
+  "passed": 10,
+  "failed": [
+    {
+      "id": 1,
+      "expected": "预约服务",
+      "actual": "澄清",
+      "pass": false
+    },
+    {
+      "id": 4,
+      "expected": "预约服务",
+      "actual": "澄清",
+      "pass": false
+    }
+  ]
+}

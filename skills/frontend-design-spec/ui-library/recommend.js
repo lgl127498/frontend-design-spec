@@ -31,7 +31,7 @@
    layout:'查询条件 → 匹配数量 → 明细列表 → 单条操作',why:'保留查询条件，便于处理多条记录。',
    parts:[['F02','分开编辑和应用查询条件'],['D01','逐行核对字段'],['M05','查看详情后保留列表位置']],
    guard:'区分无数据与无匹配，批量操作前说明选中范围，失败项可定位。'},
-  {name:'预约服务',page:'PG02',preset:['VS01','CL02','TY01'],match:/预约|预订|预定|挂号|订座|booking|reservation|appointment/i,
+  {name:'预约服务',page:'PG02',preset:['VS01','CL02','TY01'],match:/预约|预订|预定|挂号|订座|约[^，。]{0,10}(?:课|场地|球场)|\bbook (?:a |an |the )?(?:(?:tennis|basketball|badminton) )?(?:court|session|class|appointment)\b|booking|reservation|appointment/i,
    cues:[/时段|时间段|time slot/i,/改期|取消预约|reschedule/i],
    layout:'选择服务 → 日期与可用时段 → 信息确认 → 预约结果',why:'先确认可用时段，再填写必要信息。',
    parts:[['Y01','选择可预约的日期'],['R02','对比可用时段'],['K05','等待确认时防止重复提交']],
@@ -71,12 +71,13 @@
  }
  function parseIntent(q,s,device,exclusions){
   const user=q.match(/运营团队|运营同事|客服|读者|研发成员|项目经理|设计师|商家|会员|摄影师|顾客|管理员|学生|教师|消费者|店长|管理员|manager|customer|reader|member/i)?.[0];
-  const subject=q.match(/羽毛球场|网球场|篮球场|球场|运动场地|门店|分店|渠道|跑鞋|运动鞋|球鞋|鞋码|图书|咖啡机|订单|工单|团队任务|任务|文章|作品集|产品|瑜伽课|课程|store|branch|shoe|book|court|order/i)?.[0];
+  const court=q.match(/(tennis|basketball|badminton) court/i)?.[1]?.toLowerCase();
+  const subject=({tennis:'网球场',basketball:'篮球场',badminton:'羽毛球场'})[court]||q.match(/羽毛球场|网球场|篮球场|球场|运动场地|门店|分店|渠道|跑鞋|运动鞋|球鞋|鞋码|图书|咖啡机|订单|工单|团队任务|任务|文章|作品集|产品|瑜伽课|课程|store|branch|shoe|book|court|order/i)?.[0];
   const metric=q.match(/退款率|转化率|销售额|访客|访问量|营收|refund rates?|conversion rates?/i)?.[0];
   const period=q.match(/(?:近|过去|最近)?\s*\d+\s*(?:天|日|周|个月|days?)|本月|本周|上周|按周/i)?.[0]?.trim();
   const hits=rules=>rules.filter(([,rx])=>rx.test(q)).map(([name])=>name);
-  const actions=hits([['选场地',/场地|球场|court/i],['预约',/预约|预订|booking|book a/i],['查看排名',/排名|排行|ranking/i],['筛选',/筛选|filter/i],['选尺码',/尺码|鞋码|size/i],['选颜色',/颜色|color/i],['订阅到货',/到货|补货|缺码|notify/i],['扫码',/扫码|scan/i],['借阅',/借阅|借还|checkout/i],['续借',/续借|renew/i],['归还',/归还|还书|return book/i],['批量操作',/批量|batch/i],['报名',/报名|注册参会|register/i],['候补',/候补|waitlist/i],['搜索',/搜索|search/i]]);
-  const constraints=hits([['连续两段',/连续(?:的)?(?:两|2)个?时段|(?:两|2)个?连续时段|two consecutive/i],['显示总价',/总价|合计|total price/i],['缺货提醒',/缺码|缺货|到货|restock/i],['显示到期日',/期限|到期|due date/i],['显示门店名',/门店名称|店名|store name/i]]);
+  const actions=hits([['选场地',/场地|球场|court/i],['预约',/预约|预订|约.{0,10}课|booking|book a/i],['查看排名',/排名|排行|ranking/i],['筛选',/筛选|filter/i],['选尺码',/尺码|鞋码|size/i],['选颜色',/颜色|配色|color/i],['订阅到货',/到货|补货|缺码|notify/i],['扫码',/扫码|扫条码|scan/i],['借阅',/借阅|借还|checkout/i],['续借',/续借|续期|renew/i],['归还',/归还|还书|return book/i],['批量操作',/批量|batch/i],['报名',/报名|注册参会|register/i],['候补',/候补|waitlist/i],['搜索',/搜索|search/i]]);
+  const constraints=hits([['升序排列',/从低到高|升序|ascending/i],['连续两段',/连续(?:的)?(?:两|2)个?时段|(?:两|2)个?连续时段|two consecutive/i],['显示总价',/总价|合计|total price/i],['缺货提醒',/缺码|缺货|到货|restock/i],['显示到期日',/期限|到期|应还日期|due date/i],['显示门店名',/门店名称|店名|store name/i]]);
   let profile='';
   if(s.name==='预约服务'&&/球场|场地|court/i.test(q))profile='court';
   if(s.name==='数据分析'&&/退款率|转化率|refund rates?|conversion rates?/i.test(q))profile='rates';
@@ -167,7 +168,7 @@
    layout=layout.replace(/趋势与来源|指标排名/,'占比构成');
   }
   if(intent.profile==='court'){
-   layout='选择场地 → 选择时段 → '+(intent.exclusions.some(x=>/价格|总价|费用/.test(x))?'':'核对总价 → ')+'确认预约';
+   layout='选择场地 → 选择时段 → '+(intent.exclusions.some(x=>/价格|总价|费用|pric(?:e|ing)|cost|fees?/i.test(x))?'':'核对总价 → ')+'确认预约';
    parts=[['R02','单选场地'],['R03','组合时段'],['K05','确认预约']];
   }
   if(intent.profile==='rates')layout='统计周期 → '+(intent.subject==='渠道'?'渠道':'门店')+' → '+intent.metric+'排名';
@@ -197,8 +198,9 @@
    else add('S02','收起菜单，为主区保留宽度');
   }
   if(/搜索|search/i.test(q))add('I01','在当前结果中即时查找');
-  const guards={court:'校验时段可用性，切换场地后重新选择。',shoes:'分别核对颜色与尺码组合的库存和操作。',rates:'核对时间范围、排序方向和指标口径。'};
-  return {brief:text,intent,scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:guards[intent.profile]||s.guard,config,device,notes,components:entries};
+  const periodNote=intent.period&&(!/(天|日|days?)$/i.test(intent.period)||Number(intent.period.match(/\d+/)?.[0])>365)?'样例先展示近 30 天，需另行核对指定周期。':'';
+  const guards={court:'校验时段可用性，切换场地后重新选择。',shoes:'分别核对颜色与尺码组合的库存和操作。',rates:periodNote+'核对时间范围、排序方向和指标口径。'};
+  return {brief:text,intent,locked:Object.keys(signals).filter(k=>pins[k]||signals[k].some(([,rx])=>rx.test(q))||Object.values(kit.groups[k]).some(v=>q.includes(v.name||v[0]))),excluded:[...excluded],scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:guards[intent.profile]||s.guard,config,device,notes,components:entries};
  }
  function explain(plan,state=plan.config){
   return Object.entries(state).map(([key,id])=>{
