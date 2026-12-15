@@ -2,6 +2,29 @@
  const $=id=>document.getElementById(id);
  const {groups,resolve,describe}=PageKit;
  const preview=$('preview');
+ let custom={};
+ const parameterNames={radius:'面板圆角',gap:'布局间距',title:'基础标题',bodySize:'基础字号'};
+ function showTokens(){
+  const values=PageKit.tokens(state,custom);
+  $('tokens').replaceChildren();
+  for(const [key,name] of Object.entries({bg:'背景',surface:'表面',ink:'正文',muted:'辅助',accent:'强调',on:'强调底文字'})){
+   const token=document.createElement('span'),chip=document.createElement('i');
+   chip.style.background=values[key];token.append(chip,name+' '+values[key]);$('tokens').append(token);
+  }
+  for(const k of Object.keys(PageKit.limits)){
+   const value=custom[k]??groups.style[state.style][k]??15;
+   $('param-'+k).value=value;
+   $('value-'+k).textContent=value+'px';
+  }
+ }
+ for(const [key,[min,max]] of Object.entries(PageKit.limits)){
+  const label=document.createElement('label');
+  label.innerHTML=parameterNames[key]+' <output id="value-'+key+'"></output><input id="param-'+key+'" type="range" min="'+min+'" max="'+max+'">';
+  $('parameters').append(label);
+  $('param-'+key).oninput=e=>{custom[key]=+e.target.value;showTokens();updateTheme()};
+ }
+ $('resetTokens').onclick=()=>{custom={};showTokens();updateTheme()};
+ $('saveCss').onclick=()=>download('design-tokens.css',PageKit.css(state,custom),'text/css;charset=utf-8');
  const textFields=['brand','headline','intro'];
  function currentCopy(){return Object.fromEntries(textFields.map(k=>[k,$(k+'Text').value.trim()]))}
  function writeCopy(values){
@@ -78,7 +101,7 @@
   }
   if(web)history.replaceState(null,'',url());
  }
- function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant,flow)},'*')}
+ function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene,currentCopy(),variant,flow,custom)},'*')}
  preview.onload=updateTheme;
  window.addEventListener('message',e=>{
   if(e.source===preview.contentWindow&&e.data?.type==='resize'&&e.data.page===state.page&&Number.isFinite(e.data.height)){
@@ -86,7 +109,7 @@
   }
  });
  function render(changePage){
-  setOptions();
+  setOptions();showTokens();
   for(const [key,group] of Object.entries(groups)){
    $('select-'+key).value=state[key];
    for(const id of Object.keys(group))$(id).setAttribute('aria-pressed',state[key]===id);
@@ -96,7 +119,7 @@
   $('sampleNote').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · 模拟数据。编号链接可单独试用，部分组件仅供参考。';
   $('name').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · '+groups.style[state.style].name;
   $('note').textContent=groups.style[state.style].note;$('cost').textContent=scene?(plan?.guard||'切换模板可返回基础演示。'):groups.page[state.page].cost;
-  if(changePage)preview.srcdoc=PageTemplates.html(state,scene,currentCopy(),variant,flow);else updateTheme();
+  if(changePage)preview.srcdoc=PageTemplates.html(state,scene,currentCopy(),variant,flow,custom);else updateTheme();
   device(phone);
  }
  function clearAdvice(){
@@ -167,7 +190,7 @@
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
  }
  function snapshot(){
-  return {format:'frontend-design-spec/1',ids:Object.values(state),scene,variant,phone,flow,copy:currentCopy()};
+  return {format:'frontend-design-spec/1',ids:Object.values(state),scene,variant,phone,flow,custom:{...custom},copy:currentCopy()};
  }
  function parseProject(raw){
   const obj=JSON.parse(raw);
@@ -182,13 +205,13 @@
    if(typeof v!=='string'||v.length>$(k+'Text').maxLength)throw Error();
    copy[k]=v;
   }
-  return {ids:Object.values(next),flow:PageTemplates.flow(obj.flow),scene:obj.scene,variant:obj.variant,phone:obj.phone,copy};
+  return {ids:Object.values(next),custom:PageKit.overrides(obj.custom),flow:PageTemplates.flow(obj.flow),scene:obj.scene,variant:obj.variant,phone:obj.phone,copy};
  }
  let previous=null;
  function restore(obj){
   clearAdvice();
   $('brief').value=obj.brief||'';fitBrief();
-  state=resolve(obj.ids);flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
+  state=resolve(obj.ids);custom={...obj.custom};flow=obj.flow;scene=obj.scene;phone=obj.phone;variant=obj.variant;
   plan=obj.plan||null;
   for(const k of textFields)$(k+'Text').value=obj.copy[k];
   render(true);
@@ -220,7 +243,7 @@
   $('message').textContent='解压后打开 PREVIEW.html，底部可比较组件、阅读修改指引和设计规格。';
  };
  $('export').onclick=()=>{
-  download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant,flow),'text/html;charset=utf-8');
+  download((scene?scene+'-':'')+Object.values(state).join('-')+'.html',PageTemplates.html(state,scene,currentCopy(),variant,flow,custom),'text/html;charset=utf-8');
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
  };
  function setMode(m){
@@ -230,6 +253,7 @@
   const active=source&&{...source,components:source.components.filter(c=>c.family!=='图表'||chart?.code===c.code)};
   $('prompt').value=source?PageAdvice.prompt(active,state,mode,phone?'mobile':'desktop'):describe(state,mode);$('status').textContent='';
   $('prompt').value+='\n当前页面组件采用 '+$('variant').selectedOptions[0].textContent+'，以此为准。';
+  if(Object.keys(custom).length)$('prompt').value+='\n以下手动参数优先（单位 px） '+Object.entries(custom).map(([k,v])=>parameterNames[k]+' '+v).join('，');
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
   for(const key of ['full','edit'])$(key).setAttribute('aria-pressed',mode===key);
