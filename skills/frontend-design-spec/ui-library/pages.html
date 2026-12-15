@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="LGL">页面设计工作室</div><a id="gallery" href="library.html">组件图鉴 ↗</a><button id="reset">恢复推荐</button></div></header>
+<header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="LGL">页面设计工作室</div><a id="gallery" href="library.html">组件图鉴 ↗</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
 <main class="wrap">
-<div class="intro row"><div><h1>页面方案推荐</h1><p>描述你的需求，或直接选择模板。换模板会重置演示进度。</p></div>
+<div class="intro row"><div><h1>选一版，再改细节</h1><p>用内置样例试设计。切换模板会重置演示进度。</p></div>
 <div class="row actions"><button id="share">复制链接</button><button id="export">导出 HTML</button><button id="bundle">三文件 ZIP</button><button id="use" class="primary">引用方案 ↗</button></div></div>
 <section class="advisor" aria-label="需求推荐">
 <form id="suggest" autocomplete="off">
@@ -25,24 +25,10 @@
 <div class="why-row"><a id="jump" href="#preview">查看预览 ↓</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
 </div>
 </section>
-<details class="drawer project" id="audit"><summary>交付前检查 <span role="status" id="auditState">尚未运行</span></summary>
-<p>用两份独立演示检查布局、按钮和关键操作，不影响当前预览。修改设计后请重新检查。</p>
-<button id="runAudit">运行检查</button>
-<ul id="auditReport"></ul>
-<p>仅覆盖内置样例的指定步骤。请另外核对需求原文、视觉效果、键盘操作、权限与真实业务数据。</p>
-</details>
-<details class="drawer project" id="engineering"><summary>工程接入 · React / Vue / Tailwind</summary>
-<p>下载当前方案的 React 和 Vue 预览组件、独立样式、Tailwind 主题及说明。完整交互使用隔离的 HTML 预览，球场方案另附原生时段选择器。含页面文案与当前参数。</p>
-<button id="exportCode">下载工程接入包</button></details>
-<details class="drawer project" id="project"><summary>保存与恢复方案</summary>
-<p>保存配色、字体、设备、场景、组件样式与自定义文案。文件不含需求原文、操作进度和推荐理由。</p>
-<div class="row"><button id="saveProject">下载方案 JSON</button><button id="openProject">导入方案</button><button id="undoProject" disabled>撤销导入</button></div>
-<input type="file" hidden id="projectFile" accept=".json,application/json">
-</details>
 <div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
 <div class="layout">
 <aside aria-label="方案设置">
-<div id="controls"></div>
+<button id="reset">恢复推荐</button><div id="controls"></div>
 <div class="details"><strong id="name"></strong><p id="note"></p><p id="cost"></p></div>
 </aside>
 <section class="canvas" aria-label="模板预览">
@@ -78,16 +64,31 @@
 <div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
 </section>
 </div>
+<details class="drawer project" id="audit"><summary>交付前检查 <span role="status" id="auditState">尚未运行</span></summary>
+<p>用两份独立演示检查布局、按钮和关键操作，不影响当前预览。修改设计后请重新检查。</p>
+<button id="runAudit">运行检查</button>
+<ul id="auditReport"></ul>
+<p>仅覆盖内置样例的指定步骤。请另外核对需求原文、视觉效果、键盘操作、权限与真实业务数据。</p>
+</details>
+<details class="drawer project" id="engineering"><summary>工程接入 · React / Vue / Tailwind</summary>
+<p>下载当前方案的 React 和 Vue 预览组件、独立样式、Tailwind 主题及说明。完整交互使用隔离的 HTML 预览，球场方案另附原生时段选择器。含页面文案与当前参数。</p>
+<button id="exportCode">下载工程接入包</button></details>
+<details class="drawer project" id="project"><summary>保存与恢复方案</summary>
+<p>保存配色、字体、设备、场景、组件样式与自定义文案。文件不含需求原文、操作进度和推荐理由。</p>
+<div class="row"><button id="saveProject">下载方案 JSON</button><button id="openProject">导入方案</button><button id="undoProject" disabled>撤销导入</button></div>
+<input type="file" hidden id="projectFile" accept=".json,application/json">
+</details>
 </main>
 <dialog id="compareDialog" aria-labelledby="compareTitle">
-<div class="row"><h2 id="compareTitle">比较设计方案</h2><button id="closeCompare">关闭</button></div>
+<div class="row"><h2 id="compareTitle">比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="closeCompare">返回编辑</button></div></div>
 <p id="compareNote"></p>
 <div id="boardTabs" aria-label="切换设计方案"></div>
 <div id="boards"></div></dialog>
 <dialog id="panel" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle">引用这套方案</h2><button id="close" aria-label="关闭">关闭 ×</button></div>
 <div class="row modes"><button id="full" aria-pressed="true">新建页面</button><button id="edit" aria-pressed="false">修改现有页面</button></div>
 <p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
+<p class="start">要在项目中使用这条指令？<button data-install>安装 Skill</button></p>
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
-<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="pages.js"></script>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="pages.js"></script>
 </body></html>

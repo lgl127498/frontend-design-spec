@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Compare real UI examples, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可查组件样式、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.25.0"
+  version: "0.26.0"
 ---
 
 # Frontend Design Spec

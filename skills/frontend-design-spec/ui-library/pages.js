@@ -98,7 +98,7 @@
    [...boards.children].forEach((b,j)=>b.classList.toggle('active',j===i));
    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   }
-  $('compareNote').textContent=options.length===1?'现有约束锁定了可选风格、字体和配色。可在工作室手动修改。':'每次只比较一项。使用相同文案和初始演示数据，应用后保留原页面的操作进度。';
+  $('compareNote').textContent=options.length===1?'现有约束锁定了可选风格、字体和配色。可在工作室手动修改。':(scene==='court'?'试着选场地和时段。':'试用不同风格。')+'各版独立试用，应用后只改设计，保留主预览进度。';
   options.forEach((option,i)=>{
    const code='ABC'[i];
    const card=document.createElement('section'),name=document.createElement('h3'),desc=document.createElement('p');
@@ -115,12 +115,18 @@
    frame.srcdoc=PageTemplates.html(option,scene,currentCopy(),variant,flow,custom);
    const use=document.createElement('button');
    use.textContent=i?'应用 '+code+' · '+title:'保留当前方案';
-   use.onclick=()=>{compare.close();if(i){state={...option};render(false)}};
+   use.onclick=()=>{
+    compare.close();
+    if(i){state={...option};render(false)}
+    $('message').textContent='已选 '+code+' · '+title+'。可继续改细节，或点「引用方案」复制指令。';
+    $('stage').scrollIntoView({block:'center'});preview.focus({preventScroll:true});
+   };
    card.append(name,desc,sizes,frame,use);boards.append(card);
-   const tab=document.createElement('button');tab.textContent=code;tab.setAttribute('aria-label',name.textContent);
+   const tab=document.createElement('button');tab.textContent=code+' '+title;tab.setAttribute('aria-label',name.textContent);
    tab.onclick=()=>select(i);tabs.append(tab);
   });
-  select(0);compare.showModal();
+  $('compareTitle').textContent=options.length===3?'同一页，三种设计':'比较设计方案';
+  select(0);compare.showModal();compare.scrollTop=0;
  };
  $('closeCompare').onclick=()=>compare.close();
  const textFields=['brand','headline','intro'];
@@ -132,6 +138,10 @@
  for(const k of textFields)$(k+'Text').oninput=()=>updateTheme();
  $('clearCopy').onclick=()=>writeCopy({});
  const params=new URLSearchParams(location.search);
+ // Only the public landing page starts a guided comparison. Preserve explicit links.
+ const landing=/^https?:$/.test(location.protocol)&&
+  !['ids','scene','flow','view','device','compare','install','case'].some(k=>params.has(k));
+ if(landing){params.set('scene','court');params.set('device','mobile')}
  const labels={page:'页面模板',style:'视觉风格',color:'配色',font:'字体搭配'};
  function sceneBrief(){
   if(scene==='court')return flow.sport+'场预约'+(flow.pair?'，两个连续时段':'，单时段')+(flow.price?'，显示总价':'，不要总价');
@@ -424,5 +434,5 @@
   plan=PageAdvice.recommend(sceneBrief()+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
  }
  render(true);
- if(params.get('compare')==='design')$('compareDesigns').click();
+ if(landing||(params.get('compare')==='design'&&params.get('install')!=='1'))$('compareDesigns').click();
 })();

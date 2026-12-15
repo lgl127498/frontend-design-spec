@@ -2,7 +2,7 @@
 
 **说不清想要的 UI？先试三版，选中喜欢的，再让 AI 只改你指定的地方。**
 
-[免安装试三版](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [100 款组件](https://lgl127498.github.io/frontend-design-spec/gallery/) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip) · [English](README.en.md)
+[免安装试三版](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [100 款组件](https://lgl127498.github.io/frontend-design-spec/gallery/) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.26.0/frontend-design-spec-v0.26.0-skill.zip) · [English](README.en.md)
 
 [![真实操作演示。选择两小时，再切换风格、修改按钮，合计仍为 140 元](docs/media/tour-zh.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
@@ -49,7 +49,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[下载 v0.25.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
+[下载 v0.26.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.26.0/frontend-design-spec-v0.26.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
 
 ```text
 $frontend-design-spec full 为瑜伽馆设计手机预约页，先选日期和时段，满员时可以候补。
@@ -71,14 +71,14 @@ $frontend-design-spec recommend 运营团队每天查看销售额排名，桌面
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.25.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.26.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.25.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.26.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 

@@ -14,7 +14,7 @@ export async function buildSite(folder){
   await mkdir(join(target,'..'),{recursive:true});
   await copyFile(src,target);
  }
- const paths=['engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','workspace.html','search.js','catalog.js',
+ const paths=['setup.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','workspace.html','search.js','catalog.js',
   ...items.flatMap(x=>[x.preview,x.mobilePreview,x.source]),...groups.map(g=>g.comparison),
   ...Object.values(sheets).flatMap(devices=>Object.values(devices).flat().map(s=>s.image))];
  for(const file of paths)await copy(file,'gallery/'+file);

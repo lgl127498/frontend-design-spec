@@ -1,6 +1,6 @@
 {
   "name": "frontend-design-spec",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "private": true,
   "license": "MIT",
   "author": "linguoliang",
@@ -10,7 +10,7 @@
     "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py && python3 scripts/ui/verify-pages.py --capture",
     "ui:sheets": "python3 scripts/ui/chat-sheets.py",
     "site:build": "node scripts/ui/site.mjs",
-    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py && python3 scripts/ui/verify-briefs.py && python3 scripts/ui/verify-audit.py && python3 scripts/ui/verify-options.py && python3 scripts/ui/verify-reference.py && python3 scripts/ui/verify-steps.py && python3 scripts/ui/verify-engineering.py",
+    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py && python3 scripts/ui/verify-briefs.py && python3 scripts/ui/verify-audit.py && python3 scripts/ui/verify-options.py && python3 scripts/ui/verify-reference.py && python3 scripts/ui/verify-steps.py && python3 scripts/ui/verify-engineering.py && python3 scripts/ui/verify-growth.py",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "release:build": "node scripts/build-release.mjs"

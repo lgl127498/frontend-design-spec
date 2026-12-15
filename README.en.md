@@ -2,7 +2,7 @@
 
 **Try three designs. Pick one. Tell your AI assistant exactly what to change.**
 
-[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip) · [简体中文](README.md)
+[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.26.0/frontend-design-spec-v0.26.0-skill.zip) · [简体中文](README.md)
 
 [![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
@@ -47,7 +47,7 @@ The studio matches briefs locally against built-in examples. Its interface and s
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.25.0/frontend-design-spec-v0.25.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.26.0/frontend-design-spec-v0.26.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.

@@ -1,0 +1,52 @@
+// Keep the shareable install instructions independent of search terms and project data.
+(()=>{
+ document.body.insertAdjacentHTML('beforeend',`<dialog id="setup" aria-labelledby="setupTitle">
+<div class="line"><h2 id="setupTitle">安装 Frontend Design Spec</h2><button id="setupClose" aria-label="关闭安装面板">✕</button></div>
+<p>浏览和对比样件无需安装。想用 AI 生成页面时，选择项目使用的助手。</p>
+<div class="switch" role="group" aria-label="选择助手">
+<button id="useCodex" aria-pressed="true">Codex</button><button id="useClaude" aria-pressed="false">Claude Code</button>
+</div>
+<div class="line"><h3>让助手安装</h3><button id="copySetup" class="primary">复制提示词</button></div>
+<p>在项目对话中粘贴，助手需要联网及文件写入权限。</p>
+<div class="line"><h3>在终端安装</h3><button id="copyCommand">复制命令</button></div>
+<p>在项目根目录执行。需要 Git 和 Node.js 22.20+。已有同名 Skill 时请先备份。</p>
+<code id="installCommand"></code>
+<p id="setupStatus" role="status"></p>
+<textarea id="manualSetup" aria-label="手动复制安装内容" rows="5" readonly hidden></textarea>
+<div class="line"><h3>安装后新建会话</h3><button id="copyExample">复制示例</button></div>
+<code id="installExample"></code>
+<div class="setupLinks"><a href="https://github.com/lgl127498/frontend-design-spec/releases" target="_blank" rel="noopener">下载 ZIP ↗</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener">GitHub 与安装说明 ↗</a></div>
+</dialog>
+`);
+ const by=id=>document.getElementById(id);
+ const setup=by('setup');
+ const repo='lgl127498/frontend-design-spec';
+ const command=by('installCommand'), example=by('installExample');
+ const status=by('setupStatus'),manual=by('manualSetup');
+ let prompt;
+ function select(claude){
+  by('useCodex').setAttribute('aria-pressed',String(!claude));
+  by('useClaude').setAttribute('aria-pressed',String(claude));
+  command.textContent='npx --yes skills@1.11.0 add '+repo+' -s frontend-design-spec -a '+(claude?'claude-code':'codex')+' -p --copy -y --no-telemetry';
+  example.textContent=(claude?'/':'$')+'frontend-design-spec 对比 M04 和 M05 的手机效果';
+  const dir=(claude?'.claude':'.agents')+'/skills/frontend-design-spec';
+  prompt='请将 https://github.com/'+repo+' 的 skills/frontend-design-spec 整个目录安装到当前项目的 '+dir+'/。仅安装到当前项目，若已存在则先检查差异，不覆盖。安装后检查 SKILL.md 和 ui-library/library.html 是否可读，报告安装路径，并说明如何在新会话调用。';
+  manual.hidden=true;status.textContent='';
+ }
+ async function copy(value,message){
+  manual.hidden=true;
+  try{await navigator.clipboard.writeText(value);status.textContent=message}
+  catch{manual.value=value;manual.hidden=false;manual.focus();manual.select();status.textContent='请手动复制已选中的内容。'}
+  status.scrollIntoView({block:'nearest'});
+ }
+ by('useCodex').onclick=()=>select(false);
+ by('useClaude').onclick=()=>select(true);
+ by('copyCommand').onclick=()=>copy(command.textContent,'安装命令已复制，请在项目根目录运行。');
+ by('copySetup').onclick=()=>copy(prompt,'提示词已复制，请粘贴到项目对话。');
+ by('copyExample').onclick=()=>copy(example.textContent,'调用示例已复制。');
+ by('installSkill').onclick=()=>{manual.hidden=true;status.textContent='';setup.showModal();setup.scrollTop=0};
+ by('setupClose').onclick=()=>setup.close();
+ select(false);
+ for(const el of document.querySelectorAll('[data-install]'))el.onclick=()=>by('installSkill').click();
+ if(new URLSearchParams(location.search).get('install')==='1')by('installSkill').click();
+})();
