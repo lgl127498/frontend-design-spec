@@ -18,7 +18,7 @@ $frontend-design-spec recommend 为瑜伽馆设计手机预约页，先选日期
 
 这个例子建议按“日期与可用时段 → 确认服务 → 信息确认 → 预约结果”组织页面。可以试用 [Y01 日历](https://lgl127498.github.io/frontend-design-spec/gallery/?id=Y01&device=mobile&live=1)、[R02 单选卡片](https://lgl127498.github.io/frontend-design-spec/gallery/?id=R02&device=mobile&live=1)和 [K05 加载按钮](https://lgl127498.github.io/frontend-design-spec/gallery/?id=K05&device=mobile&live=1)。验收时检查时段被占用后，已填内容能否保留。
 
-[九类场景与调用说明](skills/frontend-design-spec/references/recommend.md) · 网页和命令行在本地按规则匹配，工作室可离线使用。预览和导出使用四种内置模板，预约等五类场景借用相近模板的风格。引用指令含需求原文，复制前请核对。宿主助手负责结合实际业务生成页面。
+[九类场景与调用说明](skills/frontend-design-spec/references/recommend.md) · 网页和命令行在本地按规则匹配，工作室可离线使用。四种基础模板和五种扩展场景都可交互并导出。[试用预约场景](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)。引用指令含需求原文，复制前请核对。宿主助手负责结合实际业务生成页面。
 
 ## 先试风格，再交给助手
 
@@ -81,7 +81,7 @@ Claude Code
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-**手动安装**　[下载 v0.8.0 安装包](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.8.0/frontend-design-spec-v0.8.0-skill.zip) · [全部文件与校验值](https://github.com/lgl127498/frontend-design-spec/releases/tag/v0.8.0)
+**手动安装**　[下载 v0.9.0 安装包](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.9.0/frontend-design-spec-v0.9.0-skill.zip) · [全部文件与校验值](https://github.com/lgl127498/frontend-design-spec/releases/tag/v0.9.0)
 
 解压后把整个 `frontend-design-spec/` 文件夹复制到项目的 `.agents/skills/` 或 `.claude/skills/`。手动安装无需 Node.js。离线浏览时直接打开 `frontend-design-spec/ui-library/library.html`。
 
@@ -105,14 +105,14 @@ $frontend-design-spec 为手机端活动报名设计一个表单，支持名额�
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.8.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.9.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.8.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.9.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 
@@ -234,7 +234,7 @@ npm run release:build
 
 构建需要 Node 18+ 和系统 `zip` / `unzip`，无 npm 依赖。输出到 `dist/`：独立 Skill ZIP、源码 ZIP、静态站点 ZIP、SHA256SUMS 与逐文件清单。脚本会在临时目录校验源码，解压后重复校验、测试和两种目录安装；固定文件顺序与 ZIP 时间戳，支持相同工具链重复构建。源码 ZIP 仅收录发布清单中的文件。
 
-[发行说明](docs/releases/v0.8.0.md) · [发布步骤与范围](docs/release-preparation.md) · [GitHub Actions](https://github.com/lgl127498/frontend-design-spec/actions)
+[发行说明](docs/releases/v0.9.0.md) · [发布步骤与范围](docs/release-preparation.md) · [GitHub Actions](https://github.com/lgl127498/frontend-design-spec/actions)
 
 </details>
 

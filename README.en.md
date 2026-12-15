@@ -16,7 +16,7 @@ In the [studio](https://lgl127498.github.io/frontend-design-spec/gallery/pages.h
 $frontend-design-spec recommend Mobile class booking for a yoga studio. Pick a date and time first. Warm colors, no popups.
 ```
 
-The studio and CLI match nine scenarios with local rules. Four built-in templates serve as visual references. Component samples open separately. Your assistant adapts the recommendation to the actual project. Share links and exported templates omit the brief.
+The studio and CLI match nine scenarios with local rules. Four base templates and five additional interactive scenes are available. Component samples open separately. Your assistant adapts the recommendation to the actual project. Share links and exported templates omit the brief.
 
 ## Try a page before installing
 
@@ -63,7 +63,7 @@ Claude Code
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.8.0/frontend-design-spec-v0.8.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
+**Without Node.js** — Download [the standalone ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.9.0/frontend-design-spec-v0.9.0-skill.zip). Extract the whole `frontend-design-spec/` folder into your project's `.agents/skills/` or `.claude/skills/`. Open `ui-library/library.html` inside that folder to browse offline.
 
 Start a new project session. In Claude Code use `/frontend-design-spec` in place of `$frontend-design-spec`. Both project installation paths have been tested. Model execution depends on the host and its credentials. See [compatibility notes](docs/compatibility.md).
 

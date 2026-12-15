@@ -83,5 +83,5 @@ export function pageReply(report,caps){
 
 export async function exportPage(report,path){
  if(report.results.length!==1||!path.endsWith('.html'))throw Error('请选择一套方案并提供 .html 文件路径');
- await writeFile(path,templates.html(report.results[0].config),{flag:'wx'});
+ await writeFile(path,templates.html(report.results[0].config,report.scene),{flag:'wx'});
 }

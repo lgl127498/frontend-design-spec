@@ -61,7 +61,7 @@ test('Edited themes update reasons and prompts, with no original text in shared 
  const sample=report.results[0];
  assert.match(sample.prompt,/^\$frontend-design-spec edit/);
  assert.ok(sample.prompt.includes(q));
- assert.equal(sample.url,'https://example.org/demo/gallery/pages.html?ids=PG02,VS01,CL02,TY01&device=mobile');
+ assert.equal(sample.url,'https://example.org/demo/gallery/pages.html?ids=PG02,VS01,CL02,TY01&device=mobile&scene=booking');
  assert.ok(report.advice.components.every(c=>c.url==='https://example.org/demo/gallery/?id='+c.code+'&live=1&device=mobile'));
  assert.doesNotMatch(suggestionReply(report,['text']).split('可复制指令')[0],/私人标记/);
  const state={...report.advice.config,color:'CL06'};

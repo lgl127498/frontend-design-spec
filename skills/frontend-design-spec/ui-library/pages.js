@@ -5,13 +5,14 @@
  const params=new URLSearchParams(location.search);
  const labels={page:'页面模板',style:'视觉风格',color:'配色',font:'字体搭配'};
  let plan=null;
+ let scene=Object.hasOwn(PageTemplates.scenes,params.get('scene'))?params.get('scene'):'';
  let state,mode='full',phone=params.get('device')==='mobile';
  try{state=resolve((params.get('ids')||'PG01').split(',').map(s=>s.toUpperCase()))}
  catch{state=resolve();$('message').textContent='链接中有无效或重复的方案编号，已显示默认方案。'}
  function choose(key,id){
   $('message').textContent='';$('manual').hidden=true;
-  if(id===state[key])return;
-  if(key==='page'){clearAdvice();state=resolve([id]);render(true)}
+  if(id===state[key]&&!(key==='page'&&scene))return;
+  if(key==='page'){scene='';clearAdvice();state=resolve([id]);render(true)}
   else{state[key]=id;render(false)}
  }
  for(const [key,group] of Object.entries(groups)){
@@ -32,7 +33,7 @@
  const codes=()=>Object.values(state).join(',');
  function url(){
   const url=new URL(location.href);
-  url.search='?ids='+codes()+(phone?'&device=mobile':'');url.hash='';
+  url.search='?ids='+codes()+(scene?'&scene='+scene:'')+(phone?'&device=mobile':'');url.hash='';
   return url.href;
  }
  const web=['https:','http:'].includes(location.protocol);
@@ -47,7 +48,7 @@
   }
   if(web)history.replaceState(null,'',url());
  }
- function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state)},'*')}
+ function updateTheme(){preview.contentWindow.postMessage({type:'theme',value:PageTemplates.config(state,scene)},'*')}
  preview.onload=updateTheme;
  window.addEventListener('message',e=>{
   if(e.source===preview.contentWindow&&e.data?.type==='resize'&&e.data.page===state.page&&Number.isFinite(e.data.height)){
@@ -60,11 +61,11 @@
    for(const id of Object.keys(group))$(id).setAttribute('aria-pressed',state[key]===id);
   }
   $('recipe').textContent=Object.values(state).join(' · ');
-  $('sampleNote').hidden=!plan;
-  $('sampleNote').textContent=groups.page[state.page].name+'模板演示，导出不含需求原文和额外组件。';
-  $('name').textContent=groups.page[state.page].name+' · '+groups.style[state.style].name;
-  $('note').textContent=groups.style[state.style].note;$('cost').textContent=groups.page[state.page].cost;
-  if(changePage)preview.srcdoc=PageTemplates.html(state);else updateTheme();
+  $('sampleNote').hidden=!plan&&!scene;
+  $('sampleNote').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · 模拟数据。编号链接可单独试用，部分组件仅供参考。';
+  $('name').textContent=(PageTemplates.scenes[scene]?.[0]||groups.page[state.page].name)+' · '+groups.style[state.style].name;
+  $('note').textContent=groups.style[state.style].note;$('cost').textContent=scene?(plan?.guard||'切换模板可返回基础演示。'):groups.page[state.page].cost;
+  if(changePage)preview.srcdoc=PageTemplates.html(state,scene);else updateTheme();
   device(phone);
  }
  function clearAdvice(){
@@ -73,7 +74,7 @@
  }
  function showAdvice(){
   $('advice').hidden=false;
-  $('scenario').textContent=plan.scenario+' · '+state.page+(plan.reference?' 风格参考':' 模板预览');
+  $('scenario').textContent=plan.scenario+' · 交互预览';
   $('structure').textContent=plan.layout;
   $('parts').replaceChildren();
   for(const v of plan.components){
@@ -90,23 +91,28 @@
    line.append(name,document.createTextNode(v.reason+(v.tradeoff?'。'+v.tradeoff+'。':'')));
    $('rationale').append(line);
   }
-  $('guard').textContent=plan.guard+' 组件链接为独立样件，预览与导出只展示内置模板。';
+  $('guard').textContent=plan.guard;
  }
  $('suggest').onsubmit=e=>{
   e.preventDefault();
   try{
    const next=PageAdvice.recommend($('brief').value,window.galleryData.items);
-   const changed=state.page!==next.config.page;
+   const nextScene=PageTemplates.sceneKey(next);
+   const changed=state.page!==next.config.page||scene!==nextScene;scene=nextScene;
    clearAdvice();plan=next;state={...next.config};phone=plan.device==='mobile';
    render(changed);
    $('message').textContent='';
-  }catch(err){clearAdvice();$('issue').textContent=err.message;$('brief').focus()}
+  }catch(err){leavePlan();$('issue').textContent=err.message;$('brief').focus()}
  };
  function fitBrief(){
   $('brief').style.height='auto';
   $('brief').style.height=Math.min(136,$('brief').scrollHeight+2)+'px';
  }
- $('brief').oninput=()=>{clearAdvice();fitBrief()};
+ function leavePlan(){
+  clearAdvice();
+  if(scene){scene='';render(true)}
+ }
+ $('brief').oninput=()=>{leavePlan();fitBrief()};
  $('brief').onkeydown=e=>{
   if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('suggest').requestSubmit()}
  };
@@ -115,12 +121,12 @@
  for(const btn of document.querySelectorAll('[data-brief]'))btn.onclick=()=>{
   $('brief').value=btn.dataset.brief;fitBrief();$('suggest').requestSubmit();
  };
- $('dismiss').onclick=()=>{clearAdvice();$('brief').value='';fitBrief();$('brief').focus()};
+ $('dismiss').onclick=()=>{leavePlan();$('brief').value='';fitBrief();$('brief').focus()};
  $('wide').onclick=()=>device(false);$('phone').onclick=()=>device(true);
  $('reset').onclick=()=>{state=plan?{...plan.config}:resolve([state.page]);render(false);$('message').textContent='已恢复推荐搭配。'};
  $('export').onclick=()=>{
-  const blob=new Blob([PageTemplates.html(state)],{type:'text/html;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=Object.values(state).join('-')+'.html';a.click();
+  const blob=new Blob([PageTemplates.html(state,scene)],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(scene?scene+'-':'')+Object.values(state).join('-')+'.html';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   $('message').textContent='已请求下载独立 HTML，打开时使用初始演示数据。';
  };
@@ -139,5 +145,8 @@
  $('copy').onclick=()=>copy($('prompt').value,$('prompt'),$('status'),'指令已复制');
  $('share').textContent=web?'复制链接':'复制编号';
  $('share').onclick=()=>copy(web?url():Object.values(state).join(' '),$('manual'),$('message'),web?'已复制方案链接，演示数据不会分享。':'已复制编号，可粘贴给助手。');
+ if(scene){
+  plan=PageAdvice.recommend(PageTemplates.scenes[scene][0]+' '+codes(),window.galleryData.items,{device:phone?'mobile':'desktop'});
+ }
  render(true);
 })();

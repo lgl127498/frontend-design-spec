@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.9.0 — 2026-12-15
+
+- [按需求组合场景页面](docs/releases/v0.9.0.md)。预约、订单、作品、文章和品牌页可直接操作，支持离线 HTML 导出。
+
 ## 0.8.0 — 2026-12-15
 
 - 增加 [recommend 模式](skills/frontend-design-spec/references/recommend.md)，根据需求推荐页面结构、视觉参数、组件和验收动作。
