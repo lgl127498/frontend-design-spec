@@ -50,6 +50,13 @@
 <div class="fields" id="localFields"></div>
 <p>局部选择会随方案 JSON 保存。选择「跟随风格」可单独还原，其他区域与操作进度保持不变。</p>
 <div class="row"><button id="undoLocal" disabled>撤销局部修改</button><button id="redoLocal" disabled>重做</button></div></details>
+<details class="drawer" id="reference"><summary>从参考截图提取配色</summary>
+<p>选择一张页面截图，在本机分析主色和视觉密度。图片不会上传，也不会写入方案。</p>
+<label>参考图<input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label>
+<p id="referenceInfo" role="status"></p>
+<div id="referencePreview" hidden><div id="sampleColors"></div><div id="pickedRoles"></div>
+<div class="row"><button id="stageReference">填入 CSS 并查看差异</button><button id="clearReference">清除分析</button></div>
+<p>将替换 CSS 输入框草稿。点击「应用变量」才会修改页面，风格需另选。</p></div></details>
 <details class="drawer" id="projectStyle"><summary>沿用项目 CSS 变量</summary>
 <label for="themeSource">粘贴单一主题的变量声明</label>
 <textarea id="themeSource" rows="3" maxlength="16000" placeholder=":root { --primary: #3446bd; --on-primary: #ffffff; --radius: 12px; }"></textarea>
@@ -78,5 +85,5 @@
 <p id="notice" hidden>指令包含你输入的需求，复制前请核对内容。</p>
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
-<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="pages.js"></script>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="pages.js"></script>
 </body></html>
