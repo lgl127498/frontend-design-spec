@@ -120,7 +120,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     site='https://example.org/sub/gallery/'
     def mock(route):
         name=route.request.url.split('?')[0].split('/')[-1]
-        if name in ['setup.js','pages.html','pages.css','pages.js','catalog.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','page-kit.js','page-templates.js']:
+        if name in ['artwork.js','setup.js','pages.html','pages.css','pages.js','catalog.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','page-kit.js','page-templates.js']:
             route.fulfill(path=root/name)
         else:
             route.abort()

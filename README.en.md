@@ -2,7 +2,7 @@
 
 **Try three designs. Pick one. Tell your AI assistant exactly what to change.**
 
-[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.27.0/frontend-design-spec-v0.27.0-skill.zip) · [简体中文](README.md)
+[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
 
 [![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
@@ -49,7 +49,7 @@ The studio matches briefs locally against built-in examples. Its interface and s
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.27.0/frontend-design-spec-v0.27.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.
@@ -66,6 +66,8 @@ $frontend-design-spec recommend A weekly sales dashboard with comparable ranking
 Use `full` for all three files, `spec` for just the specification, `preview` for a prototype or `quick` for a small component. Ask about a component by name to browse visual examples.
 
 ## Data and scope
+
+Use **复制对比链接** to share the same preset choices. **分享图片** renders a 3∶4 design card or a full-page PNG at 2× resolution. Images use the initial demo state, keep local styles and omit custom copy by default. Tested in desktop Chromium.
 
 Shared URLs carry only built-in options. Exports include your custom copy. The prompt also includes the original brief. Demos use simulated data and reset on reload. To work offline, open `ui-library/pages.html` or `ui-library/library.html` in the Skill folder.
 

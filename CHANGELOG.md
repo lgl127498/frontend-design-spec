@@ -1,5 +1,9 @@
 # 变更记录
 
+## 0.28.0 — 2026-12-15
+
+- [分享方案对比链接、卡片和整页 PNG](docs/releases/v0.28.0.md)。[打开三版球场预约](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design&options=VS04,VS02)，复制对比链接，让接收方看到相同的预设顺序。选定后可下载 1080 × 1440 方案卡片或两倍尺寸的整页效果图。
+
 ## 0.27.0 — 2026-12-15
 
 - [三组可以操作的修改前后案例](docs/releases/v0.27.0.md)。[设计案例](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html)把需求、两版交互、取舍和验收步骤放在一起，可复制修改指令，或选一版进入工作室。

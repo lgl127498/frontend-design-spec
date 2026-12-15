@@ -78,6 +78,56 @@ with TemporaryDirectory() as temp, sync_playwright() as pw:
                 assert p.input_value('#select-style')=='VS04'
             else:
                 assert p.input_value('#variant')==('list' if scene=='rates' else 'radio')
+    p.goto(url+'?scene=court&device=mobile&flow=steps-0-1-1&private=secret')
+    p.click('#copyEditor summary')
+    p.fill('#headlineText','PRIVATE </script> & <b>test</b>')
+    p.click('#compareDesigns')
+    p.click('#shareCompare')
+    link = p.input_value('#compareManual')
+    assert 'options=VS04,VS02' in link and 'steps-0-1-1' in link
+    assert p.url==link
+    assert 'PRIVATE' not in link and 'secret' not in link
+    p.click('#closeCompare')
+    p.click('#art')
+    p.wait_for_selector('#saveArt:enabled')
+    default = p.get_attribute('#artPreview','src')
+    assert default.startswith('data:image/png;') and not p.is_checked('#artCopy')
+    p.check('#artCopy')
+    p.wait_for_selector('#saveArt:enabled')
+    assert p.get_attribute('#artPreview','src')!=default
+    p.click('#closeArt')
+    p.goto(link)
+    assert p.locator('#boards iframe').count()==3
+    p.click('#closeCompare')
+    assert p.input_value('#headlineText')==''
+    p.click('#art')
+    p.wait_for_selector('#saveArt:enabled')
+    assert p.get_attribute('#artPreview','src')==default
+    p.click('#closeArt')
+    p.goto(url+'?scene=court&compare=design&options=TY03,CL05')
+    assert '等宽数字' in p.inner_text('#boards') and '玫瑰红' in p.inner_text('#boards')
+    p.goto(url+'?scene=court&compare=design&options=VS02,VS02')
+    assert '紧凑工具' in p.inner_text('#boards')
+    for i,route in enumerate(['ids=PG0'+str(n) for n in range(1,5)]+
+                             ['scene='+s for s in 'court rates shoes books booking records work read brand'.split()]):
+        mobile = i%2==0
+        p.set_viewport_size(dict(width=320 if mobile else 1280,height=840))
+        p.goto(url+'?'+route+('&device=mobile' if mobile else ''))
+        p.click('#art')
+        p.wait_for_selector('#saveArt:enabled')
+        assert p.eval_on_selector('#artDialog','el=>el.scrollWidth<=el.clientWidth')
+        for mode in ['card','page']:
+            p.select_option('#artMode',mode)
+            with p.expect_download() as dl:
+                p.click('#saveArt')
+            png=dl.value.path().read_bytes()
+            assert png[1:4]==b'PNG' and len(png)>12000
+            assert int.from_bytes(png[16:20],'big')==(1080 if mode=='card' else 780 if mobile else 2560)
+            if mode=='card':
+                assert int.from_bytes(png[20:24],'big')==1440
+        p.keyboard.press('Escape')
+        assert p.locator('iframe').count()==1
+    print('Shared presets, private copy protection and 26 PNG exports passed')
     assert not errors,errors
     print('Studio landing, nested installation, application and direct links passed')
     b.close()
