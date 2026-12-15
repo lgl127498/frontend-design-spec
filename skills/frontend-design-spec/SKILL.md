@@ -3,7 +3,7 @@ name: frontend-design-spec
 license: MIT
 description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Compare real UI examples, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可查组件样式、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.19.0"
+  version: "0.20.0"
 ---
 
 # Frontend Design Spec
@@ -21,7 +21,7 @@ Create a frontend design understandable without the original conversation. Respo
 
 See the [studio workflow](references/studio.md) for live examples, editable copy, scoped edits, CSS tokens, component variations, portable JSON and three-file ZIP exports. For a scoped edit, preserve unrelated regions, data and behavior. Show the changed property and how to restore it. Reuse the user's constraints. A preset is a starting point. For custom work implement the requested behavior and test it before claiming delivery.
 
-For a design review, map each requested action or constraint to observed evidence or an explicit manual check. The studio's built-in checks cover sample flows at 390px and 1280px. Never apply their results to a custom artifact. Check the actual deliverable and flag untested states.
+For a blind evaluation, freeze the tasks and scoring before looking at outputs. Report unseen results separately from repeats and break down performance by task. For a design review, map each requested action or constraint to observed evidence or an explicit manual check. The studio's built-in checks cover sample flows at 390px and 1280px. Never apply their results to a custom artifact. Check the actual deliverable and flag untested states.
 
 ## Compare alternatives and fit an existing project
 

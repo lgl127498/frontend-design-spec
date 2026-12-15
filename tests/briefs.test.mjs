@@ -104,3 +104,9 @@ test('Alternatives keep locked properties, explicit exclusions and the same task
  }
  assert.equal(kit.alternatives(a.config,['style','color','font']).length,1);
 });
+test('A table reservation keeps capacity manual and flight bookings need clarification',()=>{
+ const dining=plan('Reserve a table at a restaurant for three people');
+ assert.equal(dining.scenario,'预约服务');
+ assert.ok(dining.intent.constraints.includes('用餐人数'));
+ assert.throws(()=>plan('A one way flight reservation'),/主要操作/);
+});

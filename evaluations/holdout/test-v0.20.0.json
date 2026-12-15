@@ -1,0 +1,53 @@
+{
+  "sha256": "1fa13b0fe607100bc66ed15e0490df9c52a2cec087ca9733e0f506755eef0ada",
+  "total": 128,
+  "correct": 120,
+  "groups": {
+    "ReserveRestaurant": {
+      "count": 32,
+      "correct": 26
+    },
+    "SearchHotel": {
+      "count": 86,
+      "correct": 84
+    },
+    "LookupMusic": {
+      "count": 10,
+      "correct": 10
+    }
+  },
+  "misses": [
+    {
+      "id": "1_00012",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00022",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00026",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00027",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00029",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00031",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00036",
+      "prediction": "预约服务"
+    },
+    {
+      "id": "1_00059",
+      "prediction": "记录管理"
+    }
+  ]
+}

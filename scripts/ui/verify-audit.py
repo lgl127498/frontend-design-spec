@@ -15,6 +15,7 @@ with sync_playwright() as pw:
         p.wait_for_function('!document.querySelector("#runAudit").disabled')
         result=p.inner_text('#auditReport')
         print(route,result.replace('\n',' '),flush=True)
+        assert '17/17' in result,result
         assert '通过' in p.inner_text('#auditState') and '暂无' not in result and len(p.frames)==2,(route,errors)
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     p.fill('#brief','手机预约羽毛球场，先选场地再选两个连续时段，显示总价')
@@ -32,7 +33,7 @@ with sync_playwright() as pw:
     p.evaluate("""() => {
         const html=PageTemplates.html(PageKit.resolve());
         return StudioAudit(html.replace('</head>','<style>body{min-width:620px}#month{display:none}button{height:20px;min-height:0}</style></head>'),'PG01',{}).then(rows=>{
-          if(!rows[0].issues.includes('页面横向溢出')||rows[1].issues.includes('页面横向溢出')
+          if(rows[0].passed!==2||rows[1].passed!==3||!rows[0].issues.includes('页面横向溢出')||rows[1].issues.includes('页面横向溢出')
              ||!rows[0].issues.includes('按钮高度不足 44px')||rows.some(row=>row.tested.length||!row.issues.some(msg=>msg.includes('流程中断'))))
              throw Error(JSON.stringify(rows));
         });

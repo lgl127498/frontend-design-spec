@@ -31,7 +31,7 @@
    layout:'查询条件 → 匹配数量 → 明细列表 → 单条操作',why:'保留查询条件，便于处理多条记录。',
    parts:[['F02','分开编辑和应用查询条件'],['D01','逐行核对字段'],['M05','查看详情后保留列表位置']],
    guard:'区分无数据与无匹配，批量操作前说明选中范围，失败项可定位。'},
-  {name:'预约服务',page:'PG02',preset:['VS01','CL02','TY01'],match:/预约|预订|预定|挂号|订座|约[^，。]{0,10}(?:课|场地|球场)|\bbook (?:a |an |the )?(?:(?:tennis|basketball|badminton) )?(?:court|session|class|appointment)\b|booking|reservation|appointment/i,
+  {name:'预约服务',page:'PG02',preset:['VS01','CL02','TY01'],match:/预约|预订|预定|挂号|订座|订位|订餐位|餐厅订桌|餐馆订桌|(?:book|reserve) (?:a |the )?(?:table|restaurant|seat)|(?:restaurant|dinner|lunch).{0,24}(?:reserve|booking)|约[^，。]{0,10}(?:课|场地|球场)|\bbook (?:a |an |the )?(?:(?:tennis|basketball|badminton) )?(?:court|session|class|appointment)\b|booking|reservation|appointment/i,
    cues:[/时段|时间段|time slot/i,/改期|取消预约|reschedule/i],
    layout:'选择服务 → 日期与可用时段 → 信息确认 → 预约结果',why:'先确认可用时段，再填写必要信息。',
    parts:[['Y01','选择可预约的日期'],['R02','对比可用时段'],['K05','等待确认时防止重复提交']],
@@ -65,6 +65,7 @@
  const keyFor=id=>Object.keys(kit.groups).find(k=>Object.hasOwn(kit.groups[k],id));
  function rank(s,q){
   let score=(s.match.test(q)?4:0)+s.cues.filter(rx=>rx.test(q)).length;
+  if(s.name==='预约服务'&&/flight|airline|机票|航班/i.test(q)&&!/restaurant|餐厅/i.test(q))return 0;
   if(s.name==='数据分析'&&/退款率|转化率|趋势|排行|排名|refund rate/i.test(q))score+=4;
   if(s.name==='品牌落地页'&&/官网|落地页|marketing site/i.test(q))score+=3;
   return score;
@@ -199,8 +200,13 @@
   }
   if(/搜索|search/i.test(q))add('I01','在当前结果中即时查找');
   const periodNote=intent.period&&(!/(天|日|days?)$/i.test(intent.period)||Number(intent.period.match(/\d+/)?.[0])>365)?'样例先展示近 30 天，需另行核对指定周期。':'';
+  const dining=s.name==='预约服务'&&/餐厅|餐馆|订位|订座|restaurant|dinner|table|lunch/i.test(q);
+  if(dining){
+   layout='日期与人数 → 可订时段 → 联系信息 → 订位回执';
+   intent.constraints.push('用餐人数');
+  }
   const guards={court:'校验时段可用性，切换场地后重新选择。',shoes:'分别核对颜色与尺码组合的库存和操作。',rates:periodNote+'核对时间范围、排序方向和指标口径。'};
-  return {brief:text,intent,locked:Object.keys(signals).filter(k=>pins[k]||signals[k].some(([,rx])=>rx.test(q))||Object.values(kit.groups[k]).some(v=>q.includes(v.name||v[0]))),excluded:[...excluded],scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:guards[intent.profile]||s.guard,config,device,notes,components:entries};
+  return {brief:text,intent,locked:Object.keys(signals).filter(k=>pins[k]||signals[k].some(([,rx])=>rx.test(q))||Object.values(kit.groups[k]).some(v=>q.includes(v.name||v[0]))),excluded:[...excluded],scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:dining?'现有预约样例仅演示日期与时段。请另行核对人数、桌位容量和到店保留时间。':guards[intent.profile]||s.guard,config,device,notes,components:entries};
  }
  function explain(plan,state=plan.config){
   return Object.entries(state).map(([key,id])=>{

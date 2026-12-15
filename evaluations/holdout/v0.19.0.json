@@ -1,0 +1,89 @@
+{
+  "sha256": "fe3a8ed9e160c15e20e7cfd16d03734b4473df0d3864f2ad687ea9eeee5eea52",
+  "total": 128,
+  "correct": 111,
+  "groups": {
+    "ReserveRestaurant": {
+      "count": 29,
+      "correct": 13
+    },
+    "SearchOnewayFlight": {
+      "count": 94,
+      "correct": 93
+    },
+    "GetRide": {
+      "count": 5,
+      "correct": 5
+    }
+  },
+  "misses": [
+    {
+      "id": "1_00001",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00002",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00006",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00007",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00010",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00011",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00015",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00016",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00017",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00018",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00021",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00022",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00023",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00024",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00025",
+      "prediction": "澄清"
+    },
+    {
+      "id": "1_00027",
+      "prediction": "记录管理"
+    },
+    {
+      "id": "1_00049",
+      "prediction": "预约服务"
+    }
+  ]
+}
