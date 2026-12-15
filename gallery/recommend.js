@@ -53,7 +53,7 @@
    guard:'检查长标题、窄屏换行、锚点定位和键盘导航。'}
  ];
  const signals={
-  style:[['VS04',/紧凑|高密度|密集|高频|compact|dense/i],['VS02',/海报|醒目|强烈|大胆|poster|bold/i],['VS03',/编辑排版|极简|留白|杂志|editorial|minimal/i],['VS01',/卡片|轻盈|柔和|cards?|soft/i]],
+  style:[['VS05',/工程网格|点阵|blueprint/i],['VS06',/柔光|光晕|soft glow/i],['VS07',/票券|票根|ticket stub/i],['VS08',/色带|色块分区|color block/i],['VS04',/紧凑|高密度|密集|高频|compact|dense/i],['VS02',/海报|醒目|强烈|大胆|poster|bold/i],['VS03',/编辑排版|极简|留白|杂志|editorial|minimal/i],['VS01',/卡片|轻盈|柔和|cards?|soft/i]],
   color:[['CL04',/深色|暗色|暗黑|夜间|黑底|dark/i],['CL06',/黑白|单色|monochrome/i],['CL05',/玫瑰|粉色|红色|pink|\bred\b/i],['CL03',/陶土|棕色|暖色|温暖|warm|brown/i],['CL02',/蓝色|蓝调|冷色|蓝白|blue/i],['CL01',/紫色|鸢尾|purple/i]],
   font:[['TY01',/无衬线|sans[- ]?serif/i],['TY03',/等宽|对齐数字|数字对齐|monospace/i],['TY02',/衬线|宋体|serif/i]]
  };

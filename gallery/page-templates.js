@@ -27,6 +27,21 @@
  [data-style=VS03] .box{border:0;border-top:1px solid var(--muted);background:transparent;padding-inline:0}
  [data-style=VS03] header{border-bottom:3px double var(--ink)}
  [data-style=VS04] .box{border-width:1px}
+ [data-style=VS05]{background-image:radial-gradient(var(--line) .85px,transparent 1px);background-size:14px 14px}
+ [data-style=VS05] header{border-block:1px solid var(--ink);padding:12px 0}
+ [data-style=VS05] .box{border-color:var(--muted);box-shadow:inset 4px 0 var(--accent)}
+ [data-style=VS05] .brand:before{border-radius:0;transform:none;background:linear-gradient(90deg,var(--accent) 45%,transparent 45% 55%,var(--accent) 55%);clip-path:polygon(0 0,100% 0,100% 45%,0 45%,0 55%,100% 55%,100% 100%,0 100%)}
+ [data-style=VS06]{background-image:radial-gradient(ellipse at 80% 0%,var(--tint),transparent 60%),radial-gradient(ellipse at 0% 70%,var(--surface),transparent 60%)}
+ [data-style=VS06] .box{border-color:var(--surface);box-shadow:0 16px 40px -18px color-mix(in srgb,var(--accent) 28%,transparent),0 3px 12px #16174008}
+ [data-style=VS06] .primary{box-shadow:0 8px 18px -8px var(--accent)}
+ [data-style=VS06] .brand:before{border-radius:50%;box-shadow:4px 2px 0 var(--tint)}
+ [data-style=VS07] header{border-bottom:2px dashed var(--muted)}
+ [data-style=VS07] .box{border:1px dashed var(--muted);background:radial-gradient(circle at 0 50%,var(--bg) 7px,transparent 8px),radial-gradient(circle at 100% 50%,var(--bg) 7px,transparent 8px),var(--surface)}
+ [data-style=VS07] .brand:before{width:28px;border-radius:0;transform:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px)}
+ [data-style=VS08] header{padding:16px;background:var(--accent);color:var(--on);border-radius:var(--r)}
+ [data-style=VS08] header small{color:inherit}
+ [data-style=VS08] .brand:before{background:var(--on);border-radius:3px;transform:none}
+ [data-style=VS08] .box{border-top:5px solid var(--accent)}
  .number{display:block;font-size:clamp(24px,3.8vw,36px);font-weight:700;line-height:1.35;margin:6px 0}
  .kicker{color:var(--accent);font-size:12px;letter-spacing:1.2px;font-weight:700;margin-bottom:6px}
  .bars{height:188px;display:flex;align-items:end;gap:3%;margin:10px 0}
