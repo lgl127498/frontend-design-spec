@@ -166,9 +166,17 @@
    parts[parts.findIndex(([id])=>id.startsWith('Q'))]=['Q03','展示各部分占总量的比例'];
    layout=layout.replace(/趋势与来源|指标排名/,'占比构成');
   }
-  if(intent.profile==='court')layout='选择场地 → 选择时段 → 核对总价 → 确认预约';
+  if(intent.profile==='court'){
+   layout='选择场地 → 选择时段 → '+(intent.exclusions.some(x=>/价格|总价|费用/.test(x))?'':'核对总价 → ')+'确认预约';
+   parts=[['R02','单选场地'],['R03','组合时段'],['K05','确认预约']];
+  }
   if(intent.profile==='rates')layout='统计周期 → '+(intent.subject==='渠道'?'渠道':'门店')+' → '+intent.metric+'排名';
   if(intent.profile==='shoes')layout='颜色与尺码 → 库存 → 加购或到货提醒';
+  if(intent.profile==='shoes'){
+   parts=[['R02','选择鞋码与颜色'],['K04','按库存切换操作']];
+   if(intent.exclusions.some(x=>/订阅|通知|提醒/.test(x)))layout='颜色与尺码 → 库存 → 有货时加购';
+  }
+  if(intent.profile==='rates')parts=[['Y04','切换统计周期'],['Q04','按指标比较排名']];
   const entries=[];
   function add(code,reason){
    if(omitted.has(code)){
@@ -189,7 +197,8 @@
    else add('S02','收起菜单，为主区保留宽度');
   }
   if(/搜索|search/i.test(q))add('I01','在当前结果中即时查找');
-  return {brief:text,intent,scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:s.guard,config,device,notes,components:entries};
+  const guards={court:'校验时段可用性，切换场地后重新选择。',shoes:'分别核对颜色与尺码组合的库存和操作。',rates:'核对时间范围、排序方向和指标口径。'};
+  return {brief:text,intent,scenario:s.name,reference:!!s.preset||config.page!==s.page,layout,guard:guards[intent.profile]||s.guard,config,device,notes,components:entries};
  }
  function explain(plan,state=plan.config){
   return Object.entries(state).map(([key,id])=>{

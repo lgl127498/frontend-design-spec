@@ -2,7 +2,7 @@
 
 **把一句需求变成能操作的页面，再把修改方法和验收标准交给团队。**
 
-[在线设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [100 款组件](https://lgl127498.github.io/frontend-design-spec/gallery/) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.14.0/frontend-design-spec-v0.14.0-skill.zip) · [English](README.en.md)
+[在线设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [100 款组件](https://lgl127498.github.io/frontend-design-spec/gallery/) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.15.0/frontend-design-spec-v0.15.0-skill.zip) · [English](README.en.md)
 
 [![实际渲染的桌面数据看板和手机预约页，点击体验](docs/media/studio-zh.png)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)
 
@@ -19,11 +19,11 @@
 | 想把设计交给开发 | 查看[报名原型](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)、[修改指引](examples/04-live-set/GUIDE.md)和[设计规格](examples/04-live-set/DESIGN.md) |
 | 想换设备继续改 | 在「保存与恢复方案」下载 JSON，再到另一台设备导入 |
 
-工作室提供[九类交互场景](skills/frontend-design-spec/references/studio.md)和[24 类组件](skills/frontend-design-spec/ui-library/CATALOG.md)。网页用本地规则匹配示例，支持的布局可直接切换，其他组件可单独试用。要按自己项目的业务规则生成页面，请把 Skill 装到 AI 助手中。
+工作室提供[13 种交互场景](skills/frontend-design-spec/references/studio.md)和[24 类组件](skills/frontend-design-spec/ui-library/CATALOG.md)。网页用本地规则匹配示例，支持的布局可直接切换，其他组件可单独试用。要按自己项目的业务规则生成页面，请把 Skill 装到 AI 助手中。
 
 ## 安装后，直接说你要做什么
 
-[下载 v0.14.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.14.0/frontend-design-spec-v0.14.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
+[下载 v0.15.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.15.0/frontend-design-spec-v0.15.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
 
 ```text
 $frontend-design-spec full 为瑜伽馆设计手机预约页，先选日期和时段，满员时可以候补。
@@ -64,14 +64,14 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.14.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.15.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.14.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.15.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 

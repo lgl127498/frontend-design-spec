@@ -1,16 +1,16 @@
 {
   "name": "frontend-design-spec",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "license": "MIT",
   "author": "linguoliang",
-  "description": "Turn UI briefs into interactive HTML prototypes, design specs and revision guides. Explore 100 components and nine scenes offline.",
+  "description": "Turn UI briefs into interactive HTML prototypes, design specs and revision guides. Explore 100 components and 13 scenes offline.",
   "scripts": {
     "ui:build": "node scripts/ui/build.mjs",
     "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py && python3 scripts/ui/verify-pages.py --capture",
     "ui:sheets": "python3 scripts/ui/chat-sheets.py",
     "site:build": "node scripts/ui/site.mjs",
-    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py",
+    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py && python3 scripts/ui/verify-briefs.py",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "release:build": "node scripts/build-release.mjs"

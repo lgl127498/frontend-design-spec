@@ -16,6 +16,15 @@
 | [内容阅读](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=read) | 切换目录位置，按章节浏览 |
 | [品牌落地页](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=brand) | 试用工作手记，比较图文和单栏布局 |
 
+| 扩展场景 | 主要操作 |
+| --- | --- |
+| [球场预约](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile) | 选场地、连续时段、核对总价 |
+| [门店指标](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=rates) | 查看退款率、切换周期和排名 |
+| [跑鞋选购](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=shoes&device=mobile) | 按鞋码和颜色检查库存、模拟到货订阅 |
+| [图书借还](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=books) | 模拟扫码、续借与归还 |
+
+这里的示例按受支持的需求条件组合。分享链接只记录内置选项和数字参数。价格、库存、通知、扫码、借阅与统计口径都是演示数据。
+
 ## 改动与分享
 
 - **改页面**　用「组件样式」比较该场景支持的布局。用「编辑文案」修改品牌、标题和补充说明，切换模板前先保存方案。编号链接中的其他组件可单独参考。

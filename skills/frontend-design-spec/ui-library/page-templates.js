@@ -66,20 +66,48 @@
  [data-variant=list] .task,[data-variant=top] .grid section:last-child{display:flex;align-items:center;flex-wrap:wrap;flex-direction:row;justify-content:flex-start;gap:12px}
  [data-variant=top] .grid section:last-child{grid-row:1}
  [data-variant=list] #orders{gap:0}[data-variant=list] #orders .box{border-radius:0;padding-block:3px;box-shadow:none}
+ #ranking{margin:18px 0}.ranking{display:grid;align-items:center;grid-template-columns: minmax(86px,auto) 1fr 56px;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.ranking strong{text-align:right;font-variant-numeric:tabular-nums}.ranking .track{margin:0}
+ [data-variant=list] .ranking .track{visibility:hidden}[data-variant=list] .ranking{padding:9px 0}.sneaker{background:var(--tint);display:grid;place-items:center;border-radius:var(--r)}.sneaker svg{width:100%;max-height:360px}
  @media(max-width:740px){.board,.grid{grid-template-columns:1fr}.board .box{padding:12px}}
  @media(max-width:620px){.split,.metrics{grid-template-columns:1fr}header{margin-bottom:18px}.poster{min-height:210px}.poster h1{font-size:38px}.poster svg{height:95%;right:-18%}.product{min-height:210px}.product svg{height:220px}h1{font-size:min(29px,var(--size))}.metrics{gap:7px}.metrics .box{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 12px}.number{font-size:23px}.metrics .number{margin:0}.bar small{font-size:10px}.bars{gap:2%}.tabs button{padding:6px 10px}.stack{gap:12px}.stack button.row{padding-inline:10px}header small{font-size:11px}.brand{font-size:16px}.choices button{padding-inline:10px}.box{padding:min(var(--gap),16px)}}
  `;
  const scenes={
+  court:['球场预约','晴空运动中心','Courts'],rates:['门店指标排名','经营分析','Performance'],shoes:['跑鞋选购','风行运动','Footwear'],books:['图书借阅','城市书房','Library'],
   booking:['预约服务','山间瑜伽','Yoga studio'],records:['记录管理','商店工作台','Orders'],work:['作品展示','映像档案','Portfolio'],read:['内容阅读','日光书房','Journal'],brand:['品牌落地页','页间','Field Notes']
  };
  const variants={
+  court:{cards:'时段卡片',radio:'时段清单'},rates:{Q04:'横向排名图',list:'数字排名表'},shoes:{cards:'选项按钮',radio:'单选列表'},books:{cards:'分栏操作',top:'单栏操作'},
   PG01:{bars:'周期柱图',Q01:'Q01 趋势折线图',Q03:'Q03 来源占比环图',Q04:'Q04 流量排名图'},
   PG02:{cards:'场次卡片',radio:'单选列表'},PG03:{cards:'图文规格',radio:'单选规格'},
   PG04:{board:'分栏看板',list:'分组清单'},booking:{cards:'时段卡片',radio:'单选列表'},
   records:{cards:'订单卡片',list:'紧凑清单'},work:{grid:'作品网格',list:'作品列表'},
   read:{side:'侧边目录',top:'顶部目录'},brand:{hero:'图文双栏',top:'单栏介绍'}
  };
- const sceneKey=plan=>Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
+ function flow(raw={}){
+  return {sport:['羽毛球','篮球','网球'].includes(raw.sport)?raw.sport:'羽毛球',pair:raw.pair!==false,price:raw.price!==false,notify:raw.notify!==false,
+   days:Number.isInteger(raw.days)&&raw.days>=1&&raw.days<=365?raw.days:30,
+   metric:raw.metric==='转化率'?'转化率':'退款率',group:raw.group==='渠道'?'渠道':'门店'};
+ }
+ function route(scene,f){
+  if(scene==='court')return [['羽毛球','网球','篮球'].indexOf(f.sport),+f.pair,+f.price].join('-');
+  if(scene==='rates')return [f.days,+(f.metric==='转化率'),+(f.group==='渠道')].join('-');
+  if(scene==='shoes')return String(+f.notify);
+  return '';
+ }
+ function unroute(scene,code){
+  if(!code||!/^\d{1,3}(-[01]-[01])?$/.test(code))return flow();
+  const [n,a,b]=code.split('-').map(Number);
+  if(scene==='court')return flow({sport:['羽毛球','网球','篮球'][n],pair:!!a,price:!!b});
+  if(scene==='rates')return flow({days:n,metric:a?'转化率':'退款率',group:b?'渠道':'门店'});
+  return flow({notify:!!n});
+ }
+ function layoutFor(intent){
+  const days=Number(intent.period?.match(/\d+/)?.[0]);
+  return flow({sport:intent.subject?.replace(/场$/,''),days,metric:/conversion|转化/i.test(intent.metric)?'转化率':'退款率',
+   group:intent.subject,price:!intent.exclusions.some(x=>/价格|总价|费用/.test(x)),notify:!intent.exclusions.some(x=>/订阅|通知|提醒/.test(x)),
+   pair:intent.constraints.includes('连续两段')});
+ }
+ const sceneKey=plan=>plan?.intent?.profile||Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
  function run(data){
   let defaults;
   function applyCopy(t){
@@ -128,6 +156,85 @@
   const scene=data.scene;
   const stack=(content)=>'<section class="box stack">'+content+'</section>';
   const act=(label,id)=>'<button id="'+id+'" class="primary">'+label+'</button>';
+  if(scene==='court'){
+   const {sport,pair,price}=data.flow;
+   box.innerHTML='<div class="kicker">COURT RESERVATION　/　周六</div><h1>'+sport+'场预约</h1><div class="split">'+stack('<h2>选择场地</h2><div class="choices">'+button('A 场','courtA',true)+button('B 场','courtB',false)+'</div><h2>选择时段</h2><p>'+(pair?'请选择两个连续时段，每段 1 小时。':'选择一个时段，每段 1 小时。')+'</p><div id="slots" class="choices"></div>')+stack('<h2>预约明细</h2><p id="selection"></p><strong id="sum" class="number"></strong><p id="result" role="status"></p>'+act('确认预约','book'))+'</div>';
+   let selected=[],court=0,confirmed=false;
+   function draw(note=''){
+    const cost=court?90:70;
+    const unavailable=court?2:3;
+    for(const [i,k] of ['courtA','courtB'].entries()){
+     get(k).setAttribute('aria-pressed',i===court);get(k).disabled=confirmed;
+    }
+    get('slots').innerHTML=Array.from({length:6},(_,i)=>button((i+12)+':00 – '+(i+13)+':00'+(i===unavailable?' 已占用':''),'slot'+i,selected.includes(i))).join('');
+    for(const [i,el] of [...get('slots').children].entries()){
+     el.disabled=confirmed||unavailable===i;
+     el.onclick=()=>{
+      if(selected.includes(i))selected=selected.filter(v=>v!==i);
+      else if(pair&&selected.length===1){
+       if(Math.abs(selected[0]-i)!==1){get('result').textContent='时段不连续，请改选相邻时段。';return}
+       selected.push(i);selected.sort((a,b)=>a-b);
+      }else selected=[i];
+      draw();get('slot'+i).focus();
+     };
+    }
+    get('selection').textContent=(court?'B':'A')+' 场 · '+(selected.length?(selected[0]+12)+':00 – '+(selected.at(-1)+13)+':00':'尚未选择');
+    get('sum').textContent=price?'总价 ¥'+cost*selected.length:selected.length+' 小时';
+    get('book').disabled=selected.length!==(pair?2:1);
+    get('book').textContent=confirmed?'取消预约':'确认预约';
+    get('result').textContent=note||(confirmed?'已预约 · 演示时段已锁定':price?'每小时 ¥'+cost:'请选择可用时段');
+   }
+   for(const [i,k] of ['courtA','courtB'].entries())get(k).onclick=()=>{if(court!==i){court=i;selected=[];draw('场地已切换，请重新选择时段。')}};
+   get('book').onclick=()=>{confirmed=!confirmed;draw(confirmed?'已预约，时段已锁定。':'已取消，可重新选择。')};draw();return;
+  }
+  if(scene==='rates'){
+   const {metric,group,days}=data.flow;
+   const names=group==='渠道'?['小程序','电商平台','线下零售','自营网站']:['南山店','滨河店','新城店','东湖店'];
+   let period=days,ascending=false;
+   box.innerHTML='<h1>'+group+metric+'排名</h1><div class="row"><div class="tabs" id="periods"></div><button id="sort">从高到低 ↓</button></div><div id="ranking" class="box" aria-live="polite"></div><p id="formula"></p>';
+   const choices=[...new Set([days,7,30])];
+   function draw(){
+    get('sort').textContent=ascending?'从低到高 ↑':'从高到低 ↓';
+    get('periods').innerHTML=choices.map(n=>button('近 '+n+' 天','days'+n,n===period)).join('');
+    for(const n of choices)get('days'+n).onclick=()=>{period=n;draw();get('days'+n).focus()};
+    const records=names.map((name,i)=>({name,rate:((period*(i+2)+i*7)%53+8)/10})).sort((a,b)=>(ascending?1:-1)*(a.rate-b.rate));
+    get('ranking').innerHTML='<h2>'+group+'名称 · '+metric+'</h2>'+records.map(({name,rate},i)=>'<div class="ranking"><b>'+(i+1)+'　'+name+'</b><div class="track"><b style="width:'+100*rate/Math.max(...records.map(x=>x.rate))+'%"></b></div><strong>'+rate.toFixed(1)+'%</strong></div>').join('');
+    get('formula').textContent='近 '+period+' 天 · '+(metric==='退款率'?'退款订单数 ÷ 已支付订单数':'成交人数 ÷ 访问人数')+' · 模拟数据';
+   }
+   get('sort').onclick=()=>{ascending=!ascending;draw()};draw();return;
+  }
+  if(scene==='shoes'){
+   box.innerHTML='<div class="split"><div class="sneaker"><svg viewBox="0 0 360 224" role="img" aria-label="跑鞋造型示意"><ellipse cx="185" cy="190" rx="149" ry="12" fill="#1112"/><path d="M35 157Q37 89 65 75Q86 105 124 90L152 54L216 105Q248 135 305 139Q332 144 332 164Q230 190 35 157" id="upper"/><path d="M35 150Q90 139 149 160T331 156L326 175Q242 201 136 178L42 174Z" fill="#fff" stroke="#969899"/><path d="M157 73l-20 15m38-1-20 16m39-2-20 15M77 128l65 13 89-15" fill="none" stroke="#fff" stroke-width="6"/></svg></div>'+stack('<h1>轻盈训练跑鞋</h1><strong class="number">¥ 529</strong><h2>颜色</h2><div class="choices">'+button('海盐蓝','sea',true)+button('赤陶橙','clay',false)+'</div><h2>鞋码 · EU</h2><div class="choices" id="sizes"></div><p role="status" id="stock"></p>'+act('加入购物袋','bag'))+'</div>';
+   const saved=new Set();let color=0,size=39;
+   function draw(){
+    const key=color+'-'+size,missing=size===(color?39:40);
+    get('upper').setAttribute('fill',color?'#c55033':'#375777');
+    get('sea').setAttribute('aria-pressed',!color);get('clay').setAttribute('aria-pressed',!!color);
+    get('sizes').innerHTML=[38,39,40,41].map(n=>button(n+(n===(color?39:40)?' 缺码':''),'size'+n,size===n)).join('');
+    for(const n of [38,39,40,41])get('size'+n).onclick=()=>{size=n;draw();get('size'+n).focus()};
+    get('stock').textContent=(color?'赤陶橙':'海盐蓝')+' · '+size+' 码 · '+(missing?(saved.has(key)?'已订阅到货通知（模拟）':'暂时缺货'):saved.has(key)?'已加入购物袋':'有货');
+    get('bag').textContent=missing?(saved.has(key)?'取消订阅':'订阅到货通知'):saved.has(key)?'移出购物袋':'加入购物袋';
+    get('bag').disabled=missing&&!data.flow.notify;
+    if(get('bag').disabled)get('bag').textContent='暂时缺货';
+    get('bag').onclick=()=>{if(saved.has(key))saved.delete(key);else saved.add(key);draw()};
+   }
+   get('sea').onclick=()=>{color=0;draw()};get('clay').onclick=()=>{color=1;draw()};draw();return;
+  }
+  if(scene==='books'){
+   box.innerHTML='<div class="kicker">LIBRARY　/　自助服务</div><h1>图书借还</h1><div class="split">'+stack('<h2>识别图书</h2><p>使用示例条码，无需相机或读者证。</p>'+act('模拟扫码','scan'))+stack('<h2 id="bookTitle">等待扫码</h2><p id="due"></p><p id="result" role="status"></p><div class="choices"><button id="renew">续借</button><button id="giveBack">归还</button></div>')+'</div>';
+   let scanned=false,renewed=false,returned=false;
+   function draw(){
+    get('bookTitle').textContent=scanned?'《城市与河流》':'等待扫码';
+    get('due').textContent=scanned&&!returned?'借阅到期日 · '+(renewed?'2027-01-22':'2027-01-08'):'';
+    get('result').textContent=returned?'已归还，不能续借。':renewed?'已续借 14 天，本次续借次数已用完。':scanned?'借阅中 · 可续借一次':'请先识别书籍。';
+    get('renew').disabled=!scanned||renewed||returned;
+    get('giveBack').disabled=!scanned||returned;
+    get('scan').textContent=returned?'重新借阅（演示）':'模拟扫码';
+   }
+   get('scan').onclick=()=>{scanned=true;if(returned){returned=false;renewed=false}draw()};
+   get('renew').onclick=()=>{renewed=true;draw()};
+   get('giveBack').onclick=()=>{returned=true;draw()};draw();return;
+  }
   if(scene==='booking'){
    box.innerHTML='<div class="kicker">STUDIO 02　/　12 月</div><h1>晨间流瑜伽</h1><p>林老师 · 50 分钟 · 零基础可参加</p><div class="split">'+
     stack('<h2>选择日期</h2><div class="dates" id="dates"></div><h2>选择时段</h2><div id="slots" class="stack"></div>')+
@@ -283,18 +390,18 @@
    get('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.i);tasks[i][2]+=Number(b.dataset.shift);render(i)};render();
   }
  }
- function config(state,scene='',copy={},variant=''){
+ function config(state,scene='',copy={},variant='',options={}){
   const choices=variants[scene||state.page];
   const selected=Object.hasOwn(choices,variant)?variant:Object.keys(choices)[0];
   const safeCopy={};
   for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,variant:selected,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
- function html(state,scene='',copy={},variant=''){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant)).replaceAll('<','\\u003c')+')<\/script></body></html>';
+ function html(state,scene='',copy={},variant='',options={}){
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options)).replaceAll('<','\\u003c')+')<\/script></body></html>';
  }
- if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey,variants};
- else window.PageTemplates={html,config,scenes,sceneKey,variants};
+ if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};
+ else window.PageTemplates={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};
 })(typeof module==='object'&&module.exports?require('./page-kit.js'):window.PageKit);

@@ -83,12 +83,12 @@ export function pageReply(report,caps){
 
 export async function exportPage(report,path){
  if(report.results.length!==1||!path.endsWith('.html'))throw Error('请选择一套方案并提供 .html 文件路径');
- await writeFile(path,templates.html(report.results[0].config,report.scene,{},report.view),{flag:'wx'});
+ await writeFile(path,templates.html(report.results[0].config,report.scene,{},report.view,report.flow),{flag:'wx'});
 }
 
 export async function exportBundle(report,path){
  if(report.results.length!==1||!path.endsWith('.zip'))throw Error('请选择一套方案并提供 .zip 文件路径');
  const {default:handoff}=await import('../ui-library/handoff.js');
- const files=handoff.create({ids:Object.values(report.results[0].config),scene:report.scene,variant:report.view,phone:report.device==='mobile'});
+ const files=handoff.create({ids:Object.values(report.results[0].config),scene:report.scene,flow:report.flow,variant:report.view,phone:report.device==='mobile'});
  await writeFile(path,new Uint8Array(await handoff.archive(files).arrayBuffer()),{flag:'wx'});
 }
