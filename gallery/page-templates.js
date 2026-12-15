@@ -54,11 +54,30 @@
  .p1{background:radial-gradient(circle at 30% 40%,var(--surface) 0 8%,transparent 8.5%),linear-gradient(175deg,var(--tint) 50%,var(--muted) 50.3%,var(--ink) 100%)}
  .p2,.hero{background:repeating-radial-gradient(ellipse at 0% 100%,var(--accent) 0 8%,var(--tint) 8.5% 13%,var(--ink) 13.5% 15%)}
  .p3{transform:scaleX(-1)}.art{text-align:left}.art .row{margin-top:10px}.works{margin-bottom:14px}summary{cursor:pointer;padding:16px 0}
+ .rank{display:grid;grid-template-columns:45px 1fr 44px;gap:8px;align-items:center;margin:8px 0;font-size:13px}.rank i{display:block;background:var(--accent);height:10px;border-radius:4px}
+ .donut{display:grid;place-items:center;width:min(100%,190px);aspect-ratio:1;border-radius:50%;margin:12px auto}.donut strong{display:grid;place-content:center;text-align:center;width:70%;height:70%;border-radius:50%;background:var(--surface)}
+ [data-variant=radio] :is(#slots,.choices){display:grid;grid-template-columns:1fr;gap:2px}
+ [data-variant=radio] :is(#slots button,.choices button,#day1,#day2){display:flex;align-items:center;justify-content:flex-start;gap:9px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;text-align:left;background:transparent}
+ [data-variant=radio] :is(#slots button,.choices button,#day1,#day2):before{content:"";width:14px;height:14px;border:1px solid currentColor;border-radius:50%}
+ [data-variant=radio] button[aria-pressed=true]:before{background:var(--accent);box-shadow:inset 0 0 0 3px var(--bg)}
+ [data-variant=list] :is(.works,.board),[data-variant=top] :is(.grid,.split){grid-template-columns:1fr}
+ [data-variant=list] .art{display:grid;grid-template-columns:30% 1fr;gap:16px}
+ [data-variant=list] .art .print{min-height:80px}
+ [data-variant=list] .task,[data-variant=top] .grid section:last-child{display:flex;align-items:center;flex-wrap:wrap;flex-direction:row;justify-content:flex-start;gap:12px}
+ [data-variant=top] .grid section:last-child{grid-row:1}
+ [data-variant=list] #orders{gap:0}[data-variant=list] #orders .box{border-radius:0;padding-block:3px;box-shadow:none}
  @media(max-width:740px){.board,.grid{grid-template-columns:1fr}.board .box{padding:12px}}
  @media(max-width:620px){.split,.metrics{grid-template-columns:1fr}header{margin-bottom:18px}.poster{min-height:210px}.poster h1{font-size:38px}.poster svg{height:95%;right:-18%}.product{min-height:210px}.product svg{height:220px}h1{font-size:min(29px,var(--size))}.metrics{gap:7px}.metrics .box{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:9px 12px}.number{font-size:23px}.metrics .number{margin:0}.bar small{font-size:10px}.bars{gap:2%}.tabs button{padding:6px 10px}.stack{gap:12px}.stack button.row{padding-inline:10px}header small{font-size:11px}.brand{font-size:16px}.choices button{padding-inline:10px}.box{padding:min(var(--gap),16px)}}
  `;
  const scenes={
   booking:['预约服务','山间瑜伽','Yoga studio'],records:['记录管理','商店工作台','Orders'],work:['作品展示','映像档案','Portfolio'],read:['内容阅读','日光书房','Journal'],brand:['品牌落地页','页间','Field Notes']
+ };
+ const variants={
+  PG01:{bars:'周期柱图',Q01:'Q01 趋势折线图',Q03:'Q03 来源占比环图',Q04:'Q04 流量排名图'},
+  PG02:{cards:'场次卡片',radio:'单选列表'},PG03:{cards:'图文规格',radio:'单选规格'},
+  PG04:{board:'分栏看板',list:'分组清单'},booking:{cards:'时段卡片',radio:'单选列表'},
+  records:{cards:'订单卡片',list:'紧凑清单'},work:{grid:'作品网格',list:'作品列表'},
+  read:{side:'侧边目录',top:'顶部目录'},brand:{hero:'图文双栏',top:'单栏介绍'}
  };
  const sceneKey=plan=>Object.keys(scenes).find(k=>scenes[k][0]===plan?.scenario)||'';
  function run(data){
@@ -79,7 +98,12 @@
   queueMicrotask(()=>applyCopy(data));
   const get=id=>document.getElementById(id),box=get('body');
   const {page,brand,tag}=data;
+  let redraw=null;
   function theme(t){
+   if(t.variant!==document.body.dataset.variant){
+    document.body.dataset.variant=t.variant;
+    if(redraw)redraw();
+   }
    const [bg,surface,ink,muted,accent,on]=t.colors;
    const vars={bg,surface,ink,muted,accent,on,title:t.fonts[0],body:t.fonts[1],lh:t.fonts[2],r:t.radius+'px',size:t.title+'px',gap:t.gap+'px',line:'color-mix(in srgb,var(--ink) 17%,var(--surface))',tint:'color-mix(in srgb,var(--accent) 11%,var(--surface))'};
    for(const [k,v] of Object.entries(vars))document.body.style.setProperty('--'+k,v);
@@ -180,6 +204,7 @@
   }
   if(page==='PG01'){
    box.innerHTML='<div class="row"><div><h1>访问概览</h1><p id="range"></p></div><div class="tabs">'+button('近 7 天','week',true)+button('近 28 天','month',false)+'</div></div><div id="stats" aria-live="polite"></div>';
+   redraw=()=>chart(get('month').getAttribute('aria-pressed')==='true');
    function chart(month){
     const values=month?[4132,3527,4654,3988,5172,5700,6322]:[845,1210,937,1640,1332,2024,1760];
     const total=values.reduce((a,b)=>a+b,0),peak=Math.max(...values);
@@ -188,6 +213,19 @@
     get('month').setAttribute('aria-pressed',month);
     get('range').textContent=month?'06.01 – 06.28 · 每四天汇总':'06.22 – 06.28 · 每日汇总';
     get('stats').innerHTML='<div class="metrics">'+[['访问量',total.toLocaleString('en-US')],['独立访客',visitors.toLocaleString('en-US')],['人均访问',(total/visitors).toFixed(2)]].map(([k,v])=>'<div class="box"><p>'+k+'</p><b class="number">'+v+'</b></div>').join('')+'</div><div class="grid"><section class="box"><h2>访问趋势</h2><div class="bars">'+values.map((n,i)=>'<div class="bar '+(n===peak?'peak':'')+'"><small>'+n+'</small><i style="height:'+Math.round(n/peak*135)+'px"></i><small>'+(month?(i*4+1)+'–'+(i*4+4):22+i+'日')+'</small></div>').join('')+'</div></section><section class="box"><h2>流量来源</h2>'+source.map((n,i)=>'<div class="source"><div class="row"><span>'+['自然搜索','直接访问','外部推荐'][i]+'</span><b>'+n+'%</b></div><div class="track"><b style="width:'+n+'%"></b></div></div>').join('')+'</section></div>';
+    const section=get('stats').querySelector('section');
+    const mode=document.body.dataset.variant;
+    const names=['自然搜索','直接访问','外部推荐'];
+    if(mode==='Q01'){
+     const points=values.map((v,i)=>[18+i*44,143-118*v/peak]);
+     section.innerHTML='<h2>访问趋势</h2><svg role="img" aria-label="各期访问量 '+values.join('，')+'" viewBox="0 0 300 180"><polyline fill="none" stroke="var(--accent)" stroke-width="3" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle r="4" cx="'+x+'" cy="'+y+'" fill="var(--accent)"/><text x="'+x+'" y="'+(y-12)+'" fill="currentColor" font-size="11" text-anchor="middle">'+values[i]+'</text><text x="'+x+'" y="163" fill="currentColor" font-size="11" text-anchor="middle">'+(month?i*4+1+'–'+(i*4+4):i+22+'日')+'</text>').join('')+'</svg>';
+    }
+    if(mode==='Q03'){
+     section.innerHTML='<h2>来源占比</h2><div class="donut" role="img" aria-label="'+names.map((n,i)=>n+source[i]+'%').join('，')+'" style="background:conic-gradient(var(--accent) '+source[0]+'%,var(--muted) 0 '+(100-source[2])+'%,var(--tint) 0)"><strong>'+source[0]+'%<br>自然搜索</strong></div>';
+    }
+    if(mode==='Q04'){
+     section.innerHTML='<h2>访问量排名</h2>'+values.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).map(([v,i])=>'<div class="rank"><small>'+(month?i*4+1+'–'+(i*4+4):22+i+'日')+'</small><span><i style="width:'+v/peak*100+'%"></i></span><b>'+v+'</b></div>').join('');
+    }
    }
    get('week').onclick=()=>chart(false);get('month').onclick=()=>chart(true);chart(false);
   }
@@ -240,16 +278,18 @@
    get('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=Number(b.dataset.i);tasks[i][2]+=Number(b.dataset.shift);render(i)};render();
   }
  }
- function config(state,scene='',copy={}){
+ function config(state,scene='',copy={},variant=''){
+  const choices=variants[scene||state.page];
+  const selected=Object.hasOwn(choices,variant)?variant:Object.keys(choices)[0];
   const safeCopy={};
   for(const [k,n] of [['brand',32],['headline',60],['intro',160]])if(typeof copy[k]==='string'&&copy[k].trim())safeCopy[k]=copy[k].trim().slice(0,n);
   const {pages,styles,colors,fonts}={pages:PageKit.groups.page,styles:PageKit.groups.style,colors:PageKit.groups.color,fonts:PageKit.groups.font};
   const {page,style,color,font}=state;
-  return {page,style,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
+  return {page,style,variant:selected,copy:safeCopy,...pages[page],...styles[style],...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:colors[color].slice(1),fonts:fonts[font].slice(1)};
  }
- function html(state,scene='',copy={}){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy)).replaceAll('<','\\u003c')+')<\/script></body></html>';
+ function html(state,scene='',copy={},variant=''){
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant)).replaceAll('<','\\u003c')+')<\/script></body></html>';
  }
- if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey};
- else window.PageTemplates={html,config,scenes,sceneKey};
+ if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey,variants};
+ else window.PageTemplates={html,config,scenes,sceneKey,variants};
 })(typeof module==='object'&&module.exports?require('./page-kit.js'):window.PageKit);
