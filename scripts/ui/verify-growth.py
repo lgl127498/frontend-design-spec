@@ -68,6 +68,12 @@ with TemporaryDirectory() as temp, sync_playwright() as pw:
                     f.locator('#bag').click()
                     assert '已订阅' in f.locator('#stock').inner_text()
                 assert f.locator('html').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            plain=p.input_value('#instruction')
+            assert plain.startswith('请按以下要求') and 'frontend-design-spec' not in plain
+            p.select_option('#promptFormat','slash')
+            assert p.input_value('#instruction').startswith('/frontend-design-spec edit ')
+            p.select_option('#promptFormat','plain')
+            assert p.input_value('#instruction')==plain
             p.click('#copyCase')
             assert '验收要求' in p.input_value('#instruction')
             assert '手动复制' in p.inner_text('#status')

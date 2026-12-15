@@ -2,7 +2,7 @@
 (()=>{
  document.body.insertAdjacentHTML('beforeend',`<dialog id="setup" aria-labelledby="setupTitle">
 <div class="line"><h2 id="setupTitle">安装 Frontend Design Spec</h2><button id="setupClose" aria-label="关闭安装面板">✕</button></div>
-<p>浏览和对比样件无需安装。想用 AI 生成页面时，选择项目使用的助手。</p>
+<p>在普通 AI 对话中使用时，直接复制「通用 AI」提示词即可，无需安装。下面是两种项目安装示例。</p>
 <div class="switch" role="group" aria-label="选择助手">
 <button id="useCodex" aria-pressed="true">Codex</button><button id="useClaude" aria-pressed="false">Claude Code</button>
 </div>

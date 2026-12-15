@@ -49,9 +49,16 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         assert frame.evaluate('innerWidth') == 390
         outer.click('#use')
         outer.click('#edit')
+        plain=outer.input_value('#prompt')
+        assert plain.startswith('请按以下要求') and 'frontend-design-spec' not in plain
+        outer.select_option('#promptFormat','slash')
+        assert outer.input_value('#prompt').startswith('/frontend-design-spec edit ')
+        outer.select_option('#promptFormat','dollar')
         outer.click('#copy')
         assert '手动复制' in outer.inner_text('#status')
         assert outer.input_value('#prompt').startswith('$frontend-design-spec edit ')
+        outer.select_option('#promptFormat','plain')
+        assert outer.input_value('#prompt')==plain
         outer.keyboard.press('Escape')
         outer.click('#share')
         assert outer.input_value('#manual') == code+' VS02 CL05 TY03'
@@ -120,7 +127,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     site='https://example.org/sub/gallery/'
     def mock(route):
         name=route.request.url.split('?')[0].split('/')[-1]
-        if name in ['artwork.js','setup.js','pages.html','pages.css','pages.js','catalog.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','page-kit.js','page-templates.js']:
+        if name in ['artwork.js','setup.js','prompt-format.js','pages.html','pages.css','pages.js','catalog.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','page-kit.js','page-templates.js']:
             route.fulfill(path=root/name)
         else:
             route.abort()

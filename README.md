@@ -6,15 +6,14 @@
 
 [![真实操作演示。选择两小时，再切换风格、修改按钮，合计仍为 140 元](docs/media/tour-zh.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
-用 Codex 或 Claude Code 把需求做成可交互的 HTML 原型、修改指引和设计规格。网页先用内置样例体验，安装 Skill 后再处理自己的项目。
+**把设计带到你常用的 AI 助手里，无需安装。** 打开在线工作室，选好一版，点「引用方案」→「通用 AI」，复制提示词。附上自己的页面需求、截图或相关代码，发送前请去掉敏感信息。
 
-在项目根目录安装到 **Codex**（需要 Git、Node.js 22.20+ 和 npm，跳过确认，已有同名 Skill 请先备份）
-
-```bash
-npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```text
+请把预约页改得更紧凑。面板间距改为 12px，按钮高度至少 44px。
+保留已选时段、计价规则和确认状态。请给出修改方案和验证步骤。
 ```
 
-[Claude Code 安装命令与调用示例](#安装后直接说你要做什么)
+工作室可以导出 HTML 原型、修改指引和设计规格。想在项目中直接调用？[查看 Skill 安装示例](#安装后直接说你要做什么)和[兼容性记录](docs/compatibility.md)。
 
 **修改前后对照**　分别操作两版，复制修改指令或继续编辑。[球场预约](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#court) · [门店退款率](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#rates) · [跑鞋缺码订阅](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#shoes)
 
@@ -39,11 +38,19 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 | 想把设计交给开发 | 查看[报名原型](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)、[修改指引](examples/04-live-set/GUIDE.md)和[设计规格](examples/04-live-set/DESIGN.md) |
 | 想换设备继续改 | 在「保存与恢复方案」下载 JSON，再到另一台设备导入 |
 
-工作室提供 8 种视觉风格、[13 种交互场景](skills/frontend-design-spec/references/studio.md)和[24 类组件](skills/frontend-design-spec/ui-library/CATALOG.md)。网页用本地规则匹配示例，支持的布局可直接切换，其他组件可单独试用。要按自己项目的业务规则生成页面，请把 Skill 装到 AI 助手中。
+工作室提供 8 种视觉风格、[13 种交互场景](skills/frontend-design-spec/references/studio.md)和[24 类组件](skills/frontend-design-spec/ui-library/CATALOG.md)。网页用本地规则匹配示例，支持的布局可直接切换，其他组件可单独试用。将项目规则补充到提示词中，或用支持 Skill 的助手直接调用。
 
 提交需求后，工作室会在 390px 与 1280px 的独立副本里检查布局、按钮和场景关键操作。[查看检查范围与限制](skills/frontend-design-spec/references/studio.md#交付前检查)。
 
 ## 安装后，直接说你要做什么
+
+以下是两种安装示例。在线工作室默认复制通用提示词，v0.28.0 离线包仍使用 Skill 指令。能否直接读写项目文件取决于助手及其权限。只用普通 AI 对话时，复制上面的通用提示词即可。
+
+**Codex**　在项目根目录运行。需要 Git、Node.js 22.20+ 和 npm。命令会从默认分支复制 Skill 并跳过确认，已有同名 Skill 请先备份。
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```
 
 **Claude Code**　同样在项目根目录运行，命令会从默认分支复制 Skill 并跳过确认。
 

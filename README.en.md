@@ -6,15 +6,14 @@
 
 [![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
-Explore built-in examples in the browser. Install the Skill for Codex or Claude Code to turn your own brief into an HTML prototype, a revision guide and a design spec.
+**Use the design with your preferred AI assistant. No installation needed.** Pick a design, open **引用方案** and select **通用 AI**. Copy the prompt and add your own brief, screenshot or relevant code. Remove sensitive details before sharing.
 
-Install in your project for **Codex** with Git, Node.js 22.20+ and npm. This skips confirmation. Back up any existing installation.
-
-```bash
-npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```text
+Make the booking page more compact. Use 12px spacing and keep buttons at least 44px tall.
+Preserve selected time slots, pricing and confirmation state. Suggest the changes and how to verify them.
 ```
 
-[Claude Code command and examples](#install-in-your-project)
+Export an HTML prototype, revision guide and design spec from the studio. For assistants with Skill support, see [installation examples](#install-in-your-project) and [compatibility notes](docs/compatibility.md).
 
 **Before and after** · Test both versions, copy the edit prompt or keep editing. [Court booking](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#court) · [Store refund rates](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#rates) · [Restock alerts](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#shoes)
 
@@ -42,6 +41,14 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 The studio matches briefs locally against built-in examples. Its interface and sample documents are in Chinese. The Skill asks your assistant to adapt the design to your project and respond in your language.
 
 ## Install in your project
+
+These are two installation examples. The online studio defaults to plain text prompts. The v0.28.0 offline archive still uses Skill commands. File access depends on your assistant and its permissions. For regular chat, use the plain text prompt above.
+
+**Codex** · Run in the project directory with Git, Node.js 22.20+ and npm. This copies the default branch and skips confirmation. Back up any existing installation.
+
+```bash
+npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
+```
 
 **Claude Code** · Run in the project directory. This copies the default branch and skips confirmation.
 

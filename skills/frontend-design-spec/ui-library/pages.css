@@ -115,3 +115,7 @@ summary{cursor:pointer;color:#4539ad;font-size:14px;line-height:44px;width:fit-c
  #compareDialog h2{font-size:14px}
  .compareTools a,.compareTools button{font-size:12px;padding-inline:2px}
 }
+
+.formatRow{display:flex;align-items:center;gap:12px;margin:10px 0 4px;font-size:14px;font-weight:600}
+.formatRow select{width:auto;min-height:44px;padding:6px 12px;margin:0;border:1px solid #cfd3e6;background:#f6f6ff;color:#393895;border-radius:10px;font:inherit;font-size:16px}
+#formatHint{color:#565c78;font-size:13px;line-height:1.6;margin-bottom:8px}

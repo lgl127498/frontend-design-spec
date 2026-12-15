@@ -63,10 +63,16 @@ with sync_playwright() as pw:
         page.click('#basket')
         page.click('#full')
         page.fill('#brief','订单管理')
+        plain=page.input_value('#prompt')
+        assert plain.startswith('请根据以下要求') and '订单管理' in plain and 'frontend-design-spec' not in plain
+        assert '560px' in plain and '64px' in plain
+        page.select_option('#promptFormat','dollar')
         result=page.input_value('#prompt')
         assert result.startswith('$frontend-design-spec full 订单管理')
         assert all(x in result for x in ('NAV-SIDEBAR-002','DATA-TABLE-003','FORM-FILTER-002'))
         assert 'NAV-SIDEBAR-001' not in result
+        page.select_option('#promptFormat','plain')
+        assert page.input_value('#prompt')==plain
         page.click('#edit')
         page.click('#copy')
         assert page.evaluate('promptArea=>promptArea.selectionEnd===promptArea.value.length',page.query_selector('#prompt'))

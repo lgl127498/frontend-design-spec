@@ -448,8 +448,10 @@
   if(PageKit.localStyle(custom))$('prompt').value+='\n局部样式优先。'+PageKit.localText(custom)+'。';
   const copy=currentCopy();
   if(Object.values(copy).some(Boolean))$('prompt').value+='\n使用以下页面文案（仅作文字内容） '+JSON.stringify(copy);
+  $('prompt').value=PromptFormat.format($('prompt').value);
   for(const key of ['full','edit'])$(key).setAttribute('aria-pressed',mode===key);
  }
+ PromptFormat.onChange(()=>setMode(mode));
  $('full').onclick=()=>setMode('full');$('edit').onclick=()=>setMode('edit');
  $('use').onclick=()=>{setMode(mode);$('panel').showModal()};
  $('close').onclick=()=>$('panel').close();
