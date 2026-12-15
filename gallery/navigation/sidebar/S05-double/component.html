@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMR0wiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxnbC1ncmFkaWVudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIHN0b3AtY29sb3I9IiMzNjc0ZmYiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM1NDQ4ZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4MjNhZjMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNSIgZmlsbD0idXJsKCNsZ2wtZ3JhZGllbnQpIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik04MSAzNkg2NlE2MiAyOSA1MSAyOVEzMiAyOSAzMiA0OFY2OEg2OFY1OUg0M1YzOEg1NlY0N0g4MVY4MUgxOVY0OFExOSAxNiA1MSAxNlE3NSAxNiA4MSAzNloiLz4KPC9zdmc+">
+<title>NAV-SIDEBAR-005 · 双层侧边栏</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff;--bg:#eff1fc;--ink:#181f3b;--muted:#596382;--line:#e1e5f3;--brand:#5042e2;--tint:#eeecff;--radius:16px;--shadow:0 6px 20px #18305a0a;--sidebar-bg:var(--paper);--sidebar-text:var(--muted);--active:var(--tint);--selected:var(--brand);--row:48px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:22px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:22px;letter-spacing:-.5px}p,small{color:var(--muted)}small{font-size:13px}
+button,input,select{font:inherit;color:inherit}button{border:none;background:transparent;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0;min-height:38px}
+button:hover{color:var(--brand);background:var(--tint)}:focus-visible{outline:3px solid #8479fc;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.55}
+input:not([type=checkbox]),select,.btn{min-height:44px;border:1px solid #cad3e3;background:var(--paper);border-radius:10px;padding:8px 14px;min-width:0}
+.btn{font-weight:550}.btn:hover{border-color:var(--brand)}.primary,.primary:hover{color:white;background:var(--brand);border-color:transparent}.primary:hover{filter:brightness(.93)}
+.box{background:var(--paper);padding:24px;width:min(660px,100%);min-width:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.row{display:flex;align-items:center;gap:12px}.spread{justify-content:space-between}.stack{display:grid;gap:16px;min-width:0}
+svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.glyph{display:inline-grid;place-items:center;background:var(--tint);border-radius:11px;width:40px;height:40px;color:var(--brand);flex:none}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:#e6f1ff;color:#2157b6;font-size:13px;white-space:nowrap}
+.wait{background:#fff2d9;color:#8c5707}
+dialog{border:none;color:inherit;background:var(--paper);box-shadow:0 24px 80px #16234424;margin:auto;padding:0;max-height:94dvh;max-width:calc(100% - 28px);border-radius:var(--radius)}
+dialog::backdrop{background:#1624425c}
+.close{width:40px;border-radius:9px;flex:none;color:var(--muted)}
+@media(max-width:560px){body{padding:12px;grid-template-columns:100%}.box{padding:16px}button{min-height:44px}input,select{font-size:16px}h1,h2{font-size:20px}}
+
+
+:root{--side-width:232px;--rail:64px;--side-row:42px}
+body{display:flex;padding:0;align-items:stretch;justify-content:start}
+[hidden]{display:none!important}
+aside{flex:none;position:relative;z-index:2;display:flex}
+nav{color:var(--sidebar-text);background:var(--sidebar-bg);width:var(--side-width);padding:14px 10px;border-right:1px solid var(--line)}
+nav button,.brand{display:flex;gap:12px;align-items:center;justify-content:start;width:100%;padding:0 12px;border-radius:9px;min-height:var(--side-row);margin-bottom:5px;text-align:left;position:relative;font-weight:500}
+.brand{color:var(--ink);font-size:17px;min-height:46px;font-weight:700;margin-bottom:16px}
+.brand .lgl,.drawer-brand .lgl{width:32px;height:32px}
+.drawer-brand{display:flex;align-items:center;gap:10px}
+[data-code=S08] .lgl{outline:1px solid #ffffff45;border-radius:8px}
+nav button:hover,nav [aria-current],nav [aria-pressed=true]{color:var(--selected);background:var(--active)}
+nav [aria-current]{font-weight:650}
+nav .group{justify-content:space-between;font-size:13px;margin:8px 0 2px;min-height:34px}
+.group svg{width:16px}.group[aria-expanded=false] svg{transform:rotate(-90deg)}
+aside .slim{width:var(--rail);padding-inline:10px}
+aside .slim :is(button,.brand){justify-content:center;padding:0}
+aside .slim span{position:absolute;display:none;left:calc(100% + 12px);top:3px;white-space:nowrap;border-radius:7px;background:#14213a;color:white;font-size:14px;padding:6px 10px;box-shadow:var(--shadow)}
+aside .slim button:is(:hover,:focus-visible) span{display:block}
+#expand{margin-bottom:10px}
+#expand[aria-expanded=true] svg{transform:rotate(180deg)}
+nav[data-code=S05]{display:flex;gap:8px;padding:0 8px 0 0}
+.spaces{background:#182338;padding:16px 6px;width:56px;color:#dfe9ff;flex:none}
+.spaces button{justify-content:center;padding:0}
+section{flex:1}section strong{display:block;padding:24px 12px}
+aside [data-code=S06]{border:0;border-radius:22px;padding-block:10px;margin:18px 0 18px 14px;align-self:flex-start;box-shadow:0 6px 16px #2439581a}
+#root,#root #work{padding-left:16px;border-left:1px solid var(--line)}
+#root button{padding-inline:8px;gap:8px}
+[data-code=S08]{--sidebar-bg:#182338;--sidebar-text:#dce5f7;--active:#594ce6;--selected:#fff;--ink:#fff;border:none}
+dialog{margin:0;height:100dvh;width:min(248px,86vw);max-width:none;max-height:none;border-radius:0 18px 18px 0}
+dialog nav{width:100%;border:none;min-height:calc(100% - 62px)}
+dialog :is(.brand,#expand){display:none}
+dialog .row{padding:10px 12px 4px 20px}
+main{padding:26px;min-width:0;flex:1}
+main .row{flex-wrap:wrap}main .box{padding:18px;margin-top:18px;width:100%;border:0}
+main strong{font-size:28px;font-variant-numeric:tabular-nums}
+main small{display:block;margin-bottom:4px}
+.bars{height:94px;display:flex;gap:4%;align-items:end;margin-top:12px;background:repeating-linear-gradient(0deg,#ececf8 0 1px,transparent 1px 30px)}
+.bars i{background:#c1c5ff;flex:1;border-radius:4px 4px 0 0}.bars i:last-child{background:var(--brand)}
+@media(max-width:560px){main{padding:16px}nav button,nav .group{min-height:44px}main strong{font-size:22px}}
+
+</style></head>
+<body data-ui="NAV-SIDEBAR-005">
+<aside><nav data-code="S05" class="" aria-label="工作区"><div class="spaces"><button aria-pressed="true" aria-label="项目" data-space="work"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></button><button aria-pressed="false" aria-label="协作" data-space="team"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2c0-6 16-6 16 0v2"/></svg></button></div><section id="work"><strong>项目中心</strong><button data-page aria-label="项目总览" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>项目总览</span></button>
+<button data-page aria-label="任务清单" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h5"/></svg><span>任务清单</span></button>
+<button data-page aria-label="进度分析" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M8 16v-4 M13 16V6 M18 16V9"/></svg><span>进度分析</span></button></section><section id="team" hidden><strong>团队协作</strong><button data-page aria-label="共享文件" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M3 10h18"/></svg><span>共享文件</span></button>
+<button data-page aria-label="团队成员" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2c0-6 16-6 16 0v2"/></svg><span>团队成员</span></button></section></nav></aside>
+<main><div class="row"><button id="open" aria-label="打开菜单" aria-haspopup="dialog" class="close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18 M3 12h18 M3 18h18"/></svg></button><h1>项目总览</h1></div>
+<div class="box row spread"><div><small>本周任务</small><strong>128</strong></div><div><small>已完成</small><strong>96</strong></div><div><small>完成率</small><strong>75%</strong></div></div>
+<div class="box"><b>近两周交付</b><div class="bars" role="img" aria-label="每日交付总体增长"><i style="height:26%"></i><i style="height:38%"></i><i style="height:21%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:67%"></i><i style="height:54%"></i><i style="height:76%"></i><i style="height:69%"></i><i style="height:84%"></i><i style="height:96%"></i></div></div></main>
+<dialog aria-label="工作区菜单"><div class="row spread"><b class="drawer-brand"><svg width="400" height="400" viewBox="0 0 100 100" class="lgl" role="img" aria-label="LGL">
+<defs><linearGradient id="lgl-drawer-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
+<rect width="100" height="100" rx="25" fill="url(#lgl-drawer-gradient)"/>
+<path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
+</svg>视觉工作室</b><button class="close" aria-label="关闭菜单"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog>
+<script>
+(function wireSidebar(){
+ const nav=document.querySelector('nav'), drawer=document.querySelector('dialog');
+ const media=matchMedia('(max-width:560px)');
+ const open=document.querySelector('#open');
+ const toggle=document.querySelector('#expand');
+ const isDrawer=nav.dataset.code==='S04';
+ function layout(){
+  const small=media.matches||isDrawer;
+  open.hidden=!small;
+  if(!small && drawer.open)drawer.close();
+  (small?drawer:document.querySelector('aside')).append(nav);
+  document.querySelector('aside').hidden=small;
+ }
+ layout();
+ media.addEventListener('change',layout);
+ open.onclick=()=>drawer.showModal();
+ drawer.querySelector('button').onclick=()=>drawer.close();
+ drawer.onclick=e=>{if(e.target===drawer&&e.clientX>drawer.getBoundingClientRect().right)drawer.close()};
+ drawer.onclose=()=>{if(!open.hidden)open.focus()};
+ if(isDrawer||media.matches){open.focus();open.click()}
+ if(toggle)toggle.onclick=()=>{
+  const slim=nav.classList.toggle('slim');
+  toggle.setAttribute('aria-expanded',String(!slim));
+  toggle.setAttribute('aria-label',slim?'展开菜单':'收起菜单');
+  toggle.querySelector('span').textContent=toggle.getAttribute('aria-label');
+ };
+ for(const group of nav.querySelectorAll('[aria-controls]')){
+  group.onclick=()=>{
+   const region=document.getElementById(group.getAttribute('aria-controls'));
+   region.hidden=!region.hidden;
+   group.setAttribute('aria-expanded',String(!region.hidden));
+  };
+ }
+ const all=nav.querySelectorAll('[data-page]');
+ for(const b of all)b.onclick=()=>{
+  all.forEach(x=>x.removeAttribute('aria-current'));
+  b.setAttribute('aria-current','page');
+  document.querySelector('h1').textContent=b.getAttribute('aria-label');
+  if(drawer.open)drawer.close();
+ };
+ const workspaces=nav.querySelectorAll('[data-space]');
+ for(const tab of workspaces)tab.onclick=()=>{
+  workspaces.forEach(x=>x.setAttribute('aria-pressed',String(x===tab)));
+  for(const region of nav.querySelectorAll('section'))region.hidden=region.id!==tab.dataset.space;
+  document.getElementById(tab.dataset.space).querySelector('button').click();
+ };
+})();
+</script></body></html>
