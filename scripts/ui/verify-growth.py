@@ -23,6 +23,11 @@ with TemporaryDirectory() as temp, sync_playwright() as pw:
         else:
             route.abort()
     p.route('https://example.org/sub/**',mock)
+    # A failed script must leave a retry path, never a wall of inactive controls.
+    p.route('**/library.js',lambda route:route.abort())
+    p.goto(url.replace('pages.html','index.html'))
+    assert p.is_visible('#boot a') and not p.is_visible('#tour')
+    p.unroute('**/library.js')
     home='https://example.org/sub/index.html'
     for w,h in [(320,568),(390,844),(768,1024),(1452,714)]:
         p.set_viewport_size(dict(width=w,height=h))
