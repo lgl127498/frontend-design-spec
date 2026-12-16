@@ -6,7 +6,7 @@
 
 [![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
-**Use the design with your preferred AI assistant. No installation needed.** In **Design Studio** by Tomorrow Wksp, pick a design, open **引用方案** and select **通用 AI**. Copy the prompt and add your own brief, screenshot or relevant code. Remove sensitive details before sharing.
+**Use the design with your preferred AI assistant. No installation needed.** In **Design Studio**, pick a design, open **引用方案** and select **通用 AI**. Copy the prompt and add your own brief, screenshot or relevant code. Remove sensitive details before sharing.
 
 ```text
 Make the booking page more compact. Use 12px spacing and keep buttons at least 44px tall.

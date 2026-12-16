@@ -84,8 +84,10 @@ test('The installed CLI works through a project skill symlink',async t=>{
 test('LGL host icons, standalone favicons and sample branding stay in sync',async()=>{
   const svg=(await read('../assets/lgl.svg','utf8')).trim();
   const studio=await read('pages.html','utf8');
-  assert.match(studio,/<title>Design Studio · Tomorrow Wksp<\/title>/);
-  assert.match(studio,/<header>[^]*?Design Studio[^]*?Tomorrow Wksp[^]*?<\/header>/);
+  assert.match(studio,/<title>Design Studio<\/title>/);
+  assert.match(studio,/<div class="brand"><img[^>]+>Design Studio<\/div>/);
+  assert.match(studio,/<meta property="og:title" content="Design Studio">/);
+  assert.doesNotMatch(studio,/Tomorrow Wksp/);
   const host=await read('../agents/openai.yaml','utf8');
   assert.ok(host.includes('icon_large: "./assets/lgl.svg"'));
   assert.ok(host.includes('icon_small: "./assets/lgl.png"'));
