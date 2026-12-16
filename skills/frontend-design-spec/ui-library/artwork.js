@@ -54,7 +54,7 @@
   function text(str,x,y,size,fill='#fff',weight=600){
    ctx.fillStyle=fill;ctx.font=weight+' '+size+'px system-ui, sans-serif';ctx.fillText(str,x,y,950);
   }
-  text('Frontend Design Spec',60,83,34,'#c7c4ff');
+  text('Design Studio   /   Tomorrow Wksp',60,83,34,'#c7c4ff');
   text(name+'  /  '+g.style[style].name,60,182,62);
   text(Object.values(state).join('   ·   '),60,248,30,'#d6d4ff',500);
   const w=s.phone?620:960,x=(1080-w)/2,y=310;

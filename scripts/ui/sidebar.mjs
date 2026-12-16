@@ -68,9 +68,9 @@ body{display:flex;padding:0;align-items:stretch;justify-content:start}
 aside{flex:none;position:relative;z-index:2;display:flex}
 nav{color:var(--sidebar-text);background:var(--sidebar-bg);width:var(--side-width);padding:14px 10px;border-right:1px solid var(--line)}
 nav button,.brand{display:flex;gap:12px;align-items:center;justify-content:start;width:100%;padding:0 12px;border-radius:9px;min-height:var(--side-row);margin-bottom:5px;text-align:left;position:relative;font-weight:500}
-.brand{color:var(--ink);font-size:17px;min-height:46px;font-weight:700;margin-bottom:16px}
+.brand{color:var(--ink);font-size:14px;letter-spacing:-.03em;gap:8px;padding-inline:6px;white-space:nowrap;min-height:46px;font-weight:700;margin-bottom:16px}
 .brand .lgl,.drawer-brand .lgl{width:32px;height:32px}
-.drawer-brand{display:flex;align-items:center;gap:10px}
+.drawer-brand{font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 [data-code=S08] .lgl{outline:1px solid #ffffff45;border-radius:8px}
 nav button:hover,nav [aria-current],nav [aria-pressed=true]{color:var(--selected);background:var(--active)}
 nav [aria-current]{font-weight:650}

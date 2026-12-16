@@ -76,7 +76,7 @@ export function pageReply(report,caps){
   out.push(r.detail+(r.url?' [试用这套方案]('+r.url+')':''));
   if(!r.image&&!r.url)out.push('此搭配需在工作室按编号预览。');
  }
- if(caps.includes('local'))out.push('[打开页面设计工作室]('+encodeURI(report.base+report.studio)+')，按上方名称依次选择。');
+ if(caps.includes('local'))out.push('[打开 Design Studio]('+encodeURI(report.base+report.studio)+')，按上方名称依次选择。');
  out.push(report.results.length===1?report.results[0].prompt:'可替换编号继续，例如 `$frontend-design-spec full '+Object.values(report.results[0].config).join(' ')+'，按我的需求设计页面`。');
  return out.join('\n\n');
 }

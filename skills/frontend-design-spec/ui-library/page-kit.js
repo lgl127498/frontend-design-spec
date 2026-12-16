@@ -4,7 +4,7 @@
   PG01:{name:'数据看板',brand:'流量研究室',tag:'Analytics',preset:['VS01','CL01','TY01'],scope:'按周期查看访问趋势和来源，切换周期时同步图表、总数与明细。',cost:'适合比较时间变化，逐条追踪需另加明细页。'},
   PG02:{name:'活动报名',brand:'夜航电台',tag:'Live session',preset:['VS02','CL04','TY02'],scope:'选择音乐会场次，余位充足时报名，满员时加入候补，可撤回。',cost:'海报有助于辨识活动，小屏先压缩图像再展示场次。'},
   PG03:{name:'商品详情',brand:'折光器物',tag:'Objects',preset:['VS03','CL03','TY02'],scope:'选择桌灯颜色，联动实物示意、库存和价格，可加入或移出购物袋。',cost:'单品视觉突出，大批量比价时应改用商品列表。'},
-  PG04:{name:'任务看板',brand:'视觉工作室',tag:'Workspace',preset:['VS04','CL02','TY03'],scope:'按进度组织任务，支持搜索、推进和退回，计数跟随筛选结果。',cost:'适合团队排期，窄屏按状态纵向排列。'}
+  PG04:{name:'任务看板',brand:'Tomorrow Wksp',tag:'Workspace',preset:['VS04','CL02','TY03'],scope:'按进度组织任务，支持搜索、推进和退回，计数跟随筛选结果。',cost:'适合团队排期，窄屏按状态纵向排列。'}
  };
  const styles={
   VS01:{name:'轻盈卡片',radius:18,gap:20,title:30,note:'柔和阴影与分区卡片，适合分层浏览。'},

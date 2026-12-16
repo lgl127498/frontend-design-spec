@@ -1,4 +1,5 @@
 import {icon,action,sample,output,records,tiles} from './kit.mjs';
+import {studioName} from './icons.mjs';
 export function notice(v){
  const n=+v.code.slice(1);
  const message=['设计稿已保存','已归档「夏日画册」','网络连接中断','新的协作邀请'][n-1];
@@ -6,7 +7,7 @@ export function notice(v){
  const panel=`<section class="row" id="notice" role="${n===3?'alert':'status'}"><span class="glyph">${icon(['check','archive','info','user'][n-1])}</span><div><b>${message}</b>${opt}</div>
  ${n===1?'':action(['','撤销','重试','标记已读'][n-1],'secondary','')}
  ${n===3?'':action(icon('close')+'<span class="sr">关闭消息</span>','close','')}</section>`;
- return sample(v,`${n===3?panel:''}<header class="row spread"><div><small>视觉工作室</small><h1>项目空间</h1></div>${action(['保存','归档','模拟断网','显示通知'][n-1])}</header><div class="line"></div>
+ return sample(v,`${n===3?panel:''}<header class="row spread"><div><small>${studioName}</small><h1>项目空间</h1></div>${action(['保存','归档','模拟断网','显示通知'][n-1])}</header><div class="line"></div>
  <div class="tile"><span class="glyph">${icon('folder')}</span><b>夏日画册</b><small id="status">${n===2?'已归档':n===3?'待同步':'进行中'}</small></div>${output}${n!==3?panel:''}`,`
  .box{max-width:570px}#notice{padding:10px 12px;background:#202642;color:white;border-radius:14px;box-shadow:0 10px 24px #20264620;z-index:1}
  #notice .glyph{background:#e5f6f1;color:#08785b;border-radius:50%;width:32px;height:32px;flex:none}

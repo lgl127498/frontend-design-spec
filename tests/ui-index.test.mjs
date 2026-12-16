@@ -83,6 +83,9 @@ test('The installed CLI works through a project skill symlink',async t=>{
 
 test('LGL host icons, standalone favicons and sample branding stay in sync',async()=>{
   const svg=(await read('../assets/lgl.svg','utf8')).trim();
+  const studio=await read('pages.html','utf8');
+  assert.match(studio,/<title>Design Studio · Tomorrow Wksp<\/title>/);
+  assert.match(studio,/<header>[^]*?Design Studio[^]*?Tomorrow Wksp[^]*?<\/header>/);
   const host=await read('../agents/openai.yaml','utf8');
   assert.ok(host.includes('icon_large: "./assets/lgl.svg"'));
   assert.ok(host.includes('icon_small: "./assets/lgl.png"'));
@@ -95,7 +98,7 @@ test('LGL host icons, standalone favicons and sample branding stay in sync',asyn
     const gradients=[...html.matchAll(/<linearGradient id="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(gradients).size,gradients.length,file);
     for(const [,ref] of html.matchAll(/fill="url\(#([^)]+)\)"/g))assert.ok(gradients.includes(ref),file);
-    if(/sidebar|modal|workspace/.test(file))assert.ok(html.includes('视觉工作室'),file);
+    if(file==='workspace.html'||/\/(sidebar|modal|topbar|bottom|steps|notice)\//.test(file))assert.ok(html.includes('Tomorrow Wksp'),file);
   }
 });
 

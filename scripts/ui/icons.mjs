@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../../skills/frontend-design-spec/assets/lgl.svg',import.meta.url),'utf8').trim();
 export const favicon='<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,'+Buffer.from(source).toString('base64')+'">';
 const mark=source.replace(' xmlns="http://www.w3.org/2000/svg"','').replace('role="img"','class="lgl" role="img"');
-export const studioName='视觉工作室';
+export const studioName='Tomorrow Wksp';
 export const drawerBrand='<b class="drawer-brand">'+mark.replaceAll('lgl-gradient','lgl-drawer-gradient')+studioName+'</b>';
 
 const paths={

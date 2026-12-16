@@ -1,5 +1,7 @@
 import {icon,action,sample,output,records,tiles} from './kit.mjs';
 
+import {studioName} from './icons.mjs';
+
 function navigate(){
  const buttons=[...document.querySelectorAll('[data-page]')];
  const more=document.querySelector('#more'),panel=document.querySelector('#panel');
@@ -36,7 +38,7 @@ function navigation(v){
  const links=['首页','项目','收藏','我的'].map((name,i)=>`<button data-page="${name}" aria-label="${name}" ${i?'':'aria-current="page"'}>${bottom?icon(['home','grid','folder','user'][i]):''}<span>${name}</span></button>`);
  if(bottom&&n===3)links.splice(2,0,action(icon('new')+'<span class="sr">新建作品</span>','create','primary'));
  if(!bottom&&n===4)links.splice(2,2,`<div class="more"><button id="more" aria-expanded="true" aria-controls="panel">更多 ${icon('down')}</button><div id="panel">${links.slice(2).join('')}</div></div>`);
- const brand=`<strong class="brand">${icon('logo')}视觉工作室</strong>`;
+ const brand=`<strong class="brand">${icon('logo')}${studioName}</strong>`;
  const scope=!bottom&&n===3?'<div class="wrap scopes">'+['全部','团队','草稿'].map((x,i)=>`<button data-scope aria-pressed="${!i}">${x}</button>`).join('')+'</div>':'';
  const nav=`<nav aria-label="主导航" class="${bottom?'bottom':'top'} n${n}">${bottom?'':brand}<div class="links">${links.join('')}</div></nav>`;
  return sample(v,`${bottom?brand:nav}${scope}<section class="stack"><div class="row spread"><h1 aria-live="polite">首页</h1><small id="desc">灵感收集与近期作品</small></div>
@@ -161,7 +163,7 @@ export function steps(v){
  const n=+v.code.slice(1);
  return sample(v,`<h1>创建工作区</h1>
  <div class="flow"><nav aria-label="创建进度">${n===3?'<span id="step"></span><progress max="3"></progress>':['基本信息','邀请成员','确认创建'].map((x,i)=>`<button data-step="${i}"><b>${i+1}</b>${x}</button>`).join('')}</nav>
- <section class="soft stack"><h2 id="title" aria-live="polite"></h2><p id="info"></p></section></div>
+ <section class="soft stack"><h2 id="title" aria-live="polite"></h2><p id="info" data-studio="${studioName}"></p></section></div>
  <footer class="row spread">${action('上一步','prev','btn')}${action('下一步','next')}</footer>`,`
  .flow{display:grid;gap:18px}nav{display:flex;align-items:center;justify-content:space-between;gap:6px}
  nav button{position:relative;font-size:14px;flex:1;flex-direction:column;white-space:nowrap;padding:5px}
@@ -183,7 +185,7 @@ export function steps(v){
  function show(i){
   pos=i;
   $('title').textContent=['基本信息','邀请成员','确认创建','工作区已创建'][i];
-  $('info').textContent=['名称　视觉工作室','已选择设计组的 3 名成员','视觉工作室 · 3 名成员','现在可以开始协作了'][i];
+  $('info').textContent=['名称　'+$('info').dataset.studio,'已选择设计组的 3 名成员',$('info').dataset.studio+' · 3 名成员','现在可以开始协作了'][i];
   $('next').textContent=['下一步','下一步','确认创建','重新演示'][i];
   $('prev').disabled=!i||i===3;
   document.querySelectorAll('[data-step]').forEach((b,j)=>{

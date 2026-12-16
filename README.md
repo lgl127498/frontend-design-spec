@@ -6,7 +6,7 @@
 
 [![真实操作演示。选择两小时，再切换风格、修改按钮，合计仍为 140 元](docs/media/tour-zh.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 
-**把设计带到你常用的 AI 助手里，无需安装。** 打开在线工作室，选好一版，点「引用方案」→「通用 AI」，复制提示词。附上自己的页面需求、截图或相关代码，发送前请去掉敏感信息。
+**把设计带到你常用的 AI 助手里，无需安装。** 打开 Tomorrow Wksp 的 **Design Studio**，选好一版，点「引用方案」→「通用 AI」，复制提示词。附上自己的页面需求、截图或相关代码，发送前请去掉敏感信息。
 
 ```text
 请把预约页改得更紧凑。面板间距改为 12px，按钮高度至少 44px。

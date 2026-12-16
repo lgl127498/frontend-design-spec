@@ -31,9 +31,9 @@ body{display:flex;padding:0;align-items:stretch;justify-content:start}
 aside{flex:none;position:relative;z-index:2;display:flex}
 nav{color:var(--sidebar-text);background:var(--sidebar-bg);width:var(--side-width);padding:14px 10px;border-right:1px solid var(--line)}
 nav button,.brand{display:flex;gap:12px;align-items:center;justify-content:start;width:100%;padding:0 12px;border-radius:9px;min-height:var(--side-row);margin-bottom:5px;text-align:left;position:relative;font-weight:500}
-.brand{color:var(--ink);font-size:17px;min-height:46px;font-weight:700;margin-bottom:16px}
+.brand{color:var(--ink);font-size:14px;letter-spacing:-.03em;gap:8px;padding-inline:6px;white-space:nowrap;min-height:46px;font-weight:700;margin-bottom:16px}
 .brand .lgl,.drawer-brand .lgl{width:32px;height:32px}
-.drawer-brand{display:flex;align-items:center;gap:10px}
+.drawer-brand{font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 [data-code=S08] .lgl{outline:1px solid #ffffff45;border-radius:8px}
 nav button:hover,nav [aria-current],nav [aria-pressed=true]{color:var(--selected);background:var(--active)}
 nav [aria-current]{font-weight:650}
@@ -78,7 +78,7 @@ main small{display:block;margin-bottom:4px}
 <defs><linearGradient id="lgl-drawer-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
 <rect width="100" height="100" rx="25" fill="url(#lgl-drawer-gradient)"/>
 <path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
-</svg>视觉工作室</b><button class="close" aria-label="关闭菜单"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog>
+</svg>Tomorrow Wksp</b><button class="close" aria-label="关闭菜单"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog>
 <script>
 (function wireSidebar(){
  const nav=document.querySelector('nav'), drawer=document.querySelector('dialog');
