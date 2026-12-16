@@ -462,8 +462,33 @@
   const tokens=PageKit.tokens(state,custom);
   return {page,style,flow:flow(options),variant:selected,copy:safeCopy,...pages[page],...styles[style],bodySize:15,...PageKit.overrides(custom),tokens,localCss:PageKit.localStyle(PageKit.overrides(custom)),...(Object.hasOwn(scenes,scene)?{scene,brand:scenes[scene][1],tag:scenes[scene][2]}:{}),colors:Object.keys(PageKit.roles).map(k=>tokens[k]),fonts:fonts[font].slice(1)};
  }
- function html(state,scene='',copy={},variant='',options={},custom={}){
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options,custom)).replaceAll('<','\\u003c')+')<\/script></body></html>';
+ // The comparison card uses the same booking logic with a compact responsive layout.
+ const courtBoard=`
+ body{padding:clamp(6px,2.4vh,16px);line-height:1.35}
+ header{padding-bottom:8px;margin-bottom:10px}
+ .kicker{display:none}
+ h1{font-size:min(var(--size),5.6vh);margin:0}
+ .split{gap:min(2vh,var(--gap));margin-top:1.7vh}
+ .box.stack{display:grid;grid-template-columns:auto 1fr;gap:1.4vh 6px;padding:min(2.3vh,var(--gap));align-items:center}
+ .stack h2{font-size:15px}
+ .stack p{font-size:12px}
+ .choices{justify-content:end;gap:5px}
+ .choices button{font-size:12px;padding:3px 4px;min-height:clamp(32px,8.3vh,46px);line-height:1.2;letter-spacing:-.3px}
+ #courtA,#courtB{min-width:60px}
+ .stack:first-child p{grid-column:1/-1}
+ .stack h2:nth-of-type(2){display:none}
+ #slots{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+ .stack:last-child{grid-template-columns:1fr auto}
+ .stack:last-child h2{display:none}
+ #sum{font-size:18px;white-space:nowrap}
+ #book{min-height:clamp(34px,8.6vh,46px);font-size:13px;padding:4px 9px}
+ @media(max-height:470px){header{display:none}.box.stack{padding:8px;gap:5px}}
+ @media(max-height:355px){h1{display:none}body{padding:5px}.split{margin-top:0;gap:5px}}
+ @media(min-width:560px) and (max-height:360px){.split{grid-template-columns:1.35fr 1fr}.stack:last-child{display:flex;justify-content:center}}
+ `;
+ function html(state,scene='',copy={},variant='',options={},custom={},comparison=false){
+  const compact=comparison&&scene==='court'&&!options.steps&&variant==='cards';
+  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(scenes[scene]?.[0]||PageKit.groups.page[state.page].name)+' · '+Object.values(state).join(' ')+'</title><style>'+css+(compact?courtBoard:'')+'</style></head><body><div class="shell"><header><div class="brand" id="brand"></div><small id="tag"></small></header><main id="body"></main></div><script>('+run.toString()+')('+JSON.stringify(config(state,scene,copy,variant,options,custom)).replaceAll('<','\\u003c')+')<\/script></body></html>';
  }
  if(typeof module==='object'&&module.exports)module.exports={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};
  else window.PageTemplates={html,config,scenes,sceneKey,variants,flow,layoutFor,route,unroute};

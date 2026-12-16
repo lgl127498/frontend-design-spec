@@ -1,8 +1,10 @@
 # Frontend Design Spec
 
-**说不清想要的 UI？先试三版，选中喜欢的，再让 AI 只改你指定的地方。**
+**从 24 类、100 款 UI 样式中找到合适的组件，试用后把提示词交给你常用的 AI。**
 
-[免安装试三版](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [100 款组件](https://lgl127498.github.io/frontend-design-spec/gallery/) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [English](README.en.md)
+[打开组件图鉴](https://tomorrow-wksp.github.io/) · [开始设计](https://tomorrow-wksp.github.io/gallery/pages.html) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [English](README.en.md)
+
+在图鉴里搜索「弹窗」或「M04」，点实图试用，选「引用指令」复制提示词。第一次来可以点「新手引导」。想看完整页面？[试用三版预约页](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)。
 
 [![真实操作演示。选择两小时，再切换风格、修改按钮，合计仍为 140 元](docs/media/tour-zh.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 

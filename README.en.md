@@ -1,8 +1,10 @@
 # Frontend Design Spec
 
-**Try three designs. Pick one. Tell your AI assistant exactly what to change.**
+**Browse 100 UI examples in 24 categories. Try a component and copy its prompt into your AI assistant.**
 
-[Try three designs](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design) · [Explore 100 components](https://lgl127498.github.io/frontend-design-spec/gallery/) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
+[Browse components](https://tomorrow-wksp.github.io/) · [Open Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
+
+Search for M04, click its image to try it, then choose **引用指令** to copy the prompt. For a walkthrough, click **新手引导**. You can also [compare three booking pages](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design).
 
 [![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
 

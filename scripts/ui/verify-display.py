@@ -62,13 +62,17 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
         p.locator('.live-actions button').first.click()
         assert 'NAV-SIDEBAR-002' in p.locator('textarea').first.input_value()
         p.goto(gallery+'#sidebar')
+        while not p.is_visible('#NAV-SIDEBAR-002 .add'):
+            p.click('#next')
         p.click('#NAV-SIDEBAR-002 .add')
+        while not p.is_visible('#NAV-SIDEBAR-004 .add'):
+            p.click('#next')
         p.click('#NAV-SIDEBAR-004 .add')
         p.click('#compare')
         exercise(p)
         p.click('#share')
         assert p.input_value('#manual')=='$frontend-design-spec styles S02 S04 提供交互预览'
-        p.locator('.live-actions button').nth(1).click()
+        p.locator('.quickUse').nth(1).click()
         assert 'NAV-SIDEBAR-004' in p.input_value('#prompt')
         p.keyboard.press('Escape')
         p.click('#still')
@@ -89,9 +93,16 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert p.locator('#NAV-SIDEBAR-005').count()==1
     p.goto(gallery+'#family=all&live=1')
     p.wait_for_load_state('load')
-    assert p.locator('iframe').count()==100
-    for f in p.frames[1:]:
-        assert f.locator('body').get_attribute('data-ui')
+    seen=set()
+    while True:
+        assert 1<=p.locator('iframe').count()<=2
+        for frame in p.locator('iframe').all():
+            seen.add(frame.get_attribute('title'))
+            frame.content_frame.locator('body[data-ui]').wait_for(state='attached')
+        if p.is_disabled('#next'):break
+        p.click('#next')
+    assert len(seen)==100
+    p.goto(gallery+'?compare=M03,F02&live=1')
     submit_forms(p)
     paired_forms=Path(tmp)/'forms.html'
     run(['node',root/'scripts/export-preview.mjs',paired_forms,'M03','F02','--mobile'],check=True)
