@@ -28,6 +28,30 @@
  const isWeb=['https:','http:'].includes(location.protocol);
  by('share').textContent=isWeb?'复制链接':'复制查询指令';
  const grid=by('grid'),query=by('query');
+ const narrow=matchMedia('(max-width:680px)');
+ let page=0,signature='',pageSize=2,anchor='';
+ function paginate(){
+  const key=variants.map(v=>v.code).join(',');
+  if(key!==signature)page=0;
+  signature=key;
+  // Keep explicitly compared examples together, including on small screens.
+  pageSize=comparing&&variants.length>0&&variants.length<=4?variants.length:(narrow.matches?1:2);
+  if(anchor){
+   page=Math.max(0,Math.floor(variants.findIndex(v=>v.code===anchor)/pageSize));
+   anchor='';
+  }
+  const pages=Math.ceil(variants.length/pageSize);
+  page=Math.max(0,Math.min(page,pages-1));
+  by('pager').hidden=pages<=1;
+  by('position').textContent=(page+1)+' / '+pages;
+  by('prev').disabled=!page;by('next').disabled=page+1>=pages;
+  by('results').scrollTop=0;
+ }
+ by('prev').onclick=()=>{page--;render()};
+ by('next').onclick=()=>{page++;render()};
+ narrow.addEventListener('change',()=>{
+  if(!comparing){anchor=variants[page*pageSize]?.code;render()}
+ });
  const subset=k=>k==='all'?items:items.filter(x=>x.component===k);
  const pressed=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
  const sections=[['浏览',['all']],...Object.entries(window.UIIndex.sections)];
@@ -63,6 +87,7 @@
   const term=query.value.trim();
   const group=categories.find(g=>g.key===category);
   variants=routeError?[]:term?search(items,term):subset(category);
+  paginate();
   if(dispose){dispose();dispose=null}
   by('manual').hidden=true;
   by('actionStatus').textContent='';
@@ -77,8 +102,9 @@
   else if(!term)state.set('family',category);
   if(phone)state.set('device','mobile');
   if(live)state.set('live','1');
+  if(page)state.set('at',variants[page*pageSize].code);
   if(!routeError&&variants.length&&!window.UIIndex.resolveIds(items,term).unknown.length){
-   const hash=(!phone&&!live&&!term&&(!location.search||isWeb))?category:state.toString().replaceAll('%2C',',');
+   const hash=(!page&&!phone&&!live&&!term&&(!location.search||isWeb))?category:state.toString().replaceAll('%2C',',');
    if(isWeb)history.replaceState(null,'',location.pathname+'#'+hash);
    else if(location.hash!=='#'+hash)history.replaceState(null,'','#'+hash);
   }
@@ -99,15 +125,23 @@
   grid.replaceChildren();grid.classList.toggle('phone',phone);
   grid.hidden=live;by('interactive').hidden=!live;
   if(live){
-   dispose=UICompare.mount(by('interactive'),variants,{phone,choose:show});
+   dispose=UICompare.mount(by('interactive'),variants.slice(page*pageSize,(page+1)*pageSize),{phone,choose:show,viewport:by('results')});
    return;
   }
-  for(const v of variants){
+  for(const [index,v] of variants.entries()){
    const card=by('card').content.firstElementChild.cloneNode(true);
    const node=selector=>card.querySelector(selector);
    card.id=v.id;card.dataset.component=v.component;
    const img=node('img');
-   if(variants.length>8)img.loading='lazy';
+   card.hidden=Math.floor(index/pageSize)!==page;
+   if(card.hidden)img.loading='lazy';
+   node('.shot').setAttribute('aria-label','试用 '+v.code+' '+v.name);
+   node('.shot').onclick=()=>{
+    live=true;render();
+    const card=by('interactive').children[index%pageSize];
+    card.scrollIntoView({block:'nearest'});
+    card.querySelector('button').focus({preventScroll:true});
+   };
    img.width=phone?390:720;img.height=phone?660:462;
    img.alt=v.name+(phone?'手机':'桌面')+'实图';
    img.src=node('.image').href=phone?v.mobilePreview:v.preview;
@@ -214,7 +248,7 @@
  };
  by('compare').onclick=()=>{
   comparing=true;live=true;query.value=pending.map(x=>x.code).join(' ');render();
-  by('tools').scrollIntoView({block:'start'});by('live').focus({preventScroll:true});
+  by('live').focus({preventScroll:true});
  };
  by('still').onclick=()=>{live=false;render()};
  by('live').onclick=()=>{live=true;render()};
@@ -224,6 +258,7 @@
   if(query.value.trim())state.set(codes.length===1?'id':'compare',codes.join(','));
   if(phone)state.set('device','mobile');
   if(live)state.set('live','1');
+  if(page)state.set('at',variants[page*pageSize].code);
   const url=new URL(location.href);
   url.search=state.toString().replaceAll('%2C',',');
   url.hash=query.value.trim()?'':category;
@@ -244,6 +279,7 @@
   resetView();pending=[];query.value='';
   const hash=location.hash.slice(1);
   const state=new URLSearchParams(hash.includes('=')?hash:location.search);
+  anchor=state.get('at');
   const group=state.get('family')||(!hash.includes('=')?hash:'');
   category=categories.find(g=>g.key===group)?.key||'sidebar';
   phone=state.get('device')==='mobile';
@@ -265,6 +301,49 @@
   if(!routeError)live=state.get('live')==='1';
   render();
  }
- window.addEventListener('hashchange',route);
+ // The walkthrough operates on the same samples and commands as normal browsing.
+ let step=0,previous=null;
+ function endTour(restore=false){
+  if(!previous)return;
+  if(restore){
+   ({category,phone,live,comparing,pending,routeError,page,signature}=previous);
+   query.value=previous.term;
+  }
+  by('walk').hidden=true;
+  previous=null;step=0;
+  if(restore){render();by('tour').focus()}
+ }
+ function advance(){
+  step++;
+  if(step===1){
+   previous={category,phone,live,comparing,pending,routeError,page,signature,term:query.value};
+   by('walk').hidden=false;
+   by('step').textContent='1/3  用名称或编号找样式，试试搜索「弹窗」。';
+   by('advance').textContent='搜索弹窗';
+   by('advance').focus();
+  }else if(step===2){
+   pending=[];query.value='弹窗';query.oninput();
+   by('step').textContent='2/3  点击实图可直接试用。看看 M04 的手机效果。';
+   by('advance').textContent='试用 M04';
+  }else if(step===3){
+   query.value='M04';phone=true;live=true;render();
+   by('step').textContent='3/3  试用后复制指令给 AI。';
+   by('advance').textContent='引用指令';
+  }else{
+   endTour();by('tour').focus();show(variants[0]);
+  }
+ }
+ by('tour').onclick=()=>previous?endTour(true):advance();
+ by('advance').onclick=advance;
+ by('skip').onclick=()=>endTour(true);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&previous&&!document.querySelector('dialog[open]'))endTour(true);
+ });
+ document.addEventListener('click',e=>{
+  if(previous&&!e.target.closest('#walk,#tour'))endTour();
+ },true);
+ query.addEventListener('input',()=>endTour());
+ menu.addEventListener('change',()=>endTour());
+ window.addEventListener('hashchange',()=>{endTour();route()});
  route();
 })();

@@ -29,21 +29,44 @@ textarea{margin-top:10px;line-height:1.65}
  article iframe{height:56dvh}
  main.wrap{margin-top:12px}
 }
+main.wrap{margin:0 auto;min-height:0}
+.caseBar{flex-wrap:nowrap;gap:4px;margin:8px 0}
+nav{flex:1;margin:0}
+h1{margin:0;font-size:21px}
+#test{margin:6px 0 10px;padding-block:0}
+#pair{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+article{padding:10px;gap:4px;min-height:0}
+article iframe{flex:1;min-height:0}
+.promptBox{margin:auto;padding:18px}
+#copyCase{margin-top:10px}
+@media(max-width:800px){
+ .switcher{margin:0 0 6px}
+ #test,article p{font-size:12px}
+ h1,article h2{font-size:16px}
+ .caseBar button,.switcher button{font-size:12px;min-height:38px;padding:2px}
+ #openCase{padding-inline:6px}
+}
+@media(max-height:480px){
+ #test,h1,article p{display:none}
+ .caseBar{margin:3px 0}
+ article h2{font-size:14px}
+}
 </style></head>
 <body>
 <header><div class="wrap row"><div class="brand"><img width="32" src="../assets/lgl.svg" alt="LGL">设计案例</div>
-<a href="pages.html">Design Studio</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noreferrer">GitHub ↗</a><button id="installSkill" class="primary">安装 Skill</button></div></header>
+<a href="index.html">组件图鉴</a><a href="pages.html">开始设计</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noreferrer">GitHub ↗</a><button id="installSkill" class="primary">安装 Skill</button></div></header>
 <main class="wrap">
-<nav aria-label="选择设计案例"></nav>
-<h1 id="title"></h1><p id="briefText"></p><p id="test"></p>
+<div class="row caseBar"><nav aria-label="选择设计案例"></nav><button id="openCase" class="primary" aria-haspopup="dialog">引用改法</button></div>
+<h1 id="title"></h1><p id="test"></p>
 <div class="switcher" aria-label="选择版本"><button>修改前</button><button>修改后</button></div>
 <div id="pair"></div>
-<section class="promptBox" aria-label="复用案例">
-<div class="row"><h2>把这个改法用到项目里</h2><button id="copyCase" class="primary">复制修改指令</button></div>
+</main><dialog class="promptBox" aria-label="复用案例">
+<div class="row"><h2>把这个改法用到项目里</h2><button id="closeCase">关闭</button></div>
+<p id="briefText"></p>
 <div class="formatRow"><label for="promptFormat">提示词格式</label>
 <select id="promptFormat"><option value="plain">通用 AI</option><option value="dollar">Skill · $</option><option value="slash">Skill · /</option></select></div>
 <p id="formatHint"></p>
 <textarea id="instruction" rows="5" readonly aria-label="完整修改指令"></textarea><div id="status" role="status"></div>
 <p>根据常见业务需求制作，使用模拟数据。两版可分别操作，进入工作室后会从初始数据开始。</p>
-</section></main>
+<button id="copyCase" class="primary">复制修改指令</button></dialog>
 <script src="setup.js"></script><script src="prompt-format.js"></script><script src="page-kit.js"></script><script src="page-templates.js"></script><script src="cases.js"></script></body></html>

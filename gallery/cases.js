@@ -70,6 +70,9 @@
   command='$frontend-design-spec edit '+item.edit+' 复用项目已有样式变量，其他文案、数据和交互不变。\n验收要求　'+item.test.replace('试一试　','')+' 检查 390px 和 1280px，说明实际验证结果及未验证项。';
   updateInstruction();
  }
+ const promptBox=document.querySelector('.promptBox');
+ $('openCase').onclick=()=>promptBox.showModal();
+ $('closeCase').onclick=()=>promptBox.close();
  $('copyCase').onclick=async()=>{
   const field=$('instruction');
   try{await navigator.clipboard.writeText(field.value);$('status').textContent='已复制修改指令'}

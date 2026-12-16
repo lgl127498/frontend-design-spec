@@ -8,37 +8,45 @@
 </head><body>
 <header><div class="wrap top">
 <div class="identity"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38">组件图鉴</div>
-<a class="combo" href="workspace.html" target="_blank" rel="noopener">组合样页 ↗</a>
-<a class="legacy" href="../assets/style-library.html#style">工作台风格与行高 ↗</a>
+<a href="cases.html" class="caseNav">设计案例</a>
+<a class="repo" href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener">GitHub ↗</a>
 <button id="installSkill" aria-haspopup="dialog" aria-controls="setup">安装 Skill</button>
-<button id="basket" class="primary">已选组合 <span id="count">0</span></button>
+<button id="basket">已选 <span id="count">0</span></button>
+<a class="pageStudio primary" href="pages.html">开始设计 →</a>
 </div></header>
 <main class="wrap">
 <aside>
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="名称、编号或问题" aria-label="搜索所有组件"></label>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="搜弹窗、侧边栏、M04…" aria-label="搜索所有组件"></label>
 <div class="caption" id="total"></div>
 <select id="familyMenu" aria-label="按分类浏览"></select><nav id="families" aria-label="组件分类"></nav>
-<div class="note"><b>也可以描述困扰</b><button id="example">左边菜单太占地方 ↗</button><p>每类可选一款。组合后复制指令，交给 Skill 新建或修改页面。</p></div>
+<div class="note"><b>也可以描述困扰</b><button id="example">左边菜单太占地方 ↗</button><p>每类可选一款。组合后复制指令，交给 AI 新建或修改页面。</p></div>
 </aside>
 <section>
 <div class="heading"><div><h1 id="title"></h1><p><span id="summary" role="status"></span> <a target="_blank" rel="noopener" id="comparison" hidden>对比图 ↗</a></p></div>
 <div class="switch" aria-label="截图尺寸"><button id="desktop" aria-pressed="true">桌面</button><button id="mobile" aria-pressed="false">手机</button></div></div>
 <div id="tools">
-<a class="pageStudio" href="pages.html">需求推荐 ↗</a>
-<div class="switch"><button id="still" aria-pressed="true">实图</button><button id="live" aria-pressed="false">交互试用</button></div>
-<a href="../demo/PREVIEW.html" target="_blank" rel="noopener" style="margin-left:auto;font-size:14px">完整报名示例 ↗</a><button id="share">复制链接</button>
+<button id="tour">新手引导</button>
+<div id="pager" role="group" aria-label="样式翻页">
+<button id="prev" aria-label="上一页">‹</button><span id="position" role="status"></span><button id="next" aria-label="下一页">›</button>
 </div>
+<div class="switch"><button id="still" aria-pressed="true">实图</button><button id="live" aria-pressed="false">交互试用</button></div>
+<button id="share">复制链接</button>
+</div>
+<div id="walk" hidden><span id="step" role="status"></span><button id="advance"></button><button id="skip">退出</button></div>
 <div id="tray" hidden><div id="tags"></div><button id="clearCompare">清空</button><button class="primary" id="compare">开始对比</button></div>
 <p id="actionStatus" role="status"></p><input hidden readonly id="manual" aria-label="手动复制">
+<div id="results" role="region" aria-label="组件示例">
 <div id="interactive" hidden></div>
 <div class="cards" id="grid"></div>
+<div id="more"><a href="../demo/PREVIEW.html" target="_blank" rel="noopener" class="small-link">完整报名示例 ↗</a><a href="cases.html" class="small-link cases">设计案例</a>
 <a class="small-link mobileCombo" href="workspace.html" target="_blank" rel="noopener">组合样页 ↗</a>
 <a class="small-link" href="../assets/style-library.html#style">查看工作台风格与行高 ↗</a>
+</div></div>
 </section>
 </main>
 <template id="card">
 <article>
-<div class="shot"><img alt=""></div>
+<button class="shot"><img alt=""></button>
 <div class="info">
 <div class="line"><h2></h2><button class="pick" aria-pressed="false">＋ 选用</button></div>
 <code></code><p class="scene"></p>

@@ -11,34 +11,37 @@
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="">Design Studio</div><a href="cases.html">设计案例</a><a id="gallery" href="index.html">组件图鉴 ↗</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
+<header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="">Design Studio</div><a id="gallery" href="index.html">组件图鉴</a><a href="cases.html">设计案例</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
 <main class="wrap">
-<div class="intro row"><div><h1>选一版，再改细节</h1><p>用内置样例试设计。切换模板会重置演示进度。</p></div>
+<div class="intro row"><h1>方案设计</h1>
+<div id="viewNav" role="group" aria-label="工作区"><button aria-controls="settings">设置</button><button aria-controls="canvas">预览</button></div>
 <div class="row actions"><button id="share">复制链接</button><button id="art" aria-haspopup="dialog">分享图片</button><button id="export">导出 HTML</button><button id="bundle">三文件 ZIP</button><button id="use" class="primary">引用方案 ↗</button></div></div>
-<section class="advisor" aria-label="需求推荐">
+<div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
+<div class="layout" id="workspace">
+<aside id="settings" aria-label="方案设置">
+<div class="panelNav" id="panelNav" role="group" aria-label="设置分区">
+<button aria-controls="idea">需求</button><button aria-controls="stylePanel">样式</button><button aria-controls="tune">微调</button><button aria-controls="deliver">交付</button>
+</div>
+<div id="panels">
+<div id="idea" class="pane"><section class="advisor" aria-label="需求推荐">
 <form id="suggest" autocomplete="off">
 <label for="brief">你想设计什么？</label>
 <div class="entry"><textarea id="brief" rows="1" maxlength="600" spellcheck="false" placeholder="例如，手机上预约瑜伽课，想要温暖、轻盈的风格" aria-describedby="privacy"></textarea><button type="submit" class="primary" id="recommend">推荐方案</button></div>
-<div class="presets"><span>试一试</span><button type="button" data-brief="运营团队用电脑看销售额趋势与排名，蓝色，数字对齐">销售分析</button><button type="button" data-brief="手机上预约瑜伽课，选日期和时段，暖色卡片">课程预约</button><button type="button" data-brief="在手机上展示摄影作品集，黑白极简，衬线标题">摄影作品集</button><button type="button" data-brief="手机预约羽毛球场，先选场地再选两个连续时段，显示总价">订球场</button><button type="button" data-brief="运营团队查看各门店近30天的退款率排名">退款率</button><button type="button" data-brief="手机跑鞋商品详情，选鞋码和颜色，缺码时可订阅到货通知">选跑鞋</button><button type="button" data-brief="图书馆自助借还书，扫码后展示借阅期限和续借按钮">借还书</button><span id="privacy">仅在本页匹配，分享不含需求原文</span></div>
-</form>
 <p id="issue" role="alert"></p>
+<div class="presets"><span>试一试</span><button type="button" data-brief="运营团队用电脑看销售额趋势与排名，蓝色，数字对齐">销售分析</button><button type="button" data-brief="手机上预约瑜伽课，选日期和时段，暖色卡片">课程预约</button><button type="button" data-brief="在手机上展示摄影作品集，黑白极简，衬线标题">摄影作品集</button><button type="button" data-brief="手机预约羽毛球场，先选场地再选两个连续时段，显示总价">订球场</button><button type="button" data-brief="运营团队查看各门店近30天的退款率排名">退款率</button><button type="button" data-brief="手机跑鞋商品详情，选鞋码和颜色，缺码时可订阅到货通知">选跑鞋</button><button type="button" data-brief="图书馆自助借还书，扫码后展示借阅期限和续借按钮">借还书</button><span id="privacy">仅在本页匹配，分享不含需求原文</span></div>
+<p id="draft" role="status"></p></form>
 <div id="advice" hidden>
 <div class="row"><strong id="scenario" role="status"></strong><button id="dismiss" type="button">清除推荐</button></div>
 <p id="intent"></p><p id="structure"></p>
 <div id="parts"></div>
-<div class="why-row"><a id="jump" href="#preview">查看预览 ↓</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
+<div class="why-row"><a id="jump" href="#preview">查看预览 →</a><details id="why"><summary>查看选择理由与验收建议</summary><div id="rationale"></div><p id="guard"></p></details></div>
 </div>
 </section>
-<div id="message" role="status"></div><input id="manual" readonly aria-label="手动复制链接" hidden>
-<div class="layout">
-<aside aria-label="方案设置">
-<button id="reset">恢复推荐</button><div id="controls"></div>
+<p id="sampleNote" hidden></p></div>
+<div id="stylePanel" class="pane"><button id="reset">恢复推荐</button><div id="controls"></div>
 <div class="details"><strong id="name"></strong><p id="note"></p><p id="cost"></p></div>
-</aside>
-<section class="canvas" aria-label="模板预览">
-<div class="bar row"><span id="recipe"></span><div class="row"><button id="compareDesigns">对比方案</button><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
-<p id="sampleNote" hidden></p>
-<label id="pathPicker" class="variation" hidden>预约流程<select id="pathMode"><option value="single">单页</option><option value="steps">三页 · 选择、核对、回执</option></select></label>
+</div>
+<div id="tune" class="pane"><label id="pathPicker" class="variation" hidden>预约流程<select id="pathMode"><option value="single">单页</option><option value="steps">三页 · 选择、核对、回执</option></select></label>
 <label class="variation">组件样式<select id="variant"></select></label>
 <details class="drawer" id="localEditor"><summary>只改一个区域</summary>
 <div class="fields" id="localFields"></div>
@@ -65,10 +68,8 @@
 <div class="fields"><label>品牌名<input id="brandText" maxlength="32" placeholder="沿用场景品牌"></label><label>主标题<input id="headlineText" maxlength="60" placeholder="沿用默认标题"></label>
 <label class="span">补充说明<textarea rows="2" id="introText" maxlength="160" placeholder="写一句介绍或操作提示"></textarea></label></div>
 <div class="row"><p>导出和指令包含文案，分享链接不含文案。</p><button id="clearCopy">恢复文案</button></div></details>
-<div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
-</section>
 </div>
-<details class="drawer project" id="audit"><summary>交付前检查 <span role="status" id="auditState">尚未运行</span></summary>
+<div id="deliver" class="pane"><details class="drawer project" id="audit"><summary>交付前检查 <span role="status" id="auditState">尚未运行</span></summary>
 <p>用两份独立演示检查布局、按钮和关键操作，不影响当前预览。修改设计后请重新检查。</p>
 <button id="runAudit">运行检查</button>
 <ul id="auditReport"></ul>
@@ -82,11 +83,19 @@
 <div class="row"><button id="saveProject">下载方案 JSON</button><button id="openProject">导入方案</button><button id="undoProject" disabled>撤销导入</button></div>
 <input type="file" hidden id="projectFile" accept=".json,application/json">
 </details>
+</div>
+</div>
+</aside>
+<section class="canvas" id="canvas" aria-label="模板预览">
+<div class="bar row"><span id="recipe"></span><div class="row"><button id="compareDesigns">对比方案</button><button id="wide" aria-pressed="true">自适应</button><button id="phone" aria-pressed="false">手机</button></div></div>
+<div id="stage"><iframe id="preview" title="页面方案交互预览" sandbox="allow-scripts"></iframe></div>
+</section>
+</div>
 </main>
 <dialog id="compareDialog" aria-labelledby="compareTitle">
-<div class="row"><h2 id="compareTitle" tabindex="-1" autofocus>比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="closeCompare">去编辑</button></div></div>
+<div class="row"><h2 id="compareTitle" tabindex="-1" autofocus>比较设计方案</h2><div class="row compareTools"><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button data-install>安装 Skill</button><button id="shareCompare">复制对比链接</button><button id="closeCompare" class="primary">开始设计</button></div></div>
 <p id="compareNote"></p>
-<div class="row shareRow"><a class="caseLink" href="cases.html">修改案例 →</a><button id="shareCompare">复制对比链接</button></div>
+
 <p id="compareStatus" role="status"></p><input hidden id="compareManual" readonly aria-label="手动复制对比链接">
 <div id="boardTabs" aria-label="切换设计方案"></div>
 <div id="boards"></div></dialog>
