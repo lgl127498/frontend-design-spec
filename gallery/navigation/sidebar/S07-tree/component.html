@@ -31,9 +31,9 @@ body{display:flex;padding:0;align-items:stretch;justify-content:start}
 aside{flex:none;position:relative;z-index:2;display:flex}
 nav{color:var(--sidebar-text);background:var(--sidebar-bg);width:var(--side-width);padding:14px 10px;border-right:1px solid var(--line)}
 nav button,.brand{display:flex;gap:12px;align-items:center;justify-content:start;width:100%;padding:0 12px;border-radius:9px;min-height:var(--side-row);margin-bottom:5px;text-align:left;position:relative;font-weight:500}
-.brand{color:var(--ink);font-size:17px;min-height:46px;font-weight:700;margin-bottom:16px}
+.brand{color:var(--ink);font-size:14px;letter-spacing:-.03em;gap:8px;padding-inline:6px;white-space:nowrap;min-height:46px;font-weight:700;margin-bottom:16px}
 .brand .lgl,.drawer-brand .lgl{width:32px;height:32px}
-.drawer-brand{display:flex;align-items:center;gap:10px}
+.drawer-brand{font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:10px}
 [data-code=S08] .lgl{outline:1px solid #ffffff45;border-radius:8px}
 nav button:hover,nav [aria-current],nav [aria-pressed=true]{color:var(--selected);background:var(--active)}
 nav [aria-current]{font-weight:650}
@@ -71,7 +71,7 @@ main small{display:block;margin-bottom:4px}
 <defs><linearGradient id="lgl-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
 <rect width="100" height="100" rx="25" fill="url(#lgl-gradient)"/>
 <path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
-</svg><span>视觉工作室</span></div><button class="group" aria-expanded="true" aria-controls="root">设计团队<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="root"><button class="group" aria-expanded="true" aria-controls="work">春季企划<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="work"><button data-page aria-label="项目总览" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>项目总览</span></button>
+</svg><span>Tomorrow Wksp</span></div><button class="group" aria-expanded="true" aria-controls="root">设计团队<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="root"><button class="group" aria-expanded="true" aria-controls="work">春季企划<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="work"><button data-page aria-label="项目总览" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span>项目总览</span></button>
 <button data-page aria-label="任务清单" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h5"/></svg><span>任务清单</span></button>
 <button data-page aria-label="进度分析" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M8 16v-4 M13 16V6 M18 16V9"/></svg><span>进度分析</span></button></div><button data-page aria-label="共享文件" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M3 10h18"/></svg><span>共享文件</span></button>
 <button data-page aria-label="团队成员" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2c0-6 16-6 16 0v2"/></svg><span>团队成员</span></button></div></nav></aside>
@@ -82,7 +82,7 @@ main small{display:block;margin-bottom:4px}
 <defs><linearGradient id="lgl-drawer-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
 <rect width="100" height="100" rx="25" fill="url(#lgl-drawer-gradient)"/>
 <path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
-</svg>视觉工作室</b><button class="close" aria-label="关闭菜单"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog>
+</svg>Tomorrow Wksp</b><button class="close" aria-label="关闭菜单"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div></dialog>
 <script>
 (function wireSidebar(){
  const nav=document.querySelector('nav'), drawer=document.querySelector('dialog');

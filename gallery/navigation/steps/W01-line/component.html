@@ -66,7 +66,7 @@ summary{cursor:pointer;color:var(--brand);padding:8px 0}
 <body data-ui="NAV-STEPS-001">
 <main class="box stack" data-variant="1"><h1>创建工作区</h1>
  <div class="flow"><nav aria-label="创建进度"><button data-step="0"><b>1</b>基本信息</button><button data-step="1"><b>2</b>邀请成员</button><button data-step="2"><b>3</b>确认创建</button></nav>
- <section class="soft stack"><h2 id="title" aria-live="polite"></h2><p id="info"></p></section></div>
+ <section class="soft stack"><h2 id="title" aria-live="polite"></h2><p id="info" data-studio="Tomorrow Wksp"></p></section></div>
  <footer class="row spread"><button id="prev" class="btn">上一步</button><button id="next" class="btn primary">下一步</button></footer></main>
 <script>
 (function(){
@@ -75,7 +75,7 @@ summary{cursor:pointer;color:var(--brand);padding:8px 0}
  function show(i){
   pos=i;
   $('title').textContent=['基本信息','邀请成员','确认创建','工作区已创建'][i];
-  $('info').textContent=['名称　视觉工作室','已选择设计组的 3 名成员','视觉工作室 · 3 名成员','现在可以开始协作了'][i];
+  $('info').textContent=['名称　'+$('info').dataset.studio,'已选择设计组的 3 名成员',$('info').dataset.studio+' · 3 名成员','现在可以开始协作了'][i];
   $('next').textContent=['下一步','下一步','确认创建','重新演示'][i];
   $('prev').disabled=!i||i===3;
   document.querySelectorAll('[data-step]').forEach((b,j)=>{
