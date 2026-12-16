@@ -9,8 +9,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/lgl.svg">
 <link rel="stylesheet" href="pages.css">
-</head>
-<body>
+<style>
+body.loading :is(main,header button){visibility:hidden}
+#boot{position:fixed;inset:42% 0 auto;text-align:center;padding:12px;color:#494672;font-size:15px}
+</style></head>
+<body class="loading">
+<div id="boot" role="status">正在加载设计工具… <noscript>请启用 JavaScript 后刷新页面。</noscript></div>
 <header><div class="wrap row"><div class="brand"><img src="../assets/lgl.svg" width="34" height="34" alt="">Design Studio</div><a id="gallery" href="index.html">组件图鉴</a><a href="cases.html">设计案例</a><a href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="primary" id="installSkill" aria-haspopup="dialog">安装 Skill</button></div></header>
 <main class="wrap">
 <div class="intro row"><h1>方案设计</h1>
@@ -116,4 +120,12 @@
 <textarea id="prompt" readonly aria-label="方案提示词" rows="10"></textarea>
 <div class="row"><span id="status" role="status"></span><button class="primary" id="copy">复制指令</button></div></dialog>
 <script src="page-kit.js"></script><script src="page-templates.js"></script><script src="catalog.js"></script><script src="recommend.js"></script><script src="handoff.js"></script><script src="audit.js"></script><script src="reference.js"></script><script src="engineering.js"></script><script src="setup.js"></script><script src="prompt-format.js"></script><script src="artwork.js"></script><script src="pages.js"></script>
+<script>
+if(document.getElementById('compareDesigns').onclick){
+ document.body.classList.remove('loading');
+ document.getElementById('boot').remove();
+}else{
+ document.getElementById('boot').innerHTML='加载失败，请检查网络后 <a href="">重新加载</a>';
+}
+</script>
 </body></html>

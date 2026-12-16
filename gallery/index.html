@@ -5,7 +5,11 @@
 <link rel="icon" type="image/svg+xml" href="../assets/lgl.svg">
 <title>组件图鉴 · Design Studio</title>
 <link rel="stylesheet" href="library.css"><link rel="stylesheet" href="compare.css">
-</head><body>
+<style>
+body.loading :is(main,header button){visibility:hidden}
+#boot{position:fixed;inset:42% 0 auto;text-align:center;padding:12px;color:#494672;font-size:15px}
+</style></head><body class="loading">
+<div id="boot" role="status">正在加载组件图鉴… <noscript>请启用 JavaScript 后刷新页面。</noscript></div>
 <header><div class="wrap top">
 <div class="identity"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38">组件图鉴</div>
 <a href="cases.html" class="caseNav">设计案例</a>
@@ -67,4 +71,12 @@
 <p id="notice" role="status"></p><div class="line"><button id="clear">清空组合</button><button class="primary" id="copy">复制指令</button></div>
 </dialog>
 <script src="catalog.js"></script><script src="search.js"></script><script src="compare.js"></script><script src="setup.js"></script><script src="prompt-format.js"></script><script src="library.js"></script>
+<script>
+if(document.getElementById('tour').onclick){
+ document.body.classList.remove('loading');
+ document.getElementById('boot').remove();
+}else{
+ document.getElementById('boot').innerHTML='加载失败，请检查网络后 <a href="">重新加载</a>';
+}
+</script>
 </body></html>
