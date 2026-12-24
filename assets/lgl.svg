@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100" role="img" aria-label="LGL">
-<defs><linearGradient id="lgl-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
-<rect width="100" height="100" rx="25" fill="url(#lgl-gradient)"/>
-<path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
-</svg>
+<rect width="100" height="100" rx="22" fill="#000000"/><defs>
+ <linearGradient id="lgl-gradient" gradientUnits="userSpaceOnUse" x1="59" y1="6" x2="77" y2="91">
+ <stop offset="0" stop-color="#7C8593"/><stop offset="0.09" stop-color="#D5DBE4"/><stop offset="0.17" stop-color="#FAFCFF"/><stop offset="0.23" stop-color="#ABB5C4"/><stop offset="0.305" stop-color="#757F8E"/><stop offset="0.38" stop-color="#AAB3BF"/><stop offset="0.47" stop-color="#E6EBF1"/><stop offset="0.494" stop-color="#FFFFFF"/><stop offset="0.56" stop-color="#B4BECC"/><stop offset="0.62" stop-color="#778292"/><stop offset="0.68" stop-color="#A2AABA"/><stop offset="0.77" stop-color="#F4F8FF"/><stop offset="0.835" stop-color="#AFB9C7"/><stop offset="0.91" stop-color="#717C8E"/><stop offset="1" stop-color="#DCE2EB"/>
+ </linearGradient>
+ </defs>
+<g transform="translate(8 8) scale(.84)" fill="none" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#fff" d="M5 65C27 48 40 11 30 11C17 11 2 96 35 57"/><path fill="#fff" fill-rule="evenodd" d="M57 26.8C64 27.9 62.23 35.41 58.55 43.44C56.22 48.53 52.72 54 48.94 58.04C43.55 63.82 37.93 66.34 33.99 63.6C25.58 57.77 44.9 24.9 57 26.8ZM55.42 33.54C50.54 34.5 39.1 51.94 38.18 57.43C43.94 55.35 55.02 38.3 55.42 33.54Z"/>
+<path fill="url(#lgl-gradient)" stroke="url(#lgl-gradient)" stroke-width=".10" d="M48.94 58.04C52.72 54 56.22 48.53 58.55 43.44C55.93 52.45 52.1 64.29 47.52 74.59C41.6 85.6 30.97 100.49 20.88 91.33L25.12 86.67C30.14 91.24 38.57 77.89 41.97 71.59C44.58 66.8 46.52 62.83 48.94 58.04Z"/><path stroke="url(#lgl-gradient)" d="M23 89C14 80 47 75 69 50C84 32 94 8 84 12C71 17 53 94 95 49"/>
+</g></svg>
