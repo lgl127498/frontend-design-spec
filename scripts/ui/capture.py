@@ -276,7 +276,7 @@ with sync_playwright() as pw:
                 assert not errors,errors
             print(v['code'], 'OK',flush=True)
         # The sheet contains real PNGs from the standalone examples, at a common scale.
-        page.goto((root/'library.html').as_uri())
+        page.goto((root/'CATALOG.md').as_uri())  # Static file origin without gallery event listeners.
         page.set_viewport_size(dict(width=1160,height=700))
         page.set_content("""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>
         *{box-sizing:border-box}body{margin:0;background:#f7f8fe;font:16px/1.45 -apple-system,"PingFang SC",sans-serif;color:#151b36}

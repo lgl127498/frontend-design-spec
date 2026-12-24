@@ -1,8 +1,8 @@
-# Frontend Design Spec
+# <img src="skills/frontend-design-spec/assets/lgl.png" width="34" height="34" alt="LGL" align="absmiddle"> Frontend Design Spec
 
 **36 款可以亲手试的 UI 动效，每款都带可复制的 AI 提示词。** 试试拖拽排序、长按蓄力和昼夜切换，找到想要的手感，再让常用的 AI 把它用在你的项目里。
 
-[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip) · [English](README.en.md)
+[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip) · [English](README.en.md)
 
 [![六类真实交互动效演示，点击进入动效库](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
 
@@ -88,7 +88,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[下载 v0.29.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
+[下载 v0.29.1](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
 
 ```text
 $frontend-design-spec full 为瑜伽馆设计手机预约页，先选日期和时段，满员时可以候补。
@@ -110,14 +110,14 @@ $frontend-design-spec recommend 运营团队每天查看销售额排名，桌面
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.29.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.29.1 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.29.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.29.1 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 

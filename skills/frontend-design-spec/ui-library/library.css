@@ -102,7 +102,7 @@ textarea{resize:vertical;background:var(--paper);margin:12px 0 6px;font-size:14p
 #setup button{min-height:44px}
 @media(max-width:800px){.legacy{display:none}.small-link:not(.mobileCombo){display:inline-flex}}
 @media(max-width:680px){.combo{display:none}.mobileCombo{margin-right:14px}#installSkill{margin-left:auto;font-size:14px;padding:4px 9px}#setup .line button{padding-inline:8px;font-size:14px}#setupClose{flex:none}#setup h2{font-size:16px}}
-@media(max-width:360px){#installSkill{font-size:13px;padding-inline:6px}.top .identity img{display:none}#setup .switch button{padding-inline:9px}}
+@media(max-width:360px){#installSkill{font-size:13px;padding-inline:6px}#setup .switch button{padding-inline:9px}}
 
 #tools .switch{order:-1}
 .pageStudio{margin-right:auto;padding:0 6px;font-size:14px}
@@ -263,5 +263,6 @@ main>section{display:flex;flex-direction:column;min-width:0;min-height:0}
 
 .top .fxNav{gap:0;white-space:nowrap}
 #fxResult{padding:8px 16px;border-radius:10px;margin-bottom:10px;background:var(--active)}
-@media(max-width:680px){.fxNav span{display:none}.top .identity img{display:none}.top .fxNav{padding-inline:3px}}
-@media(max-width:390px){.top #basket,.top #installSkill,.top .pageStudio{padding-inline:4px}.top .identity{font-size:14px}.top{gap:2px}}
+@media(max-width:680px){.fxNav span{display:none}.top .fxNav{padding-inline:3px}}
+@media(max-width:379px){.top .identity span{display:none}}
+@media(max-width:410px){.top #basket,.top #installSkill,.top .pageStudio{padding-inline:4px}.top .identity{font-size:14px}.top{gap:2px}}

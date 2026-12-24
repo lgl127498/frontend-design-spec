@@ -41,7 +41,7 @@ export async function buildSite(folder,config){
  const demoLink='<a href="../demo/PREVIEW.html" target="_blank" rel="noopener" class="small-link">完整报名示例 ↗</a>';
  await writeFile(join(folder,'gallery/index.html'),instrument(gallery.replace('<img src="../assets/lgl.svg" alt="LGL" width="38" height="38">','<a href="../index.html" aria-label="返回首页" style="display:flex;padding:0"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38"></a>').replace('<div id="more">','<div id="more">'+demoLink+'<a class="small-link" href="../stats.html">统计与隐私</a>')));
  const stats=await readFile(new URL('stats.html',import.meta.url),'utf8');
- await writeFile(join(folder,'stats.html'),stats.replace('data-account=""','data-account="'+account+'"'));
+ await writeFile(join(folder,'stats.html'),stats.replace('</head>', '<link rel="icon" href="assets/lgl.svg"></head>').replace('data-account=""','data-account="'+account+'"'));
  await mkdir(join(folder,'demo'),{recursive:true});
  await copyFile(new URL('../../examples/04-live-set/PREVIEW.html',import.meta.url),join(folder,'demo/PREVIEW.html'));
  await copyFile(new URL('../../docs/media/motion-cover.png',import.meta.url),join(folder,'images/cover.png'));

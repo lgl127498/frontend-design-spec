@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="design-version" content="0.2.0">
 <title>交互动效 · 组件图鉴</title>
+<!-- favicon -->
 <style>/* motion.css */</style>
 </head>
 <body>
-<header><div class="bar"><a href="library.html" aria-label="返回组件图鉴"><svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100" role="img" aria-label="LGL">
-<defs><linearGradient id="lgl-gradient" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#3674ff"/><stop offset="0.55" stop-color="#5448f5"/><stop offset="1" stop-color="#823af3"/></linearGradient></defs>
-<rect width="100" height="100" rx="25" fill="url(#lgl-gradient)"/>
-<path fill="#fff" d="M81 36H66Q62 29 51 29Q32 29 32 48V68H68V59H43V38H56V47H81V81H19V48Q19 16 51 16Q75 16 81 36Z"/>
-</svg> 组件图鉴</a><span class="crumb"> /　交互动效</span><button id="search" aria-haspopup="dialog">搜索动效</button></div></header>
+<header><div class="bar"><a href="library.html" aria-label="返回组件图鉴"><!-- brand --> 组件图鉴</a><span class="crumb"> /　交互动效</span><button id="search" aria-haspopup="dialog">搜索动效</button></div></header>
 <div id="groups" role="group" aria-label="动效分类"></div>
 <main>
 <aside><div class="row"><h1 id="group"></h1><small id="amount"></small></div><nav aria-label="选择动效"></nav></aside>

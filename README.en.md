@@ -1,8 +1,8 @@
-# Frontend Design Spec
+# <img src="skills/frontend-design-spec/assets/lgl.png" width="34" height="34" alt="LGL" align="absmiddle"> Frontend Design Spec
 
 **Try 36 interactive UI motion demos and copy a prompt for your AI assistant.** Drag a list item, release a hold button early or tap a landscape to reveal the night sky. No account or installation required.
 
-[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip) · [简体中文](README.md)
+[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip) · [简体中文](README.md)
 
 [![Six interactive motion examples](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
 
@@ -86,7 +86,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.

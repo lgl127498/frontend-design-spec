@@ -42,7 +42,7 @@ with sync_playwright() as pw:
             split=(count+1)//2 if count>4 else count
             for n,start in enumerate(range(0,count,split),1):
                 entries=cards[start:start+split]
-                p.goto((root/'library.html').as_uri())
+                p.goto((root/'CATALOG.md').as_uri())  # Static file origin without gallery event listeners.
                 p.set_content(template)
                 title=g['name']+' · '+('手机' if device=='mobile' else '桌面')
                 info=str(len(rows))+' 款'+('　·　'+str(n)+' / 2' if count>4 else '')

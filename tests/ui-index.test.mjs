@@ -94,6 +94,9 @@ test('LGL host icons, standalone favicons and sample branding stay in sync',asyn
   const png=await read('../assets/lgl.png');
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[400,400]);
   const encoded=Buffer.from(svg).toString('base64');
+  const motion=await read('motion.html','utf8');
+  assert.ok(motion.includes(svg));
+  assert.ok(motion.includes('data:image/svg+xml;base64,'+encoded));
   for(const file of [...items.map(v=>v.source),'workspace.html']){
     const html=await read(file,'utf8');
     assert.ok(html.includes('data:image/svg+xml;base64,'+encoded),file);
