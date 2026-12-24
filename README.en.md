@@ -2,7 +2,7 @@
 
 **Browse 100 UI examples in 24 categories. Try a component and copy its prompt into your AI assistant.**
 
-[Browse components](https://tomorrow-wksp.github.io/) · [Open Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
+[Browse components](https://tomorrow-wksp.github.io/?utm_source=github) · [Open Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
 
 Search for M04, click its image to try it, then choose **引用指令** to copy the prompt. For a walkthrough, click **新手引导**. You can also [compare three booking pages](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design).
 
@@ -75,6 +75,8 @@ $frontend-design-spec recommend A weekly sales dashboard with comparable ranking
 Use `full` for all three files, `spec` for just the specification, `preview` for a prototype or `quick` for a small component. Ask about a component by name to browse visual examples.
 
 ## Data and scope
+
+Likes and bookmarks stay in the current browser. [Statistics and privacy](https://tomorrow-wksp.github.io/stats.html) shows daily public GitHub totals and a browser opt-out. The offline Skill sends no analytics. See [measurement details](docs/analytics.md).
 
 Use **复制对比链接** to share the same preset choices. **分享图片** renders a 3∶4 design card or a full-page PNG at 2× resolution. Images use the initial demo state, keep local styles and omit custom copy by default. Tested in desktop Chromium.
 

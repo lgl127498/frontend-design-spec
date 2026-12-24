@@ -75,7 +75,7 @@
  $('closeCase').onclick=()=>promptBox.close();
  $('copyCase').onclick=async()=>{
   const field=$('instruction');
-  try{await navigator.clipboard.writeText(field.value);$('status').textContent='已复制修改指令'}
+  try{await navigator.clipboard.writeText(field.value);$('status').textContent='已复制修改指令';window.studioStats?.event('copy')}
   catch{field.focus();field.select();$('status').textContent='请手动复制已选内容。'}
  };
  window.addEventListener('hashchange',render);render();

@@ -2,7 +2,7 @@
 
 **从 24 类、100 款 UI 样式中找到合适的组件，试用后把提示词交给你常用的 AI。**
 
-[打开组件图鉴](https://tomorrow-wksp.github.io/) · [开始设计](https://tomorrow-wksp.github.io/gallery/pages.html) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [English](README.en.md)
+[打开组件图鉴](https://tomorrow-wksp.github.io/?utm_source=github) · [开始设计](https://tomorrow-wksp.github.io/gallery/pages.html) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [English](README.en.md)
 
 在图鉴里搜索「弹窗」或「M04」，点实图试用，选「引用指令」复制提示词。第一次来可以点「新手引导」。想看完整页面？[试用三版预约页](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)。
 
@@ -94,6 +94,8 @@ node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 </details>
 
 ## 数据与使用范围
+
+点爱心点赞，点书签收藏。在分类中打开「我的点赞」或「我的收藏」即可找回。记录保存在当前浏览器。[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 提供 GitHub 每日汇总和本机统计开关。[统计说明](docs/analytics.md) 列出渠道、计数规则与数据范围。
 
 打开「对比方案」可复制多版预设链接。点「分享图片」可在本机导出 3∶4 方案卡片或两倍整页 PNG。图片保留手动样式，默认使用内置文案和初始数据。[导出与分享范围](skills/frontend-design-spec/references/studio.md#分享效果)。
 

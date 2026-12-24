@@ -4,7 +4,10 @@ import {fileURLToPath} from 'node:url';
 import {base,catalog} from '../../skills/frontend-design-spec/scripts/find-ui.mjs';
 
 // Publish only the built-in gallery and the explicitly selected public demo.
-export async function buildSite(folder){
+export async function buildSite(folder,config){
+ const {account}=config??JSON.parse(await readFile(new URL('traffic-config.json',import.meta.url),'utf8'));
+ if(account&&!/^[a-z0-9][a-z0-9-]{0,60}$/.test(account))throw Error('Invalid analytics account');
+ const instrument=html=>html.replace('</head>', '<script data-account="'+account+'" src="traffic.js"></script></head>');
  const {items,groups}=await catalog();
  const sheets=JSON.parse(await readFile(new URL('sheets.json',base),'utf8'));
  async function copy(path,name){
@@ -14,7 +17,7 @@ export async function buildSite(folder){
   await mkdir(join(target,'..'),{recursive:true});
   await copyFile(src,target);
  }
- const paths=['cases.js','artwork.js','setup.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','workspace.html','search.js','catalog.js',
+ const paths=['cases.js','artwork.js','setup.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','search.js','catalog.js',
   ...items.flatMap(x=>[x.preview,x.mobilePreview,x.source]),...groups.map(g=>g.comparison),
   ...Object.values(sheets).flatMap(devices=>Object.values(devices).flat().map(s=>s.image))];
  for(const file of paths)await copy(file,'gallery/'+file);
@@ -25,13 +28,18 @@ export async function buildSite(folder){
  }
  await copy('../assets/lgl.svg','assets/lgl.svg');
  await copy('../LICENSE','LICENSE');
+ await copyFile(new URL('traffic.js',import.meta.url),join(folder,'gallery/traffic.js'));
+ const workspace=await readFile(new URL('workspace.html',base),'utf8');
+ await writeFile(join(folder,'gallery/workspace.html'),instrument(workspace));
  const gallery=await readFile(new URL('library.html',base),'utf8');
  const cases=await readFile(new URL('cases.html',base),'utf8');
- await writeFile(join(folder,'gallery/cases.html'),cases.replace('href="library.html"','href="index.html"'));
+ await writeFile(join(folder,'gallery/cases.html'),instrument(cases.replace('href="library.html"','href="index.html"')));
  const studio=await readFile(new URL('pages.html',base),'utf8');
- await writeFile(join(folder,'gallery/pages.html'),studio.replace('href="library.html"','href="index.html"'));
+ await writeFile(join(folder,'gallery/pages.html'),instrument(studio.replace('href="library.html"','href="index.html"')));
  const demoLink='<a href="../demo/PREVIEW.html" target="_blank" rel="noopener" class="small-link">完整报名示例 ↗</a>';
- await writeFile(join(folder,'gallery/index.html'),gallery.replace('<div id="more">','<div id="more">'+demoLink));
+ await writeFile(join(folder,'gallery/index.html'),instrument(gallery.replace('<div id="more">','<div id="more">'+demoLink+'<a class="small-link" href="../stats.html">统计与隐私</a>')));
+ const stats=await readFile(new URL('stats.html',import.meta.url),'utf8');
+ await writeFile(join(folder,'stats.html'),stats.replace('data-account=""','data-account="'+account+'"'));
  await mkdir(join(folder,'demo'),{recursive:true});
  await copyFile(new URL('../../examples/04-live-set/PREVIEW.html',import.meta.url),join(folder,'demo/PREVIEW.html'));
  await copyFile(new URL('../../docs/media/studio-zh.png',import.meta.url),join(folder,'images/cover.png'));

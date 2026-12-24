@@ -1,0 +1,31 @@
+# 查看项目和图鉴的使用情况
+
+[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 展示公开数据，也可在本机关闭统计。管理者可查看 [GitHub 仓库访问量](https://github.com/lgl127498/frontend-design-spec/graphs/traffic)。这与体验站的访问量分开计算。
+
+## GitHub 每日记录
+
+[定时任务](https://github.com/lgl127498/frontend-design-spec/actions/workflows/project-stats.yml) 计划于每日 UTC 16:17 运行，在 [metrics 分支](https://github.com/lgl127498/frontend-design-spec/blob/metrics/daily.json) 存储 UTC 日期、Star、Fork、Skill 安装包数量和下载总量。同一天重复采样更新该行。较上期为两次快照的差，可能为负数。没有记录的日期不补零。
+
+下载量取自公开发布的所有 `-skill.zip` 文件的 `download_count`。校验下载和重复下载会计入。Git 克隆、命令行安装和实际启用人数无法用此值推算。网站的下载入口点击与文件下载分开计算。
+
+## 体验站
+
+[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 显示是否已配置网站后台。启用时，登录本人管理的 GoatCounter，在 Pages 查看图鉴、设计页、案例和组合样页，在 Referrers / Campaigns 查看来源，在 Events 按总次数排序并用以下前缀筛选。多个站点共用后台，站点间的独立访问估算可能有误差。仅统计启用后的新活动。
+
+| 事件前缀 | 统计口径 |
+| --- | --- |
+| `view/` | 每次打开页面，每款实图或交互预览至少一半可见并停留 800 毫秒后记一次 |
+| `try/` | 交互预览满足相同可见条件，每次打开页面每款最多一次，包括引导示例 |
+| `like/`、`unlike/` | 点赞和取消次数 |
+| `save/`、`unsave/` | 收藏和取消次数 |
+| `copy/` | 浏览器确认复制成功的提示词，按组件编号或页面分组。手动复制及失败不计 |
+| `install/`、`installCopy/` | 点击安装入口、成功复制安装面板内容 |
+| `release/`、`github/` | 点击发行页、项目首页链接 |
+
+点赞和收藏保存在当前浏览器，清除数据或跨设备后不会同步。统计事件反映操作次数，不能用于精确计算当前点赞人数。用户可以在统计页关闭或重新开启本机统计。两站的偏好分别保存。浏览器开启 DNT 或 GPC、禁用本地存储、自动化环境及离线 Skill 都不发送事件。网络异常、拦截器或服务商去重可能引起少计。
+
+仅接受四个渠道标签。推广时请复制[各平台对应链接](https://tomorrow-wksp.github.io/stats.html#channels)。未提供标签时只匹配四个平台的来源域名，其他外部来源统一归类为 other。不会提交原始网址、搜索词、提示词、截图或 CSS。请求会让统计服务看到 IP 和浏览器信息，详见 [访问会话估算](https://www.goatcounter.com/help/sessions)。页面中没有 API 密钥。
+
+## 维护
+
+在 `scripts/ui/traffic-config.json` 的 `account` 填入自有 GoatCounter 站点子域名的账号部分。留空即可关闭。运行 `npm run site:build` 并部署生成的静态文件。域名仅允许正式的两个 GitHub Pages 地址。组件独立文件、导出原型和第三方部署副本不发送统计。用 `python3 scripts/ui/verify-traffic.py` 测试，所有统计请求均由本地模拟接收。统计页自身不计入流量。
