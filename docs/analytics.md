@@ -10,7 +10,11 @@
 
 ## 体验站
 
-[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 显示是否已配置网站后台。启用时，登录本人管理的 GoatCounter，在 Pages 查看图鉴、设计页、案例和组合样页，在 Referrers / Campaigns 查看来源，在 Events 按总次数排序并用以下前缀筛选。多个站点共用后台，站点间的独立访问估算可能有误差。仅统计启用后的新活动。
+从[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 打开 GoatCounter。两个站点共用后台，跨站访客估算可能有误差。只统计启用后的活动。
+
+- **网站访问**看 Totals，确认显示 excluding events。若使用新账号，在 Configure dashboard layout 中打开 Total site pageviews 的齿轮，勾选 Exclude events 并保存，避免把操作次数加进访问量。
+- **页面和操作**看 Pages。路径 `/gallery`、`/studio`、`/cases`、`/workspace` 分别对应图鉴、设计页、案例和组合样页。带 event 标记的行是操作，可用下表前缀筛选。例如 `like/M04` 表示为 M04 点赞。
+- **推广来源**看 Top referrers 和 Campaigns。渠道标签只标记带有推广参数的页面访问和该页操作。
 
 | 事件前缀 | 统计口径 |
 | --- | --- |
