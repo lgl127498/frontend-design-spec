@@ -3,7 +3,8 @@
  const {hostname,protocol,pathname,search}=location;
  const root=hostname==='tomorrow-wksp.github.io'?'/':hostname==='lgl127498.github.io'?'/frontend-design-spec/':'';
  if(!root||protocol!=='https:'||!pathname.startsWith(root)||window.top!==window.self)return;
- const page={'gallery/':'gallery','gallery/index.html':'gallery','gallery/pages.html':'studio',
+ if(document.documentElement.dataset.redirect)return;
+ const page={'':'home','index.html':'home','gallery/motion.html':'motion','gallery/':'gallery','gallery/index.html':'gallery','gallery/pages.html':'studio',
   'gallery/cases.html':'cases','gallery/workspace.html':'workspace'}[pathname.slice(root.length)];
  const account=document.currentScript.dataset.account;
  if(!page||!/^[a-z0-9][a-z0-9-]{0,60}$/.test(account))return;
@@ -44,9 +45,20 @@
  const actions=new Set(['view','try','like','unlike','save','unsave','copy','installCopy','install','release','github']);
  function event(kind,code){
   if(!actions.has(kind))return;
-  if(code!==undefined&&(!/^[A-Z][0-9]{2}$/.test(code)||!window.galleryData?.items.some(v=>v.code===code)))return;
+  const fx=typeof code==='string'&&/^FX[0-9]{2}$/.test(code)&&window.MotionIndex?.examples.some(v=>v.id===code);
+  if(fx&&!['try','copy'].includes(kind))return;
+  if(code!==undefined&&!fx&&(!/^[A-Z][0-9]{2}$/.test(code)||!window.galleryData?.items.some(v=>v.code===code)))return;
   if(code===undefined&&!['install','installCopy','copy','release','github'].includes(kind))return;
   send(kind+'/'+(code||page),true);
+ }
+ if(page==='home'||page==='motion'){
+  const record=e=>{
+   if(!e.isTrusted||!e.target.closest('#stage,#again,#replay'))return;
+   if(e.type==='keydown'&&!['Enter',' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+   const code=document.getElementById('stage')?.dataset.id;
+   if(code&&!seen.has('try'+code)){event('try',code);seen.add('try'+code)}
+  };
+  for(const name of ['pointerdown','keydown','click'])document.addEventListener(name,record,true);
  }
  const seen=new Set(),timers=new Map();
  let observer,host,live;
