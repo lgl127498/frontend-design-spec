@@ -243,3 +243,20 @@ main>section{display:flex;flex-direction:column;min-width:0;min-height:0}
  #tags{max-height:42px}
  #tools{margin-bottom:4px}
 }
+
+/* Likes and bookmarks are separate from a multi-component prompt. */
+.reactions{display:flex;align-items:center;gap:2px;margin-left:auto}
+.reactions button{min-height:36px;width:36px;padding:6px;color:var(--muted)}
+.reactions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.reactions [aria-pressed=true] svg{fill:currentColor}
+.reactions .like[aria-pressed=true]{color:#c12e5d;background:#fff0f4}
+.reactions .save[aria-pressed=true]{color:var(--accent);background:var(--active)}
+.info .line{gap:5px}
+.info .pick{order:2}
+.info h2{line-height:1.35}
+.live-actions{flex-wrap:wrap}
+@media(max-width:430px){
+ .reactions button{width:32px;min-height:38px;padding:5px}
+ .info .pick{padding-inline:6px;font-size:12px}
+ .info .line{gap:3px}
+}

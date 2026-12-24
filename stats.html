@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>统计与隐私 · Design Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fd;color:#1d2341;font:15px/1.65 system-ui,sans-serif}
+main{width:min(940px,94%);margin:24px auto}nav,section>header,.item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{margin:0 0 20px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}
+a,button{color:#4a40c7;font:inherit;font-weight:600;text-decoration:none}button{background:#f0eeff;border-radius:8px;padding:8px 12px;border:0;cursor:pointer;min-height:42px}
+button:disabled{color:#6c7081;cursor:default}button:hover{background:#e4e0ff}a:hover{text-decoration:underline}
+section{border:1px solid #e1e4f1;border-radius:16px;margin:14px 0;padding:20px;background:white}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+#numbers div{padding:14px;background:#f6f7fd;border-radius:10px;color:#535a79}
+strong{display:block;color:#1d2341;font-size:32px;line-height:1.4;font-variant-numeric:tabular-nums}
+small,p{font-size:14px;color:#545c75}p{margin-top:8px}table{font-size:14px;width:100%;text-align:right;border-collapse:collapse}th,td{padding:7px 2px;border-bottom:1px solid #eaeaf1}
+th:first-child,td:first-child{text-align:left}summary{cursor:pointer;color:#5043d8;margin:10px 0}
+.item{border-bottom:1px solid #edf0f6;padding:8px 0}.item code{flex:1;font-size:13px;overflow-wrap:anywhere}.item span{width:70px;font-weight:600}
+#channels[hidden]{display:none}#notice{color:#493aa6}
+@media(max-width:550px){section{padding:14px}#numbers{gap:5px}#numbers div{font-size:12px;padding:8px}strong{font-size:26px}small{font-size:12px}h1{font-size:20px}.item span{width:100%}}
+</style></head>
+<body data-account="">
+<main>
+<nav><h1>统计与隐私</h1><a href="https://tomorrow-wksp.github.io/">返回组件图鉴 →</a></nav>
+<section><header><h2>GitHub 项目</h2><a href="https://github.com/lgl127498/frontend-design-spec/graphs/traffic">仓库流量 · 管理员 ↗</a></header>
+<div id="numbers"><div>Star<strong id="stars">—</strong><small></small></div><div>Fork<strong id="forks">—</strong><small></small></div><div>Skill 下载<strong id="downloads">—</strong><small></small></div></div>
+<p id="sync" role="status">正在读取每日记录…</p>
+<p>仅累计公开发行版的 Skill ZIP 下载次数，含重复下载和自动化校验。下载次数无法推算安装人数。</p>
+<details><summary>最近 30 条记录</summary>
+<table><thead><tr><th>日期 · UTC</th><th>Star</th><th>Fork</th><th>下载</th></tr></thead><tbody></tbody></table></details>
+<a href="https://github.com/lgl127498/frontend-design-spec/blob/metrics/daily.json">全部历史记录 ↗</a>
+</section>
+<section><header><h2>在线体验</h2><a id="dashboard" hidden>打开 GoatCounter 后台 ↗</a></header>
+<p id="state"></p>
+<p id="detail" hidden>在后台查看网页浏览量、独立访问估算和推广来源。按事件次数排序，筛选 view/ 查看组件浏览排行，try/ 查看交互试用，like/ 和 save/ 查看点赞与收藏，copy/ 查看成功复制的指令。取消操作单独计数。</p>
+<p>点赞和收藏仅保存在本机当前浏览器，清除网站数据会移除记录。可以随时点击同一个图标取消。</p>
+<details><summary>统计范围及隐私设置</summary>
+<p>开启在线统计后，仅图鉴、设计工作室、案例和组合样页向 GoatCounter 发送固定页面名、渠道、操作类型及公开组件编号。网络请求会向服务商提供 IP 和浏览器信息，用于估算独立访问。无需统计 Cookie。不会发送搜索词、需求、提示词内容、完整网址、图片或代码。离线 Skill 不发送统计。</p>
+<p>浏览器开启「请勿跟踪」或全局隐私控制时不统计。此页不计访问，项目数据从 GitHub 的公开记录读取。</p>
+<p><button id="toggle">关闭本机统计</button> <a href="https://www.goatcounter.com/help/sessions">了解去重规则 ↗</a></p>
+</details>
+</section>
+<section id="channels"><h2>推广链接</h2><p>每个平台使用对应链接。渠道参数能在应用隐藏来源时标明入口。</p>
+<div id="links"></div><p id="notice" role="status"></p></section>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+const account=document.body.dataset.account;
+by('state').textContent=account?'后台按访问会话估算访客。本站统计与 GitHub 仓库访问量分开计算。':'尚未连接网站统计后台。当前仅展示 GitHub 数据，组件点赞与收藏保存在本机。';
+if(account){
+ by('dashboard').href='https://'+account+'.goatcounter.com/';
+ by('dashboard').hidden=false;by('detail').hidden=false;
+}
+const opt='fds.analytics.off';
+function renderOpt(){
+ try{
+  const signal=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;
+  by('toggle').disabled=!!signal;
+  by('toggle').textContent=signal?'浏览器已禁止统计':localStorage.getItem(opt)?'允许本机统计':'关闭本机统计';
+ }catch{by('toggle').disabled=true;by('toggle').textContent='无法保存偏好，已停用统计'}
+}
+renderOpt();
+by('toggle').onclick=()=>{
+ try{if(localStorage.getItem(opt))localStorage.removeItem(opt);else localStorage.setItem(opt,'1')}
+ catch{by('toggle').textContent='保存失败，请检查浏览器设置';return}
+ renderOpt();
+};
+for(const [source,name] of Object.entries({github:'GitHub',xiaohongshu:'小红书',juejin:'掘金',csdn:'CSDN'})){
+ const row=document.createElement('div');row.className='item';
+ const title=document.createElement('span'),code=document.createElement('code'),button=document.createElement('button');
+ title.textContent=name;code.textContent='https://tomorrow-wksp.github.io/?utm_source='+source;
+ button.textContent='复制链接';button.setAttribute('aria-label','复制'+name+'链接');
+ button.onclick=async()=>{
+  try{await navigator.clipboard.writeText(code.textContent);by('notice').textContent='已复制'+name+'链接'}
+  catch{getSelection().selectAllChildren(code);by('notice').textContent='请手动复制选中的链接'}
+ };
+ row.append(title,code,button);by('links').append(row);
+}
+async function refresh(){
+ const r=await fetch('https://raw.githubusercontent.com/lgl127498/frontend-design-spec/metrics/daily.json',{credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error();
+ const data=await r.json(),last=data.at(-1),before=data.at(-2);
+ for(const field of ['stars','forks','downloads']){
+  by(field).textContent=last[field];
+  const change=before?last[field]-before[field]:0;
+  by(field).nextElementSibling.textContent=before?'较上期 '+(change>0?'+':'')+change:'首期基线';
+ }
+ by('sync').textContent='截至 '+last.date+'（UTC） · '+last.packages+' 个安装包 · 每日更新';
+ for(const point of data.slice(-30).reverse()){
+  const row=document.querySelector('tbody').insertRow();
+  for(const name of ['date','stars','forks','downloads'])row.insertCell().textContent=point[name];
+ }
+}
+refresh().catch(()=>by('sync').textContent='暂时无法获取数据，请查看下方历史记录。');
+</script>
+</body></html>

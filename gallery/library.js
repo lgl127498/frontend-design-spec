@@ -23,6 +23,59 @@
  };
  const categories=[{key:'all',name:'全部组件',description:'按需组合不同类型的组件，复制新建或修改指令。'},...groups];
  const selected=new Map();
+ const favorites=new Map();
+ function flagKey(kind,code){return 'fds.v1.'+kind+'.'+code}
+ for(const kind of ['like','save']){
+  const values=new Set();
+  favorites.set(kind,values);
+  try{
+   for(const {code} of items)if(localStorage.getItem(flagKey(kind,code))==='1')values.add(code);
+  }catch{} // Restricted storage still permits in-memory favorites.
+ }
+ const libraryLists=[['saved','我的收藏','save'],['liked','我的点赞','like']];
+ for(const [key,name,kind] of libraryLists){
+  categories.splice(1,0,{key,name,description:'仅保存在当前浏览器。',kind});
+  icons[key]=kind==='like'?'M12 20L3 11C-2 5 7 0 12 6C17 0 26 5 21 11Z':'M5 3H19V21L12 16L5 21Z';
+ }
+ function updateTotals(){
+  for(const [key,name,kind] of libraryLists){
+   const n=favorites.get(kind).size;
+   by('families').querySelector('[data-family='+key+'] small').textContent=n;
+   menu.querySelector('[value='+key+']').textContent=name+' · '+n+' 款';
+  }
+ }
+ function addReactions(host,v){
+  const actions=document.createElement('div');
+  actions.className='reactions';
+  for(const [key,name,kind] of libraryLists){
+   const button=document.createElement('button'),values=favorites.get(kind);
+   const label=name.slice(2);
+   button.className=kind;
+   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
+   const paint=()=>{
+    const active=values.has(v.code);
+    pressed(button,active);
+    button.title=active?'取消'+label:label;
+    button.setAttribute('aria-label',button.title+' '+v.code);
+   };
+   button.onclick=()=>{
+    const adding=!values.has(v.code);
+    if(adding)values.add(v.code);else values.delete(v.code);
+    let persisted=true;
+    try{
+     if(adding)localStorage.setItem(flagKey(kind,v.code),'1');
+     else localStorage.removeItem(flagKey(kind,v.code));
+    }catch{persisted=false}
+    paint();updateTotals();
+    window.studioStats?.event(adding?kind:'un'+kind,v.code);
+    if(!adding&&category===key&&!query.value.trim())render();
+    if(!persisted)by('actionStatus').textContent='浏览器限制了存储，本次修改仅在当前页面有效。';
+   };
+   paint();actions.append(button);
+  }
+  host.append(actions);
+ }
+
  let category='sidebar',phone=false,mode='edit',single=null,live=false,dispose=null,comparing=false;
  let variants=[],pending=[],routeError='';
  const isWeb=['https:','http:'].includes(location.protocol);
@@ -52,9 +105,13 @@
  narrow.addEventListener('change',()=>{
   if(!comparing){anchor=variants[page*pageSize]?.code;render()}
  });
- const subset=k=>k==='all'?items:items.filter(x=>x.component===k);
+ const subset=k=>{
+  const kind=categories.find(g=>g.key===k)?.kind;
+  if(kind)return items.filter(x=>favorites.get(kind).has(x.code));
+  return k==='all'?items:items.filter(x=>x.component===k);
+ };
  const pressed=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
- const sections=[['浏览',['all']],...Object.entries(window.UIIndex.sections)];
+ const sections=[['浏览',['all','saved','liked']],...Object.entries(window.UIIndex.sections)];
  by('total').textContent=groups.length+' 类 · '+items.length+' 款';
  const menu=by('familyMenu');
  menu.add(new Option('搜索结果',''));menu.options[0].disabled=true;menu.options[0].hidden=true;
@@ -91,7 +148,9 @@
   if(dispose){dispose();dispose=null}
   by('manual').hidden=true;
   by('actionStatus').textContent='';
-  by('share').disabled=!variants.length||Boolean(window.UIIndex.resolveIds(items,term).unknown.length);
+  const personal=!!group.kind&&!term;
+  by('share').hidden=personal;
+  by('share').disabled=personal||!variants.length||Boolean(window.UIIndex.resolveIds(items,term).unknown.length);
   by('live').disabled=!variants.length;
   pressed(by('desktop'),!phone);pressed(by('mobile'),phone);
   pressed(by('live'),live);pressed(by('still'),!live);
@@ -102,8 +161,8 @@
   else if(!term)state.set('family',category);
   if(phone)state.set('device','mobile');
   if(live)state.set('live','1');
-  if(page)state.set('at',variants[page*pageSize].code);
-  if(!routeError&&variants.length&&!window.UIIndex.resolveIds(items,term).unknown.length){
+  if(page&&!personal)state.set('at',variants[page*pageSize].code);
+  if(!routeError&&(personal||variants.length)&&!window.UIIndex.resolveIds(items,term).unknown.length){
    const hash=(!page&&!phone&&!live&&!term&&(!location.search||isWeb))?category:state.toString().replaceAll('%2C',',');
    if(isWeb)history.replaceState(null,'',location.pathname+'#'+hash);
    else if(location.hash!=='#'+hash)history.replaceState(null,'','#'+hash);
@@ -112,6 +171,7 @@
   for(const b of by('families').querySelectorAll('button'))pressed(b,!term&&b.dataset.family===category);
   by('title').textContent=comparing?'样式对比':term&&variants.length===1?variants[0].name:term?'搜索结果':group.name;
   by('summary').textContent=variants.length?variants.length+' 款 · '+(term?'按匹配程度排列':phone&&group.mobile?group.mobile:group.description):'没有匹配的样件。试试「弹窗」「S02」或「左边菜单太占地方」。';
+  if(personal&&!variants.length)by('summary').textContent='还没有记录。选一个分类，点爱心点赞或点书签收藏。';
   const kind=window.UIIndex.browseKind(term);
   if(kind==='overview')by('summary').textContent=groups.length+' 类 · '+variants.length+' 款';
   if(kind==='navigation')by('summary').textContent=variants.length+' 款 · 侧边栏、顶部导航和底部导航';
@@ -125,13 +185,19 @@
   grid.replaceChildren();grid.classList.toggle('phone',phone);
   grid.hidden=live;by('interactive').hidden=!live;
   if(live){
-   dispose=UICompare.mount(by('interactive'),variants.slice(page*pageSize,(page+1)*pageSize),{phone,choose:show,viewport:by('results')});
+   const visible=variants.slice(page*pageSize,(page+1)*pageSize);
+   dispose=UICompare.mount(by('interactive'),visible,{phone,choose:show,viewport:by('results')});
+   for(const [i,card] of [...by('interactive').children].entries()){
+    addReactions(card.querySelector('.live-actions'),visible[i]);
+    card.dataset.code=visible[i].code;
+   }
+   window.studioStats?.observe(by('interactive'),true);
    return;
   }
   for(const [index,v] of variants.entries()){
    const card=by('card').content.firstElementChild.cloneNode(true);
    const node=selector=>card.querySelector(selector);
-   card.id=v.id;card.dataset.component=v.component;
+   card.id=v.id;card.dataset.component=v.component;card.dataset.code=v.code;
    const img=node('img');
    card.hidden=Math.floor(index/pageSize)!==page;
    if(card.hidden)img.loading='lazy';
@@ -146,6 +212,7 @@
    img.alt=v.name+(phone?'手机':'桌面')+'实图';
    img.src=node('.image').href=phone?v.mobilePreview:v.preview;
    node('h2').textContent=v.name;
+   if(!card.hidden)addReactions(node('.line'),v);
    node('code').textContent=v.code+' · '+v.id;
    node('.scene').textContent=v.scene;
    node('.cost').textContent='取舍　'+v.tradeoff;
@@ -163,6 +230,7 @@
    grid.append(card);
   }
   updateCards();updateTray();
+  window.studioStats?.observe(grid,false);
  }
  const choices=()=>single?[single]:[...selected.values()];
  function updatePrompt(){
@@ -201,8 +269,8 @@
  by('brief').oninput=updatePrompt;
  for(const id of ['edit','full'])by(id).onclick=()=>{mode=id;updatePrompt()};
  by('copy').onclick=async()=>{
-  const area=by('prompt');
-  try{await navigator.clipboard.writeText(area.value);by('notice').textContent='指令已复制。'}
+  const area=by('prompt'),code=single?.code;
+  try{await navigator.clipboard.writeText(area.value);by('notice').textContent='指令已复制。';window.studioStats?.event('copy',code)}
   catch{area.focus();area.select();by('notice').textContent='已选中指令，请手动复制。'}
  };
  for(const id of ['desktop','mobile'])by(id).onclick=()=>{

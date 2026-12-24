@@ -35,7 +35,7 @@
  }
  async function copy(value,message){
   manual.hidden=true;
-  try{await navigator.clipboard.writeText(value);status.textContent=message}
+  try{await navigator.clipboard.writeText(value);status.textContent=message;window.studioStats?.event('installCopy')}
   catch{manual.value=value;manual.hidden=false;manual.focus();manual.select();status.textContent='请手动复制已选中的内容。'}
   status.scrollIntoView({block:'nearest'});
  }
