@@ -179,6 +179,18 @@
   if(unknown.length)by('summary').textContent='未找到 '+unknown.join('、')+'。'+(variants.length?'以下只展示已匹配的编号。':'请检查编号。');
   if(routeError)by('summary').textContent=routeError;
   if(live&&variants.length&&!unknown.length)by('summary').textContent=variants.length+' 款 · 可直接操作，切换设备会重置样件。';
+  const fx=by('fxResult');
+  const result=MotionIndex.lookup(term||'按钮动效');
+  const showFX=term?(result.explicit||(!variants.length&&result.matched)):category==='button';
+  fx.hidden=!!routeError||!showFX||!result.items.length;
+  const first=result.items[0];
+  fx.href='motion.html'+(first?'#'+first.id:'');
+  fx.textContent=result.items.length===1?'试用 '+first.id+' · '+first.name+' →':
+    '试用 '+result.items.length+' 款'+(result.group||'交互')+'动效 →';
+  const onlyMotion=!fx.hidden&&!variants.length;
+  by('tools').hidden=onlyMotion;
+  document.querySelector('.heading .switch').hidden=onlyMotion;
+  if(onlyMotion)by('summary').textContent='交互动效 · 可重播、慢放和复制提示词';
   const comparison=term?null:group.comparison;
   by('comparison').hidden=phone||!comparison||Boolean(routeError);
   if(comparison)by('comparison').href=comparison;

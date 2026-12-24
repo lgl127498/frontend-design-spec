@@ -12,6 +12,7 @@ body.loading :is(main,header button){visibility:hidden}
 <div id="boot" role="status">正在加载组件图鉴… <noscript>请启用 JavaScript 后刷新页面。</noscript></div>
 <header><div class="wrap top">
 <div class="identity"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38">组件图鉴</div>
+<a href="motion.html" class="fxNav">动效<span>试用</span></a>
 <a href="cases.html" class="caseNav">设计案例</a>
 <a class="repo" href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener">GitHub ↗</a>
 <button id="installSkill" aria-haspopup="dialog" aria-controls="setup">安装 Skill</button>
@@ -40,6 +41,7 @@ body.loading :is(main,header button){visibility:hidden}
 <div id="tray" hidden><div id="tags"></div><button id="clearCompare">清空</button><button class="primary" id="compare">开始对比</button></div>
 <p id="actionStatus" role="status"></p><input hidden readonly id="manual" aria-label="手动复制">
 <div id="results" role="region" aria-label="组件示例">
+<a id="fxResult" hidden href="motion.html">试用交互动效 →</a>
 <div id="interactive" hidden></div>
 <div class="cards" id="grid"></div>
 <div id="more"><a href="cases.html" class="small-link cases">设计案例</a>
@@ -70,7 +72,7 @@ body.loading :is(main,header button){visibility:hidden}
 <textarea readonly id="prompt" aria-label="引用指令" rows="8"></textarea>
 <p id="notice" role="status"></p><div class="line"><button id="clear">清空组合</button><button class="primary" id="copy">复制指令</button></div>
 </dialog>
-<script src="catalog.js"></script><script src="search.js"></script><script src="compare.js"></script><script src="setup.js"></script><script src="prompt-format.js"></script><script src="library.js"></script>
+<script src="catalog.js"></script><script src="search.js"></script><script src="compare.js"></script><script src="setup.js"></script><script src="prompt-format.js"></script><script src="motion-index.js"></script><script src="library.js"></script>
 <script>
 if(document.getElementById('tour').onclick){
  document.body.classList.remove('loading');

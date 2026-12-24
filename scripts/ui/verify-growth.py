@@ -32,6 +32,7 @@ with TemporaryDirectory() as temp, sync_playwright() as pw:
     for w,h in [(320,568),(390,844),(768,1024),(1452,714)]:
         p.set_viewport_size(dict(width=w,height=h))
         p.goto(home,wait_until='commit')
+        p.click('#galleryLink')
         p.wait_for_selector('#tour')
         assert p.locator('#grid article:visible').count()==(1 if w<=680 else 2)
         p.click('#next')

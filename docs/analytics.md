@@ -13,7 +13,7 @@
 从[统计与隐私](https://tomorrow-wksp.github.io/stats.html) 打开 GoatCounter。两个站点共用后台，跨站访客估算可能有误差。只统计启用后的活动。
 
 - **网站访问**看 Totals，确认显示 excluding events。若使用新账号，在 Configure dashboard layout 中打开 Total site pageviews 的齿轮，勾选 Exclude events 并保存，避免把操作次数加进访问量。
-- **页面和操作**看 Pages。路径 `/gallery`、`/studio`、`/cases`、`/workspace` 分别对应图鉴、设计页、案例和组合样页。带 event 标记的行是操作，可用下表前缀筛选。例如 `like/M04` 表示为 M04 点赞。
+- **页面和操作**看 Pages。`/home` 和 `/motion` 分别表示首页和交互动效库。访问期间，每页每款动效首次点按演示、使用操作键或重播记一次 `try/FX33` 这类事件。剪贴板写入成功记为 `copy/FX33`，手动复制无法统计。路径 `/gallery`、`/studio`、`/cases`、`/workspace` 分别对应图鉴、设计页、案例和组合样页。带 event 标记的行是操作，可用下表前缀筛选。例如 `like/M04` 表示为 M04 点赞。
 - **推广来源**看 Top referrers 和 Campaigns。渠道标签只标记带有推广参数的页面访问和该页操作。
 
 | 事件前缀 | 统计口径 |

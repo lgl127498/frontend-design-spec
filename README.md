@@ -1,12 +1,38 @@
 # Frontend Design Spec
 
-**从 24 类、100 款 UI 样式中找到合适的组件，试用后把提示词交给你常用的 AI。**
+**36 款可以亲手试的 UI 动效，每款都带可复制的 AI 提示词。** 试试拖拽排序、长按蓄力和昼夜切换，找到想要的手感，再让常用的 AI 把它用在你的项目里。
 
-[打开组件图鉴](https://tomorrow-wksp.github.io/?utm_source=github) · [开始设计](https://tomorrow-wksp.github.io/gallery/pages.html) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [English](README.en.md)
+[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip) · [English](README.en.md)
 
-在图鉴里搜索「弹窗」或「M04」，点实图试用，选「引用指令」复制提示词。第一次来可以点「新手引导」。想看完整页面？[试用三版预约页](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)。
+[![六类真实交互动效演示，点击进入动效库](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
 
-[![真实操作演示。选择两小时，再切换风格、修改按钮，合计仍为 140 元](docs/media/tour-zh.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
+## 选一个动作，马上试用
+
+| 类别 | 试试这个操作 | 更多样式 |
+| --- | --- | --- |
+| 按钮 | [按住蓄力，中途松开](https://tomorrow-wksp.github.io/gallery/motion.html#FX12) | 果冻回弹、爱心绽放、磁吸跟随、触点水波纹、流光扫过 |
+| 导航 | [点加号让菜单分开，再合拢](https://tomorrow-wksp.github.io/gallery/motion.html#FX04) | 滑动指示器、变形菜单、弹性切换、底栏浮标、折叠侧栏 |
+| 弹窗 | [点封面展开，再返回原位](https://tomorrow-wksp.github.io/gallery/motion.html#FX18) | 底部弹出、模糊过渡、锚点气泡、侧滑抽屉、弹性确认 |
+| 列表 | [把最后一项拖到第一位](https://tomorrow-wksp.github.io/gallery/motion.html#FX24) | 粒子消散、交错入场、滑动删除、列表换位、折叠详情 |
+| 反馈 | [发出纸飞机，等待打勾](https://tomorrow-wksp.github.io/gallery/motion.html#FX08) | 弹性开关、进度完成、数字滚动、成功打勾、错误抖动 |
+| 转场 | [从指尖展开夜色](https://tomorrow-wksp.github.io/gallery/motion.html#FX33) | 指尖扩散、空间缩放、视差滚动、推入返回、折页翻转 |
+
+打开任意一款，点 **0.5× 慢放** 看细节，切到 **无动效** 对比操作结果。点 **查看提示词**，补充自己的页面需求，复制给任意 AI。网页体验无需安装或登录。
+
+例如，打开 [FX24 拖拽排序](https://tomorrow-wksp.github.io/gallery/motion.html#FX24)，在提示词后加上这条约束。
+
+> 用在我的任务清单里。只有拖住行尾手柄时才开始排序，滑动正文仍然滚动。保存失败时恢复原顺序，并提供重试。
+
+已安装 Skill 时可直接输入 `$frontend-design-spec 对比 FX24 和 FX27，给我的任务清单选一种`。离线可打开 `frontend-design-spec/ui-library/motion.html`，或查看[动效编号与调用方法](skills/frontend-design-spec/references/motion.md)。
+
+## 从组件到完整页面
+
+[组件图鉴](https://tomorrow-wksp.github.io/gallery/index.html) 收录 24 类、100 款组件。搜「弹窗」或「M04」，点实图试用，再选「引用指令」。[Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) 提供 13 种场景，可导出 HTML 原型、修改指引和设计规格。
+
+<details>
+<summary>展开预约页演示、改版案例与导出步骤</summary>
+
+[![预约页实操](docs/media/tour-zh.gif)](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)
 
 **把设计带到你常用的 AI 助手里，无需安装。** 打开 **Design Studio**，选好一版，点「引用方案」→「通用 AI」，复制提示词。附上自己的页面需求、截图或相关代码，发送前请去掉敏感信息。
 
@@ -17,36 +43,38 @@
 
 工作室可以导出 HTML 原型、修改指引和设计规格。想在项目中直接调用？[查看 Skill 安装示例](#安装后直接说你要做什么)和[兼容性记录](docs/compatibility.md)。
 
-**修改前后对照**　分别操作两版，复制修改指令或继续编辑。[球场预约](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#court) · [门店退款率](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#rates) · [跑鞋缺码订阅](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#shoes)
+**修改前后对照**　分别操作两版，复制修改指令或继续编辑。[球场预约](https://tomorrow-wksp.github.io/gallery/cases.html#court) · [门店退款率](https://tomorrow-wksp.github.io/gallery/cases.html#rates) · [跑鞋缺码订阅](https://tomorrow-wksp.github.io/gallery/cases.html#shoes)
 
-## 先试一次，无需安装
+### 试用预约页
 
-1. 打开[手机预约页](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)，选 **23 日 10:30**，点击「确认预约」。
+1. 打开[手机预约页](https://tomorrow-wksp.github.io/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile)，选 **23 日 10:30**，点击「确认预约」。
 2. 将「组件样式」改为「单选列表」，看看预约是否保留。展开「编辑文案」，换成自己的品牌名。
 3. 在「只改一个区域」里将按钮改成胶囊形。展开「交付前检查」，点击「运行检查」，查看手机和桌面的操作结果。
 4. 点击 **三文件 ZIP**。解压后打开 `PREVIEW.html`，在页面底部比较布局、阅读修改指引与设计规格。
 
 | 你想做什么 | 从这里开始 |
 | --- | --- |
-| 想做多步流程 | [球场预约三页演示](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile)，选择时段、返回修改、确认和取消 |
+| 想做多步流程 | [球场预约三页演示](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile)，选择时段、返回修改、确认和取消 |
 | 想借用参考图的配色 | 在「从参考截图提取配色」选图，核对六个颜色角色后再应用。图片留在本机 |
 | 想接入代码工程 | [工程接入说明](skills/frontend-design-spec/references/studio.md#工程接入) · React、Vue 预览组件和 Tailwind 主题。球场页另含原生时段选择器 |
-| 想看同一页面的不同风格 | [对比三款可操作的预约页](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)，试完直接应用 |
+| 想看同一页面的不同风格 | [对比三款可操作的预约页](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)，试完直接应用 |
 | 想沿用自己的品牌 | 在「沿用项目 CSS 变量」粘贴配色和尺寸，查看差异与文字对比度，确认后再套用 |
-| 想看更具体的业务 | [连续预约球场](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile) · [门店退款率](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=rates) · [缺码订阅](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=shoes&device=mobile) · [图书续借](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=books) |
+| 想看更具体的业务 | [连续预约球场](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile) · [门店退款率](https://tomorrow-wksp.github.io/gallery/pages.html?scene=rates) · [缺码订阅](https://tomorrow-wksp.github.io/gallery/pages.html?scene=shoes&device=mobile) · [图书续借](https://tomorrow-wksp.github.io/gallery/pages.html?scene=books) |
 | 想复用设计参数 | 调整圆角、字号和间距，下载 CSS。局部修改可独立撤销 |
-| 不知道怎么选布局 | [描述需求](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html)，查看结构、组件和推荐理由 |
-| 想看两款弹窗的差别 | [手机上对比 M04 与 M05](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) |
-| 想把设计交给开发 | 查看[报名原型](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html)、[修改指引](examples/04-live-set/GUIDE.md)和[设计规格](examples/04-live-set/DESIGN.md) |
+| 不知道怎么选布局 | [描述需求](https://tomorrow-wksp.github.io/gallery/pages.html)，查看结构、组件和推荐理由 |
+| 想看两款弹窗的差别 | [手机上对比 M04 与 M05](https://tomorrow-wksp.github.io/gallery/?compare=M04,M05&device=mobile&live=1) |
+| 想把设计交给开发 | 查看[报名原型](https://tomorrow-wksp.github.io/demo/PREVIEW.html)、[修改指引](examples/04-live-set/GUIDE.md)和[设计规格](examples/04-live-set/DESIGN.md) |
 | 想换设备继续改 | 在「保存与恢复方案」下载 JSON，再到另一台设备导入 |
 
 工作室提供 8 种视觉风格、[13 种交互场景](skills/frontend-design-spec/references/studio.md)和[24 类组件](skills/frontend-design-spec/ui-library/CATALOG.md)。网页用本地规则匹配示例，支持的布局可直接切换，其他组件可单独试用。将项目规则补充到提示词中，或用支持 Skill 的助手直接调用。
 
 提交需求后，工作室会在 390px 与 1280px 的独立副本里检查布局、按钮和场景关键操作。[查看检查范围与限制](skills/frontend-design-spec/references/studio.md#交付前检查)。
 
+</details>
+
 ## 安装后，直接说你要做什么
 
-以下是两种安装示例。在线工作室默认复制通用提示词，v0.28.0 离线包仍使用 Skill 指令。能否直接读写项目文件取决于助手及其权限。只用普通 AI 对话时，复制上面的通用提示词即可。
+以下是两种安装示例。在线工作室默认复制通用提示词。能否直接读写项目文件取决于助手及其权限。只用普通 AI 对话时，复制上面的通用提示词即可。
 
 **Codex**　在项目根目录运行。需要 Git、Node.js 22.20+ 和 npm。命令会从默认分支复制 Skill 并跳过确认，已有同名 Skill 请先备份。
 
@@ -60,7 +88,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[下载 v0.28.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
+[下载 v0.29.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
 
 ```text
 $frontend-design-spec full 为瑜伽馆设计手机预约页，先选日期和时段，满员时可以候补。
@@ -82,14 +110,14 @@ $frontend-design-spec recommend 运营团队每天查看销售额排名，桌面
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.28.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.29.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.28.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.29.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 

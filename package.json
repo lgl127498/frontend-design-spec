@@ -1,16 +1,17 @@
 {
   "name": "frontend-design-spec",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "private": true,
   "license": "MIT",
   "author": "linguoliang",
-  "description": "Turn UI briefs into interactive HTML prototypes, design specs and revision guides. Explore 100 components and 13 scenes offline.",
+  "description": "Try 36 UI motion demos, copy prompts for any AI, and turn design briefs into interactive HTML prototypes, specs and revision guides.",
   "scripts": {
-    "ui:build": "node scripts/ui/build.mjs",
+    "ui:build": "node scripts/ui/build.mjs && npm run motion:build",
+    "motion:build": "node scripts/ui/motion/build.mjs",
     "ui:capture": "python3 scripts/ui/capture.py && python3 scripts/ui/chat-sheets.py && python3 scripts/ui/verify-pages.py --capture",
     "ui:sheets": "python3 scripts/ui/chat-sheets.py",
     "site:build": "node scripts/ui/site.mjs",
-    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py && python3 scripts/ui/verify-briefs.py && python3 scripts/ui/verify-audit.py && python3 scripts/ui/verify-options.py && python3 scripts/ui/verify-reference.py && python3 scripts/ui/verify-steps.py && python3 scripts/ui/verify-engineering.py && python3 scripts/ui/verify-growth.py && python3 scripts/ui/verify-traffic.py",
+    "ui:verify": "python3 scripts/ui/verify-gallery.py && python3 scripts/ui/verify-display.py && python3 scripts/ui/verify-demo.py && python3 scripts/ui/verify-pages.py && python3 scripts/ui/verify-scenes.py && python3 scripts/ui/verify-briefs.py && python3 scripts/ui/verify-audit.py && python3 scripts/ui/verify-options.py && python3 scripts/ui/verify-reference.py && python3 scripts/ui/verify-steps.py && python3 scripts/ui/verify-engineering.py && python3 scripts/ui/verify-growth.py && python3 scripts/ui/verify-traffic.py && python3 scripts/ui/verify-motion.py && python3 scripts/ui/verify-home.py",
     "validate": "node scripts/validate.mjs",
     "test": "node --test tests/*.test.mjs",
     "release:build": "node scripts/build-release.mjs"

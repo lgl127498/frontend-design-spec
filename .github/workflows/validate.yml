@@ -50,7 +50,7 @@ jobs:
           prefix="dist/frontend-design-spec-$GITHUB_REF_NAME"
           base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           {
-            echo "[页面设计工作室](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html) · [在线体验](https://lgl127498.github.io/frontend-design-spec/) · [复制安装指令](https://lgl127498.github.io/frontend-design-spec/gallery/?install=1)"
+            echo "[试用 36 款交互动效](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [组件图鉴](https://tomorrow-wksp.github.io/gallery/index.html) · [复制安装指令](https://tomorrow-wksp.github.io/gallery/?install=1)"
             echo
             echo "下载 **skill.zip** 结尾的安装包，解压后将整个 \`frontend-design-spec/\` 文件夹复制到项目的 \`.agents/skills/\` 或 \`.claude/skills/\`。"
             echo
@@ -58,10 +58,10 @@ jobs:
             echo
             sed -n '3p' "docs/releases/$GITHUB_REF_NAME.md"
             echo
-            echo "解压后打开 \`frontend-design-spec/ui-library/library.html\` 即可离线查看样件。源码包和静态站点包分别以 source.zip 和 site.zip 结尾。"
+            echo "解压后打开 \`frontend-design-spec/ui-library/motion.html\` 即可离线查看样件。源码包和静态站点包分别以 source.zip 和 site.zip 结尾。"
             echo
             echo "MIT © linguoliang · [客户端验证范围]($base/blob/$GITHUB_REF_NAME/docs/compatibility.md)"
           } > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "Frontend Design Spec $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" \
+            --title "$(head -n 1 "docs/releases/$GITHUB_REF_NAME.md" | sed 's/^# //')" --notes-file "$RUNNER_TEMP/notes.md" \
             "$prefix"-{skill,source,site}.zip "$prefix-SHA256SUMS.txt" "$prefix-manifest.json"

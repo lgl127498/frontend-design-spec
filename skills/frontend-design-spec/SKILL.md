@@ -1,9 +1,9 @@
 ---
 name: frontend-design-spec
 license: MIT
-description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Compare real UI examples, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可查组件样式、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
+description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Choose from 36 playable UI motion examples and 100 components, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可试用 36 款交互动效、查询 100 款组件样式、生成动效提示词、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.28.0"
+  version: "0.29.0"
 ---
 
 # Frontend Design Spec
@@ -38,6 +38,10 @@ For multi-page flows, map the entry, forward and back paths, retained fields, co
 For reference screenshots, distinguish sampled colors and observed hierarchy from inferred fonts, spacing and behavior. Use the [local screenshot tool](references/studio.md#参考截图) for an editable palette. Verify real text contrast on the target and preserve the user's own branding. Never infer exact font files or responsive rules from a single screenshot.
 
 For an existing project, inspect the relevant page, shared components, active theme, CSS variables and breakpoints first. Map the proposed properties to existing tokens and reuse the nearest component. List any conflicting values and the scope of each override. Compare the same interaction before and after, checking both viewport sizes. Keep unrelated files, data, routes, permissions, focus and form state intact. See [project styling](references/studio.md#沿用项目样式).
+
+## Interaction motion
+
+For motion or micro-interaction requests, lead with the playable [motion gallery](ui-library/motion.html) and matching FX code. Use `node scripts/find-ui.mjs "列表动效" --reply` or a code such as `FX24` from this Skill's directory. See [motion selection](references/motion.md) for all 36 examples across buttons, navigation, dialogs, lists, feedback and transitions. With link support, use `--caps=link` to link to the selected live motion example. For offline use, give a plain local file link and the search term. Support replay, half speed and comparison with motion off. Preserve final state, cancellation, keyboard and reduced-motion behavior. A demo timer cannot confirm business success.
 
 ## Choose the delivery
 

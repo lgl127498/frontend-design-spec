@@ -1,12 +1,38 @@
 # Frontend Design Spec
 
-**Browse 100 UI examples in 24 categories. Try a component and copy its prompt into your AI assistant.**
+**Try 36 interactive UI motion demos and copy a prompt for your AI assistant.** Drag a list item, release a hold button early or tap a landscape to reveal the night sky. No account or installation required.
 
-[Browse components](https://tomorrow-wksp.github.io/?utm_source=github) · [Open Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip) · [简体中文](README.md)
+[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip) · [简体中文](README.md)
 
-Search for M04, click its image to try it, then choose **引用指令** to copy the prompt. For a walkthrough, click **新手引导**. You can also [compare three booking pages](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design).
+[![Six interactive motion examples](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
 
-[![Select two hours, switch styles and round the buttons. The booking stays at ¥140.](docs/media/tour-en.gif)](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design)
+## Pick an interaction
+
+| Category | Try it | More examples |
+| --- | --- | --- |
+| Buttons | [Release a hold button early](https://tomorrow-wksp.github.io/gallery/motion.html#FX12) | Jelly bounce, heart burst, magnet, ripple, shine |
+| Navigation | [Split and merge a floating menu](https://tomorrow-wksp.github.io/gallery/motion.html#FX04) | Active indicator, morphing menu, spring tabs, dock, sidebar |
+| Overlays | [Expand a cover and go back](https://tomorrow-wksp.github.io/gallery/motion.html#FX18) | Bottom sheet, blur, popover, drawer, confirmation |
+| Lists | [Drag the last item to the top](https://tomorrow-wksp.github.io/gallery/motion.html#FX24) | Dissolve, stagger, swipe to delete, reorder, expand |
+| Feedback | [Send a paper plane](https://tomorrow-wksp.github.io/gallery/motion.html#FX08) | Switch, progress, rolling numbers, checkmark, error shake |
+| Transitions | [Tap anywhere to reveal the night sky](https://tomorrow-wksp.github.io/gallery/motion.html#FX33) | Theme change, zoom, parallax, push, page flip |
+
+The demo UI and prompts are in Chinese. Choose **0.5× 慢放** for half speed or **无动效** to compare the final state without motion. Open **查看提示词**, add your constraints and choose **复制提示词**. Paste the result into your preferred AI assistant.
+
+For [FX24](https://tomorrow-wksp.github.io/gallery/motion.html#FX24), try adding this constraint.
+
+> Only start reordering when I drag the handle. Keep the rest of the row scrollable. If saving fails, restore the previous order and let me retry.
+
+With the Skill installed, ask `$frontend-design-spec Compare FX24 and FX27 for my task list.` Open `frontend-design-spec/ui-library/motion.html` offline or use the [motion index and CLI](skills/frontend-design-spec/references/motion.md).
+
+## From components to pages
+
+The [component gallery](https://tomorrow-wksp.github.io/gallery/index.html) has 100 examples in 24 categories. Search for M04 and click the preview to try it. [Design Studio](https://tomorrow-wksp.github.io/gallery/pages.html) offers 13 scenarios and exports an HTML prototype, revision guide and design spec.
+
+<details>
+<summary>Booking page walkthrough, before and after examples, and exports</summary>
+
+[![Booking walkthrough](docs/media/tour-en.gif)](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design)
 
 **Use the design with your preferred AI assistant. No installation needed.** In **Design Studio**, pick a design, open **引用方案** and select **通用 AI**. Copy the prompt and add your own brief, screenshot or relevant code. Remove sensitive details before sharing.
 
@@ -17,34 +43,36 @@ Preserve selected time slots, pricing and confirmation state. Suggest the change
 
 Export an HTML prototype, revision guide and design spec from the studio. For assistants with Skill support, see [installation examples](#install-in-your-project) and [compatibility notes](docs/compatibility.md).
 
-**Before and after** · Test both versions, copy the edit prompt or keep editing. [Court booking](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#court) · [Store refund rates](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#rates) · [Restock alerts](https://lgl127498.github.io/frontend-design-spec/gallery/cases.html#shoes)
+**Before and after** · Test both versions, copy the edit prompt or keep editing. [Court booking](https://tomorrow-wksp.github.io/gallery/cases.html#court) · [Store refund rates](https://tomorrow-wksp.github.io/gallery/cases.html#rates) · [Restock alerts](https://tomorrow-wksp.github.io/gallery/cases.html#shoes)
 
-## Try it before installing
+### Try the booking page
 
-1. Open the [mobile booking demo](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile). Pick the 23rd at 10:30 and choose **确认预约**.
+1. Open the [mobile booking demo](https://tomorrow-wksp.github.io/gallery/pages.html?scene=booking&ids=PG02,VS01,CL03,TY01&device=mobile). Pick the 23rd at 10:30 and choose **确认预约**.
 2. Change **组件样式** to **单选列表**. Your booking stays selected. Edit the brand and headline under **编辑文案**.
 3. Try a scoped edit under **只改一个区域**. Open **交付前检查** and select **运行检查** to check a sample flow at 390px and 1280px.
 4. Select **三文件 ZIP**. Unzip and open `PREVIEW.html` to compare layouts and read both documents offline.
 
 | Goal | Try |
 | --- | --- |
-| Test a multi-step journey | [Select, review and cancel a court booking](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile) |
+| Test a multi-step journey | [Select, review and cancel a court booking](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&flow=steps-0-1-1&device=mobile) |
 | Sample a screenshot | Use **从参考截图提取配色** for six editable color roles. The image stays on the device |
 | Integrate a prototype | **工程接入** exports React and Vue iframe previews and Tailwind themes. Court bookings also include native slot pickers |
-| Compare working designs | [Try three versions of the same court booking page](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design). Apply a visual change while keeping the current selection |
+| Compare working designs | [Try three versions of the same court booking page](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile&compare=design). Apply a visual change while keeping the current selection |
 | Bring your own theme | Paste CSS variables under **沿用项目 CSS 变量**, review the changes and check text contrast before applying |
-| Try a specific flow | [Book a court](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile) · [Compare refund rates](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=rates) · [Restock alerts](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=shoes&device=mobile) · [Renew a book](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=books) |
+| Try a specific flow | [Book a court](https://tomorrow-wksp.github.io/gallery/pages.html?scene=court&device=mobile) · [Compare refund rates](https://tomorrow-wksp.github.io/gallery/pages.html?scene=rates) · [Restock alerts](https://tomorrow-wksp.github.io/gallery/pages.html?scene=shoes&device=mobile) · [Renew a book](https://tomorrow-wksp.github.io/gallery/pages.html?scene=books) |
 | Reuse design tokens | Edit spacing, type and radius under **设计参数与 CSS**, then download CSS |
 | Find a layout | [13 interactive scenarios](skills/frontend-design-spec/references/studio.md) |
-| Compare mobile dialogs | [M04 and M05 side by side](https://lgl127498.github.io/frontend-design-spec/gallery/?compare=M04,M05&device=mobile&live=1) |
-| Inspect a complete handoff | [Prototype](https://lgl127498.github.io/frontend-design-spec/demo/PREVIEW.html), [revision guide](examples/04-live-set/GUIDE.md) and [specification](examples/04-live-set/DESIGN.md) |
+| Compare mobile dialogs | [M04 and M05 side by side](https://tomorrow-wksp.github.io/gallery/?compare=M04,M05&device=mobile&live=1) |
+| Inspect a complete handoff | [Prototype](https://tomorrow-wksp.github.io/demo/PREVIEW.html), [revision guide](examples/04-live-set/GUIDE.md) and [specification](examples/04-live-set/DESIGN.md) |
 | Continue on another device | Save a JSON file under **保存与恢复方案**, then import it on the other device |
 
 The studio matches briefs locally against built-in examples. Its interface and sample documents are in Chinese. The Skill asks your assistant to adapt the design to your project and respond in your language.
 
+</details>
+
 ## Install in your project
 
-These are two installation examples. The online studio defaults to plain text prompts. The v0.28.0 offline archive still uses Skill commands. File access depends on your assistant and its permissions. For regular chat, use the plain text prompt above.
+These are two installation examples. The online studio defaults to plain text prompts. File access depends on your assistant and its permissions. For regular chat, use the plain text prompt above.
 
 **Codex** · Run in the project directory with Git, Node.js 22.20+ and npm. This copies the default branch and skips confirmation. Back up any existing installation.
 
@@ -58,7 +86,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.28.0/frontend-design-spec-v0.28.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.0/frontend-design-spec-v0.29.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.

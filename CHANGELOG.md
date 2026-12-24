@@ -1,5 +1,10 @@
 # 变更记录
 
+## 0.29.0 — 2026-12-24
+
+- [36 款交互动效与新首页](docs/releases/v0.29.0.md)。[在线试用](https://tomorrow-wksp.github.io/)六款精选动效，在动效库内慢放、重播、对比无动效版本，复制可编辑的提示词。
+- Skill 支持按名称、类别和 FX 编号查询，保留离线演示及原有组件、方案分享链接。
+
 ## 0.28.0 — 2026-12-15
 
 - [分享方案对比链接、卡片和整页 PNG](docs/releases/v0.28.0.md)。[打开三版球场预约](https://lgl127498.github.io/frontend-design-spec/gallery/pages.html?scene=court&device=mobile&compare=design&options=VS04,VS02)，复制对比链接，让接收方看到相同的预设顺序。选定后可下载 1080 × 1440 方案卡片或两倍尺寸的整页效果图。

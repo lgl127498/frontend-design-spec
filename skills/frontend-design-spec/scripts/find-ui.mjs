@@ -3,6 +3,7 @@ import { existsSync, realpathSync } from 'node:fs';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {deliveryPlan,reply} from './display.mjs';
+import motion from '../ui-library/motion-index.js';
 import ui from '../ui-library/search.js';
 
 export const base=new URL('../ui-library/',import.meta.url);
@@ -38,6 +39,25 @@ if(process.argv[1]&&existsSync(process.argv[1])&&realpathSync(process.argv[1])==
    if(option('export'))await exportPage(report,option('export'));
    console.log(args.includes('--reply')?suggestionReply(report,capabilities):JSON.stringify(report,null,2));
   }catch(e){console.error(e.message);process.exitCode=1}
+ }else if(motion.lookup(query).explicit){
+  const {items,unknown}=motion.lookup(query);
+  const results=items.map(v=>({...v,code:v.id,prompt:motion.prompt(v)}));
+  const gallery=fileURLToPath(new URL('motion.html',base));
+  const report={kind:'motion',gallery,total:results.length,unknown,results};
+  if(!args.includes('--offline')&&site){
+   const root=new URL(option('site')??process.env.FDS_GALLERY_BASE??'https://tomorrow-wksp.github.io/');
+   if(root.protocol!=='https:'||root.username||root.password||root.search||root.hash)throw Error('Use an HTTPS site root without credentials, query or hash');
+   if(!root.pathname.endsWith('/'))root.pathname+='/';
+   report.url=new URL('gallery/motion.html'+(results.length?'#'+results[0].id:''),root).href;
+  }
+  if(args.includes('--reply')){
+   const lines=results.map(v=>v.id+' · '+v.name+'（'+v.group+'，'+v.ms+'ms） '+v.hint);
+   if(unknown.length)lines.unshift('未找到 '+unknown.join('、'));
+   if(results.length)lines.unshift(report.url?'[在线试用 '+results[0].id+']('+report.url+')':'打开 [交互动效库]('+gallery+')，按名称或编号搜索。');
+   if(results.length===1)lines.push('',results[0].prompt);
+   console.log(lines.join('\n'));
+  }else console.log(JSON.stringify(report,null,2));
+  if(!items.length||unknown.length)process.exitCode=1;
  }else if(isPageQuery(query)){
   try{
    const report=pagePlan(query,{device,capabilities,mode:option('mode'),site:args.includes('--offline')?undefined:site});
