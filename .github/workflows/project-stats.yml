@@ -1,0 +1,23 @@
+name: Daily project statistics
+on:
+  schedule:
+    - cron: '17 16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/project-stats.yml, scripts/project-stats.mjs]
+permissions:
+  contents: write
+concurrency: project-statistics
+jobs:
+  snapshot:
+    if: github.repository == 'lgl127498/frontend-design-spec' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node scripts/project-stats.mjs --publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
