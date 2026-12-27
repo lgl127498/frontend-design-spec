@@ -17,7 +17,7 @@ export async function buildSite(folder,config){
   await mkdir(join(target,'..'),{recursive:true});
   await copyFile(src,target);
  }
- const paths=['motion-index.js','cases.js','artwork.js','setup.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','search.js','catalog.js',
+ const paths=['directions-bean.html','directions-post.html','directions-tide.html','field.html','polish-cases.js','motion-index.js','cases.js','artwork.js','setup.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','search.js','catalog.js',
   ...items.flatMap(x=>[x.preview,x.mobilePreview,x.source]),...groups.map(g=>g.comparison),
   ...Object.values(sheets).flatMap(devices=>Object.values(devices).flat().map(s=>s.image))];
  for(const file of paths)await copy(file,'gallery/'+file);
@@ -32,6 +32,8 @@ export async function buildSite(folder,config){
  const workspace=await readFile(new URL('workspace.html',base),'utf8');
  await writeFile(join(folder,'gallery/workspace.html'),instrument(workspace));
  const gallery=await readFile(new URL('library.html',base),'utf8');
+ const polish=await readFile(new URL('polish.html',base),'utf8');
+ await writeFile(join(folder,'gallery/polish.html'),polish.replace('href="library.html"','href="index.html"'));
  const cases=await readFile(new URL('cases.html',base),'utf8');
  await writeFile(join(folder,'gallery/cases.html'),instrument(cases.replace('href="library.html"','href="index.html"')));
  const motion=await readFile(new URL('motion.html',base),'utf8');

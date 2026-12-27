@@ -1,9 +1,9 @@
 ---
 name: frontend-design-spec
 license: MIT
-description: Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Choose from 36 playable UI motion examples and 100 components, tune design tokens, edit one region or check a flow on mobile and desktop. 用于前端页面设计、交互原型、设计规格与修改指引。可试用 36 款交互动效、查询 100 款组件样式、生成动效提示词、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
+description: Review and refine existing UI, preserving brand and interaction with before/after checks. Explore multiple brand directions, develop distinct page compositions and task-specific interactions. Turn a UI brief into an interactive HTML prototype, a design spec and a revision guide. Choose from 36 playable UI motion examples and 100 components, tune design tokens, edit one region or check a flow on mobile and desktop. 用于品牌视觉、多方案设计、艺术方向、视觉创意、审美提升、原创 UI 设计、差异化设计、去 AI 味、消除塑料感、设计诊断、保留原风格微调、视觉精修、前端页面设计、交互原型、设计规格与修改指引。可试用 36 款交互动效、查询 100 款组件样式、生成动效提示词、按需求选布局、调整设计参数、局部修改及核对手机与桌面流程。
 metadata:
-  version: "0.29.1"
+  version: "0.30.0"
 ---
 
 # Frontend Design Spec
@@ -25,6 +25,8 @@ For a blind evaluation, freeze the tasks and scoring before looking at outputs. 
 
 ## Compare alternatives and fit an existing project
 
+For a specific brief requesting multiple creative routes, use [brand directions](references/brand-directions.md) instead of the single-variable comparison below. Keep business behavior constant and vary art direction as a coherent whole.
+
 When asked to compare page designs, keep the task, copy, dataset and viewport fixed. Show the current design and up to two working alternatives. Change one dimension per alternative and describe the visible tradeoff. Honor locked choices and exclusions even when that leaves fewer options. For a built-in sample, use the [studio comparison](references/studio.md#对比方案) only when it fits the constraints. For custom work render the actual alternatives in the preview or show their real screenshots. Do not silently apply a winner.
 
 For sharing, use the [studio export rules](references/studio.md#分享效果). Distinguish a link to interactive presets from a static PNG with local styling. Keep project copy out of shared media unless requested.
@@ -39,6 +41,16 @@ For reference screenshots, distinguish sampled colors and observed hierarchy fro
 
 For an existing project, inspect the relevant page, shared components, active theme, CSS variables and breakpoints first. Map the proposed properties to existing tokens and reuse the nearest component. List any conflicting values and the scope of each override. Compare the same interaction before and after, checking both viewport sizes. Keep unrelated files, data, routes, permissions, focus and form state intact. See [project styling](references/studio.md#沿用项目样式).
 
+## Visual quality
+
+For a design critique, a generic-looking UI, 去 AI 味 or a request for polish, read [the visual review workflow](references/polish.md). Use [eight isolated examples](ui-library/polish.html) or [four live page comparisons](ui-library/field.html) for instruction. Before editing, name the task, the visual features to protect and an observable problem. Treat explicit user choices as the baseline for this project only. Preserve purposeful character, including playful color, expressive type, bold borders and motion. Never optimize the number of colors, cards or effects as a goal. Compare at matching states. Pair each change with a cost to check, such as target size versus readable rows, or earlier actions versus artwork size. For blind comparisons, freeze the criteria first, conceal version labels and separate automated checks, reviewer preferences and retests. Keep the original where the trial loses clarity, identity or function, or has no demonstrated benefit. Match the user’s scope. Use the actual project baseline for edits. Keep review-only work read-only. Never infer AI authorship from appearance.
+
+For a new product or an explicit request for a distinct direction, including preview-only work, read [original design decisions](references/originality.md) and [the new-page checks](references/polish.md#从零生成) before choosing a preset. Set aside the most predictable theme and composition. Compare two structurally different approaches with the same content. Build one distinctive, working visual relationship into the main task itself. Verify it with a changed value and a small viewport. Preserve familiar controls, accuracy and the user's existing design system. Keep the process out of the UI.
+
+For fresh pages, visual exploration or an explicit art direction request, also read [art direction](references/art-direction.md). Make a deliberate choice about the dominant shape, type rhythm, color areas and the role of imagery. Let the material influence the layout. Compose the wide view independently and check the sparsest meaningful state as well as the default. Inspect real renders at thumbnail and reading size when possible, refine the weakest detail and protect useful brand expression even when it serves an emotional purpose.
+
+Apply the eight checks silently before handing off any new or changed UI, including quick previews. Fix relevant problems within scope, preserve the requested style, and report material limitations. Do not add files to a three-file delivery for this pass.
+
 ## Interaction motion
 
 For motion or micro-interaction requests, lead with the playable [motion gallery](ui-library/motion.html) and matching FX code. Use `node scripts/find-ui.mjs "列表动效" --reply` or a code such as `FX24` from this Skill's directory. See [motion selection](references/motion.md) for all 36 examples across buttons, navigation, dialogs, lists, feedback and transitions. With link support, use `--caps=link` to link to the selected live motion example. For offline use, give a plain local file link and the search term. Support replay, half speed and comparison with motion off. Preserve final state, cancellation, keyboard and reduced-motion behavior. A demo timer cannot confirm business success.
@@ -47,6 +59,9 @@ For motion or micro-interaction requests, lead with the playable [motion gallery
 
 Honor explicit deliverables, paths and exclusions before defaults. A request for advice or evaluation alone does not authorize creating files. Interpret these optional leading words after the skill name as modes, not as a required CLI syntax:
 
+- **directions** (多种品牌方向、同一需求做几版): follow [brand directions](references/brand-directions.md). Honor the requested count and format. For working alternatives, default to three independently usable interpretations in a switchable preview. Advice alone stays in chat. This mode takes precedence over catalog lookup for custom multi-direction briefs.
+- **audit** (设计诊断、评估、只看问题): inspect without editing. Prioritize concrete evidence, its effect on a task, a scoped fix and an acceptance check. For a generic query, show the relevant examples only.
+- **polish** (精修、去 AI 味、降低塑料感): use the edit workflow on the named target. Try the smallest change first. Compare the original with the trial at the affected breakpoints and state the decision, tradeoff, verification and rollback. Limit an approved change to the screens where it helps. If only a screenshot is supplied, label any reconstruction and avoid claiming a project edit.
 - **recommend** (also when asked which design fits a brief): follow [recommendation guidance](references/recommend.md). Give a concrete layout, relevant catalog examples, visual parameters, rationale and a testable acceptance step. Treat local matching as a starting point and verify user constraints. For full and edit requests use this reasoning within the requested mode. Recommendation alone creates no files and changes no project.
 - **styles** (also the default for a bare component name such as “侧边菜单栏” or “sidebar”, a request for variants, or a visual choice): follow [visual selection](references/style-selection.md). Use [chat display rules](references/display.md). Lead with the matching real screenshots in the reply when supported. For an interactive comparison or a request to try catalog samples, stay in styles mode and use the offline gallery or standalone HTML export. Apply the scope rules below before inspecting any project. Explain tradeoffs and supply a copyable prompt. Do not modify the user's current design until they request an edit.
 - **full** (default for a page or flow): produce exactly `DESIGN.md`, `GUIDE.md`, `PREVIEW.html` in one task directory. Include a visual design modification guide and an offline reading view for the documents. Start the handoff with the preview.

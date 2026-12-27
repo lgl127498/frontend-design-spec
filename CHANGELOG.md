@@ -1,5 +1,16 @@
 # 变更记录
 
+## 0.30.0 — 2026-12-27
+
+- 新增 [directions 多方案模式](skills/frontend-design-spec/references/brand-directions.md)。用同一份内容探索不同品牌方向，可离线切换与试用，保留各版操作状态。
+- 增加[视觉创意与校样](skills/frontend-design-spec/references/art-direction.md)，从图文比例、断行、色彩面积和素材取景判断成品。视觉偏好、辨识度和易用性分开评。
+- 增加[原创设计方法](skills/frontend-design-spec/references/originality.md)。从任务关系推导构图和交互，支持盲选时在初始与操作后截图之间切换。
+- 新页面优先按用户要做的判断选择结构。增加跨状态核对、重复强调和无数据依据的图形检查。
+- 增加[设计诊断与精修](skills/frontend-design-spec/references/polish.md)、八组 HTML 对照、浏览器样式检查和离线对照生成工具。
+- 首页采用保留紫色标题、手绘下划线与彩色卡片的微调版，改善小屏换行与窄屏操作。
+- 新增[四组整页对照](skills/frontend-design-spec/ui-library/field.html)，切换版本保留操作。增加指定样式保护检查，支持仅修局部断点或保留原版。
+- 离线对照支持匿名 A/B 选择、原尺寸查看和统一揭晓。增加图片尺寸、首屏完整条数的可选检查，区分首次盲测、复测和保留样本。
+
 ## 0.29.1 — 2026-12-25
 
 - [更新 LGL 标志](docs/releases/v0.29.1.md)。首页、交互动效库、组件图鉴、Design Studio 和离线样件统一采用黑底银白连笔图标。

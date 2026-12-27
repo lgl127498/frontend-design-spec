@@ -2,9 +2,19 @@
 
 **Try 36 interactive UI motion demos and copy a prompt for your AI assistant.** Drag a list item, release a hold button early or tap a landscape to reveal the night sky. No account or installation required.
 
-[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip) · [简体中文](README.md)
+[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [简体中文](README.md)
 
 [![Six interactive motion examples](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
+
+## One brief, three directions
+
+[Edit a postcard](https://tomorrow-wksp.github.io/gallery/directions-post.html) · [Explore chocolate](https://tomorrow-wksp.github.io/gallery/directions-bean.html) · [Read a simulated tide table](https://tomorrow-wksp.github.io/gallery/directions-tide.html)
+
+Use `$frontend-design-spec directions` in v0.30.0 for [three art directions for the same brief](skills/frontend-design-spec/references/brand-directions.md). Try “Create three working homepages for a neighborhood repair studio. Keep the same content and inquiry flow. Put all three in one offline preview.” Ask for concepts only to keep the work in chat.
+
+## Review an existing interface
+
+v0.30.0 adds [four interactive page comparisons](skills/frontend-design-spec/ui-library/field.html), [eight visual comparisons](skills/frontend-design-spec/ui-library/polish.html) and an [offline review workflow](skills/frontend-design-spec/references/polish.md). Open the HTML locally. Try `$frontend-design-spec audit` for a read-only review or `$frontend-design-spec polish` for a scoped edit with matching before and after views. For a fresh page, [develop a distinctive composition](skills/frontend-design-spec/references/originality.md), weigh two layouts against the same decision, [choose the art direction](skills/frontend-design-spec/references/art-direction.md) through type, framing and color balance, then check the changed state and what the graphics actually represent. Set `"proof":true` for thumbnail and grayscale review. Use `blind: true` to shuffle screenshot pairs and hide version labels until reveal. Optional size and density checks catch tradeoffs.
 
 ## Pick an interaction
 
@@ -86,7 +96,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
+[Download the ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip). Extract the entire `frontend-design-spec/` folder into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Start a new session. In Claude Code use `/` in place of `$`.
 
 ```text
 $frontend-design-spec full Design a mobile yoga booking page. Let people pick a date and a time, then join a waitlist if the class is full.

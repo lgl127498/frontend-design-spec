@@ -2,9 +2,36 @@
 
 **36 款可以亲手试的 UI 动效，每款都带可复制的 AI 提示词。** 试试拖拽排序、长按蓄力和昼夜切换，找到想要的手感，再让常用的 AI 把它用在你的项目里。
 
-[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip) · [English](README.en.md)
+[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [English](README.en.md)
 
 [![六类真实交互动效演示，点击进入动效库](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
+
+## 同一个需求，想看三种设计？
+
+v0.30.0 增加 [directions 模式](skills/frontend-design-spec/references/brand-directions.md)。保留品牌和核心操作，分别设计构图、文字节奏和图像。每组都有三种能直接试用的设计。
+
+[编辑明信片](https://tomorrow-wksp.github.io/gallery/directions-post.html) · [挑选巧克力](https://tomorrow-wksp.github.io/gallery/directions-bean.html) · [查看模拟潮汐](https://tomorrow-wksp.github.io/gallery/directions-tide.html)
+
+```text
+$frontend-design-spec directions 给社区修复工作室做三种艺术方向的首页，保留同一批内容和咨询入口。生成一个能切换并试用三版的离线预览。
+```
+
+看完可以继续说「沿用 B 的构图和字体，保留现有品牌标志，把咨询入口放到手机首屏」。只想讨论构思时，加上「只给提案，不写代码」。
+
+## 页面看起来太像模板？
+
+v0.30.0 支持保留原风格的微调。打开[四组可交互的整页对照](skills/frontend-design-spec/ui-library/field.html)，选一个鞋码或勾选订单，再切换原版和微调方案，操作状态会保留。也可以查看[八组局部精修](skills/frontend-design-spec/ui-library/polish.html)。下载后可用浏览器离线打开。
+
+```text
+$frontend-design-spec audit 检查当前页面的视觉层级和操作阻碍，只给建议。
+$frontend-design-spec polish 只精修首页的动效选择区，保留文案和交互，给出手机与桌面对照。
+```
+
+从零设计时，按[原创设计方法](skills/frontend-design-spec/references/originality.md)用同一批内容比较两种不同结构，用[视觉创意与校样](skills/frontend-design-spec/references/art-direction.md)确定画面重心、标题断句、色彩比例与素材取景，再检查小屏、状态变化与图形依据。本地对照工具设置 `"proof":true`，可以切换缩略图和灰度视图。[查看新页面的设计检查](skills/frontend-design-spec/references/polish.md#从零生成)。
+
+需要独立比较时，可用 `blind: true` 随机排列两版截图。先选偏好再揭晓，同时检查图片尺寸与首屏条数。
+
+[查看诊断方法与离线对照工具](skills/frontend-design-spec/references/polish.md)
 
 ## 选一个动作，马上试用
 
@@ -88,7 +115,7 @@ npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-sp
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry
 ```
 
-[下载 v0.29.1](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.29.1/frontend-design-spec-v0.29.1-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
+[下载 v0.30.0](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip)，解压并将整个 `frontend-design-spec/` 文件夹放到项目的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。新开会话，选择一条指令试用。Claude Code 将开头的 `$` 换为 `/`。
 
 ```text
 $frontend-design-spec full 为瑜伽馆设计手机预约页，先选日期和时段，满员时可以候补。
@@ -110,14 +137,14 @@ $frontend-design-spec recommend 运营团队每天查看销售额排名，桌面
 使用 Node.js 18+。将示例路径替换成已有项目目录，按宿主选择一条安装命令。
 
 ```bash
-git clone --branch v0.29.1 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
+git clone --branch v0.30.0 --depth 1 https://github.com/lgl127498/frontend-design-spec.git
 cd frontend-design-spec
 node scripts/install-skill.mjs --client codex --project "/你的项目路径"
 # 使用 Claude Code 时改用下行
 # node scripts/install-skill.mjs --client claude --project "/你的项目路径"
 ```
 
-脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.29.1 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
+脚本仅复制项目文件，遇到内容不同的旧版本会停止，保留原目录。v0.30.0 已验证两种目录的安装和重复安装。跨宿主生成验证范围请见[兼容性记录](docs/compatibility.md)。
 
 </details>
 

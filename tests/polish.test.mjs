@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,rm,copyFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {compare} from '../skills/frontend-design-spec/scripts/compare-ui.mjs';
+test('Comparison is portable, escapes user copy and rejects mismatched frames',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'polish-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cfg=join(dir,'views.json');
+ const view={label:'<b>mobile',before:'old.png',after:'new.png',note:'</p><script>oops</script>'};
+ const set=()=>writeFile(cfg,JSON.stringify({title:'A & B',views:[view]}));
+ await copyFile('skills/frontend-design-spec/assets/lgl.png',join(dir,'old.png'));
+ await copyFile('docs/media/motion-cover.png',join(dir,'new.png'));
+ await set();
+ await assert.rejects(compare(cfg),/matching viewport/);
+ view.after=view.before;
+ await set();
+ const html=await compare(cfg);
+ assert.equal(html.match(/data:image\/png;base64/g).length,2);
+ assert.doesNotMatch(html,/<script>oops|<b>mobile|old\.png/);
+ assert.match(html,/A &#38; B/);
+});
+
+import {checkStyle} from '../skills/frontend-design-spec/scripts/check-style.mjs';
+import field from '../skills/frontend-design-spec/ui-library/polish-cases.js';
+test('Brand checks distinguish a visual regression, a missing baseline and an intended move',()=>{
+ const a={viewport:[390,844,1],scope:'body',reducedMotion:true,items:[{selector:'h1',pseudo:'',samples:[{shown:true,style:{color:'blue'},box:[12,0,180,44]}]}]};
+ const b=structuredClone(a);
+ b.items[0].samples[0].box[0]=20;
+ assert.equal(checkStyle(a,b).matched,true);
+ b.items[0].samples[0].style.color='black';
+ assert.equal(checkStyle(a,b).differences[0].property,'color');
+ b.items[0].samples=[];
+ assert.equal(checkStyle(a,b).matched,false);
+ assert.equal(checkStyle(b,b).unverified.length,1);
+ assert.throws(()=>checkStyle(a,{...a,viewport:[320,568,1]}),/matching/);
+});
+test('Page trials preserve studio logic and only inject the one scoped stylesheet',()=>{
+ for(const [key,value] of Object.entries(field.cases)){
+  assert.equal(field.html(key,true).replace(value.css,''),field.html(key));
+  assert.ok(value.keep&&value.test&&value.cost&&value.verdict);
+ }
+ assert.throws(()=>field.html('__proto__'),/Unknown/);
+});
+test('Device groups keep matching scenes separate and escape device labels',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'polish-device-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cfg=join(dir,'views.json');
+ await copyFile('skills/frontend-design-spec/assets/lgl.png',join(dir,'test.png'));
+ const view={label:'Preview',before:'test.png',after:'test.png'};
+ const set=device=>writeFile(cfg,JSON.stringify({title:'Demo',views:[{...view,device:'<Phone>'},{...view,device}]}));
+ await set('Desktop');
+ const html=await compare(cfg);
+ assert.match(html,/data-group="1" hidden/);
+ assert.doesNotMatch(html,/<Phone>/);
+ await set();
+ await assert.rejects(compare(cfg),/each view/);
+});
+test('Optional retention checks catch smaller artwork and fewer framed rows at the same viewport',()=>{
+ const sample=(y=0)=>({shown:true,style:{color:'blue'},box:[8,y,100,12]});
+ const a={viewport:[390,844,1],scope:'body',items:[{selector:'.row',samples:[sample(),sample(20)],retain:{width:.75,height:.75,inView:.8}}]};
+ const b=structuredClone(a);
+ const item=b.items[0];
+ item.samples[0].box=[8,0,75,9];
+ assert.equal(checkStyle(a,b).matched,true);
+ item.samples[0].box=[8,0,74,8];
+ item.samples[1].box[1]=835;
+ assert.deepEqual(checkStyle(a,b).differences.map(x=>x.property),['width','height','inView']);
+ item.samples[0].box[0]=-1;
+ assert.equal(checkStyle(b,b).unverified.length,1);
+ item.retain.width=1.1;
+ assert.throws(()=>checkStyle(a,b),/Mismatched/);
+ assert.throws(()=>checkStyle(b,b),/Invalid/);
+});
+test('Blind pairs conceal the notes and version captions until reveal',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'blind-pair-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cfg=join(dir,'views.json');
+ await copyFile('skills/frontend-design-spec/assets/lgl.png',join(dir,'test.png'));
+ const set=blind=>writeFile(cfg,JSON.stringify({blind,title:'Review',views:[{label:'Book',before:'test.png',after:'test.png',note:'</p><script>oops</script>'}]}));
+ await set('false');
+ await assert.rejects(compare(cfg),/boolean/);
+ await set(true);
+ const html=await compare(cfg);
+ assert.match(html,/<p hidden>/);
+ assert.match(html,/data-pick="tie"/);
+ assert.doesNotMatch(html.split('<script>')[0],/原版|微调方案|test\.png/);
+ assert.doesNotMatch(html,/<script>oops/);
+ assert.match(html,/originals=\[[01]\]/);
+});
+test('State comparison pairs each changed capture with the same anonymous side',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'blind-state-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cfg=join(dir,'views.json');
+ const view={label:'Example',before:'first.png',after:'first.png'};
+ await copyFile('skills/frontend-design-spec/assets/lgl.png',join(dir,'first.png'));
+ await copyFile('docs/media/motion-cover.png',join(dir,'wide.png'));
+ const set=changed=>writeFile(cfg,JSON.stringify({blind:true,title:'Test',views:[{...view,changed}]}));
+ await set({before:'first.png'});
+ await assert.rejects(compare(cfg),/both changed/);
+ await set({before:'first.png',after:'wide.png'});
+ await assert.rejects(compare(cfg),/across states/);
+ await set({before:'first.png',after:'first.png'});
+ const html=await compare(cfg);
+ assert.equal(html.match(/data-other="data:image/g).length,2);
+ assert.equal(html.match(/data-state="1"/g).length,1);
+});
+test('Visual proof controls are optional and require a boolean',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'proof-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const cfg=join(dir,'views.json');
+ await copyFile('skills/frontend-design-spec/assets/lgl.png',join(dir,'test.png'));
+ const set=proof=>writeFile(cfg,JSON.stringify({title:'Proof',proof,views:[{label:'Page',before:'test.png',after:'test.png'}]}));
+ await set('false');
+ await assert.rejects(compare(cfg),/boolean proof/);
+ await set();
+ assert.doesNotMatch(await compare(cfg),/data-proof="/);
+ await set(true);
+ assert.equal((await compare(cfg)).match(/data-proof="/g).length,2);
+});

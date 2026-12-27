@@ -1,6 +1,6 @@
 interface:
   display_name: "Frontend Design Spec · 前端设计"
-  short_description: "从一句需求生成可交互原型、设计规格和修改指引，也可对比组件样式"
+  short_description: "从一句需求探索多种品牌方向，生成可交互原型、规格与修改指引，也可诊断和精修现有页面"
   icon_small: "./assets/lgl.png"
   icon_large: "./assets/lgl.svg"
   brand_color: "#5448F5"

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计精修 · Frontend Design Spec</title>
+<link rel="icon" href="../assets/lgl.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,sans-serif;color:#20201c;background:#fafaf7;--line:#deded7;--rust:#aa3d20}
+main,header{width:min(1140px,92%);margin:auto}
+header,.flex,.tools,.caption,.sample .row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid var(--line);font-weight:680}
+header span{display:flex;align-items:center;gap:10px;letter-spacing:-.5px}
+button,a,select,textarea{font:inherit;color:inherit}
+a{text-decoration:none;font-size:14px;font-weight:500}
+button,select{border:0;background:transparent;cursor:pointer;min-height:42px;padding:0 12px;border-radius:7px}
+button:hover,a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #235a96;outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:24px 0;font-size:clamp(24px,3vw,34px);letter-spacing:-1px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);border-block:1px solid var(--line)}
+nav button{border-radius:0;min-height:52px;padding:0 4px}
+nav button[aria-pressed=true]{box-shadow:inset 0 -3px;color:var(--rust);font-weight:650}
+nav small{margin-right:6px;font-variant-numeric:tabular-nums}
+select,.switch{display:none}
+h2{font-size:22px;margin-bottom:5px}
+#diagnosis,figcaption,small{color:#62625d}
+.tools{margin:24px 0}
+.black{background:#1e1e1b;color:white;padding:0 16px;white-space:nowrap}
+.black:hover{background:#46463f;color:white}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+figure{display:grid;grid-template-rows:auto 1fr auto}
+.caption{font-weight:650;margin-bottom:8px}
+.caption small{font-weight:400}
+.canvas{min-height:248px;display:grid;place-items:center;padding:24px 14px;background:#eeeee9;border-radius:10px}
+.sample{width:min(100%,372px);background:white;padding:22px;color:#25262c;border-radius:12px;min-width:0}
+.sample h3{font-size:17px}
+.sample p{font-size:14px;color:#64686f}
+.sample svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sample .row{gap:8px}
+.sample .row+.row{margin-top:16px}
+.sample .row em{font-size:13px;font-style:normal;color:#17674f}
+.price{font-size:24px;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.sample .cta{background:#202421;color:white;padding:8px 14px;display:inline-block;border-radius:6px;text-align:center;font-size:14px}
+.sample .subtle{border:1px solid #dadad6;padding:7px 12px;font-size:14px;border-radius:6px}
+.sample .heading{display:grid;gap:4px;margin-bottom:22px}
+.before .spacing .heading{gap:20px;margin:0 0 6px 14px}
+.before .spacing .row+.row{margin-top:3px;padding-right:24px}
+.before .palette h3{color:#8a36dd}
+.before .palette b{color:#1b55d6}
+.before .palette .row em{color:#b54410}
+.before .palette .cta,.before .priority .subtle{color:white;background:linear-gradient(110deg,#7054f6,#d441b9);border:0}
+.before .type h3{font:italic bold 22px Georgia,serif}
+.before .type .price{font:700 17px Georgia,serif}
+.before .type p{font-size:16px;font-weight:bold}
+.before .type .row span{font-size:12px;letter-spacing:2px}
+.actions{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.before .priority .actions>*{flex:auto;text-align:center}
+.before .material{border:2px solid #bcb0f5;box-shadow:0 8px 18px #8273e349;border-radius:26px}
+.before .material .row{border:1px solid #c6c5fc;border-radius:22px;padding:10px 14px;box-shadow:0 3px 7px #6250bc35}
+.chart .row{display:grid;grid-template-columns:22px 42px 1fr 36px;font-variant-numeric:tabular-nums}
+.chart i{background:#e8ebe9;height:9px}
+.chart i:after{display:block;content:"";width:var(--v);height:100%;background:#336452}
+.before .chart i,.before .chart i:after{height:16px;border-radius:24px}
+.before .chart i:after{background:var(--c)}
+.sample button{border:1px solid #ccc;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s}
+.sample button[aria-pressed=true]{background:#234c3b;color:white}
+.before .motion button[aria-pressed=true]{background:white;color:#234c3b}
+@media(prefers-reduced-motion:no-preference){
+.before .motion .play{animation:bounce .85s}
+.after .motion .play svg{animation:confirm .18s}
+@keyframes bounce{30%{transform:scale(1.1) rotate(6deg)}60%{transform:scale(.88) rotate(-5deg)}}
+@keyframes confirm{50%{transform:scale(.8)}}
+}
+figcaption{margin:12px 0 18px;font-size:14px}
+.check{padding:16px 0;border-top:1px solid var(--line);font-size:14px}
+.check strong{margin-right:12px;color:var(--rust)}
+dialog{border:none;border-radius:14px;width:min(92%,500px);padding:20px}
+dialog::backdrop{background:#1c1d2366}
+textarea{display:block;width:100%;padding:12px;min-height:176px;margin:12px 0;border:1px solid #bbb;border-radius:6px;resize:vertical}
+@media(max-width:860px){
+ nav small{display:none}.sample{padding:16px}.pair{gap:12px}.sample .actions{gap:6px}
+}
+@media(max-width:720px){
+ header{height:54px;font-size:14px}header a{font-size:13px}header img{width:26px}
+ nav,.pair figure[hidden]{display:none}select,.switch{display:block}
+ select{background:#efefe9;max-width:50%;font-size:14px}
+ h1{font-size:21px;margin:16px 0}.tools{margin:14px 0;align-items:flex-start;gap:6px}
+ h2{font-size:17px}#diagnosis,.black,.check{font-size:13px}
+ .black{padding:0 10px}.pair{display:block}
+ .switch{display:flex;gap:4px;margin-bottom:8px}.switch button{flex:1;min-height:36px}
+ .switch button[aria-pressed=true]{background:#e6e6df;font-weight:650}
+ .caption{display:none}.canvas{min-height:222px;padding:14px 10px}
+ .sample .actions>*{font-size:13px;padding:8px}
+ .tools{flex-wrap:wrap}.tools>div{flex:1;min-width:192px}
+ figcaption{margin:8px 0 12px}.check{padding:10px 0}
+}
+@media(min-width:721px) and (max-height:830px){
+ header{height:54px}h1{font-size:26px;margin:12px 0}nav button{min-height:44px}
+ .tools{margin:14px 0}.canvas{padding:12px}.sample{padding:16px}
+ .before .material .row{padding:7px 12px}.sample .row+.row{margin-top:12px}
+ figcaption{margin:8px 0 12px}.check{padding:10px 0}
+ .spacing.sample .row+.row{margin-top:16px}.before .spacing.sample .row+.row{margin-top:3px}
+}
+@media(max-width:410px){header span{font-size:0}}
+</style></head><body>
+<header><span><img src="../assets/lgl.svg" width="32" alt="">Frontend Design Spec</span><div class="flex"><a href="field.html">整页对照 ↗</a><a href="library.html">组件图鉴</a></div></header>
+<main>
+<div class="flex"><h1>设计精修</h1><select aria-label="选择精修维度"></select></div>
+<nav aria-label="精修维度"></nav>
+<div class="tools"><div aria-live="polite"><h2 id="title"></h2><p id="diagnosis"></p></div><button class="black" id="open">获取修改指令</button></div>
+<div class="switch"><button aria-pressed="true">修改前</button><button aria-pressed="false">精修后</button></div>
+<div class="pair">
+<figure class="before"><div class="caption">修改前 <small>示例数据</small></div><div class="canvas"></div><figcaption></figcaption></figure>
+<figure class="after"><div class="caption">精修后 <small>示例数据</small></div><div class="canvas"></div><figcaption></figcaption></figure>
+</div>
+<p class="check"><strong>怎么验收</strong><span id="check"></span></p>
+</main>
+<dialog aria-labelledby="editTitle"><div class="flex"><b id="editTitle">给 AI 的修改指令</b><button id="close">关闭</button></div>
+<textarea aria-label="修改指令"></textarea><div class="flex"><small role="status"></small><button class="black" id="copy">复制指令</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const head=(t,p)=>'<div class="heading"><h3>'+t+'</h3><p>'+p+'</p></div>';
+const row=(a,b)=>'<div class="row"><span>'+a+'</span>'+b+'</div>';
+const order=head('陶艺体验课','周六 14:00 – 16:00 · 2 人')+row('课程费用','<b>¥ 320</b>')+row('优惠券','<em>− ¥ 40</em>')+row('应付金额','<b>¥ 280</b>');
+const stats=head('本月订阅收入','6 月 1 日至 30 日')+row('已到账','<b class="price">¥ 12,640.00</b>')+row('比上月','<em>增加 8.4%</em>');
+const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+const chart=good=>head('本周新订单','按来源统计 · 共 100 单')+
+ ['门店','官网','电话'].map((s,i)=>'<div class="row">'+(good?svg(['M4 10v10h16V10M3 10l2-6h14l2 6H3zM9 20v-6h6v6','M3 5h18v14H3zM3 9h18M6 7h1','M6 3h3l2 5-3 2q1 4 6 6l2-3 5 2v4q0 3-6 1Q4 16 3 6q0-3 3-3'][i]):['🏬','🌐','☎️'][i])+s+'<i style="--v:'+ [54,31,15][i]+'%;--c:'+['#9271fa','#ff9655','#33b9c9'][i]+'"></i><b>'+[54,31,15][i]+'</b></div>').join('');
+const cases=[
+ ['spacing','间距','费用数字为什么对不齐？','账单里的三行金额需要逐行比较。',order,'标题和金额各有一条起点，优惠金额向左漂移。','标题和明细共用左边线，金额右对齐。组内间隔 4px，明细间隔 16px。','把金额换成长数字，核对小数点和右边线。'],
+ ['palette','色彩','同一张卡里，哪里需要颜色？','优惠信息是此处唯一需要重点提示的状态。',order+row('','<span class="cta">确认预约</span>'),'标题、价格、优惠和操作各用一种强调色。','正文回归中性色。优惠保留颜色和减号，主要操作用实心底。','切换到灰度，金额、优惠和操作仍能分辨。'],
+ ['type','排版','先看金额，再读统计周期','财务摘要需要区分指标名称和实际数值。',stats,'日期与数字字重相近，日期反而占据更多注意力。','金额使用 24px 等宽数字，日期回到 14px 常规字重。','切换 1 和 8，检查金额列宽是否稳定。'],
+ ['priority','层级','保存、取消和发布怎么排？','用户校对完活动内容后，主要任务是发布。',head('周末陶艺课','活动页已校对 · 8 个名额')+'<div class="actions"><span>取消</span><span class="subtle">存草稿</span><span class="cta">发布活动</span></div>','草稿的渐变填色比发布更突出。','发布使用唯一的实心按钮，草稿使用描边，取消保留文字。','仅看按钮区域，检查主次和退出路径。'],
+ ['material','容器','账单需要几层边框？','同一订单的三行明细属于一个阅读单元。',order,'每一行都有描边和阴影，看起来像可点击卡片。','保留订单外层，用行距分隔明细。保留实际控件需要的边界。','逐项核对可点击区域与静态信息的区分。'],
+ ['chart','图表','哪种渠道的订单最多？','对比同一指标时，先看条形长度和数值。',chart,'图标来自不同字形，三种颜色增加辨认负担。','统一线性图标和条形颜色。长度共用零点与比例，保留精确数字。','核对条形顺序、单位与合计，颜色不能成为唯一线索。'],
+ ['copy','文案','预约之后还需要做什么？','示例记录为周六 14:00 的陶艺课，地点为二楼教室。',good=>good?head('已预约周六的陶艺课','14:00 开课，请到二楼教室。'):head('开启你的美好旅程','预约成功，精彩体验即将启程。'),'成功提示缺少下一步所需的信息。','用真实字段说明对象、时间、地点。没有提供的内容保留待确认。','从原始记录逐字核对时间和地点，避免编造规则。'],
+ ['motion','交互','点过收藏，结果还在吗？','试着点两次按钮，或使用键盘空格键。','<button aria-pressed="false">'+svg('M6 3h12v18l-6-4-6 4Z')+'<span>收藏课程</span></button>','大幅晃动后只留下细微色差，状态难辨。','图标轻缩 180ms，文字和底色持续显示收藏状态。减少动态效果时直接更新。','重复点击可取消，焦点保留。开启减少动画后核对最终状态。']
+];
+const mobile=matchMedia('(max-width:720px)');
+let index=0,side=0;
+function layout(){
+ all('figure').forEach((el,i)=>el.hidden=mobile.matches&&i!==side);
+ all('.switch button').forEach((el,i)=>el.setAttribute('aria-pressed',i===side));
+}
+function render(){
+ const n=cases.findIndex(v=>v[0]===location.hash.slice(1));
+ index=n<0?0:n;
+ const [id,label,title,why,content,before,after,check]=cases[index];
+ $('select').selectedIndex=index;
+ all('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===index));
+ $('#title').textContent=title;$('#diagnosis').textContent=why;$('#check').textContent=check;
+ all('figure').forEach((f,i)=>{
+  f.querySelector('figcaption').textContent=i?after:before;
+  f.querySelector('.canvas').innerHTML='<div class="sample '+id+'">'+(typeof content==='function'?content(!!i):content)+'</div>';
+ });
+ all('.motion button').forEach((btn,i)=>btn.onclick=()=>{
+  const on=btn.getAttribute('aria-pressed')!=='true';
+  btn.setAttribute('aria-pressed',on);
+  if(i)btn.querySelector('span').textContent=on?'已收藏 · 取消':'收藏课程';
+  btn.classList.remove('play');void btn.offsetWidth;btn.classList.add('play');
+ });
+ $('textarea').value='$frontend-design-spec polish 只优化当前页面的「'+label+'」。先明确页面任务，保留现有品牌、可辨识的装饰和关键操作。核对是否存在类似问题（'+before+'）。如适用，参考以下方式并沿用本项目的设计参数。'+after+' 保留原始业务数据、流程和其他区域。'+check+' 给出桌面与手机同状态修改前后对比。说明收益和代价，若没有明确改善则保留原版。';
+ $('dialog small').textContent='';layout();
+}
+cases.forEach(([id,label],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML='<small>0'+(i+1)+'</small>'+label;
+ btn.onclick=()=>location.hash=id;
+ $('nav').append(btn);$('select').add(new Option(label,id));
+});
+$('select').onchange=e=>location.hash=e.target.value;
+all('.switch button').forEach((b,i)=>b.onclick=()=>{side=i;layout()});
+window.onhashchange=render;mobile.addEventListener('change',layout);
+$('#open').onclick=()=>{$('dialog small').textContent='';$('dialog').showModal()};
+$('#close').onclick=()=>$('dialog').close();
+$('textarea').oninput=()=>$('dialog small').textContent='';
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('textarea').value);$('dialog small').textContent='已复制'}
+ catch{$('textarea').select();$('dialog small').textContent='请手动复制选中的文字'}
+};
+render();
+</script></body></html>
