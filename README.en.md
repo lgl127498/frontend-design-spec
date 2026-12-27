@@ -1,37 +1,45 @@
 # <img src="skills/frontend-design-spec/assets/lgl.png" width="34" height="34" alt="LGL" align="absmiddle"> Frontend Design Spec
 
-**Try 36 interactive UI motion demos and copy a prompt for your AI assistant.** Drag a list item, release a hold button early or tap a landscape to reveal the night sky. No account or installation required.
+**Try the interaction first. Then give your AI assistant the prompt.** Explore 36 motion demos and 100 components without signing in or installing anything.
 
-[Try the homepage](https://tomorrow-wksp.github.io/?utm_source=github) · [Motion library](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Download the Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [简体中文](README.md)
+[Try drag and drop](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24) · [Compare three designs](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github) · [Browse components](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [Install](#install-in-your-project) · [ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [简体中文](README.md)
 
-[![Six interactive motion examples](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
+[![Six live UI interactions, from drag and drop to a day–night transition](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24)
+
+**Try it in 20 seconds.** Drag the last task to the top. Before you let go, press Esc to cancel. Open **查看提示词** (View prompt), copy it and tell your AI assistant what’s different about your project.
+
+> On mobile, let me drag the handle to reorder a task and swipe the text to scroll. Restore the previous order if saving fails.
+
+Star this repo to find the examples again. [Explore the interactive homepage](https://tomorrow-wksp.github.io/?utm_source=github) or [get the Skill on skills.sh](https://skills.sh/lgl127498/frontend-design-spec/frontend-design-spec).
 
 ## One brief, three directions
 
-[Edit a postcard](https://tomorrow-wksp.github.io/gallery/directions-post.html) · [Explore chocolate](https://tomorrow-wksp.github.io/gallery/directions-bean.html) · [Read a simulated tide table](https://tomorrow-wksp.github.io/gallery/directions-tide.html)
+[Edit a postcard](https://tomorrow-wksp.github.io/gallery/directions-post.html?utm_source=github) · [Explore chocolate](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github) · [Read a simulated tide table](https://tomorrow-wksp.github.io/gallery/directions-tide.html?utm_source=github)
+
+[![One chocolate tasting brief with landscape, packaging and close-up layouts](docs/media/directions-bean.png)](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github)
 
 Use `$frontend-design-spec directions` in v0.30.0 for [three art directions for the same brief](skills/frontend-design-spec/references/brand-directions.md). Try “Create three working homepages for a neighborhood repair studio. Keep the same content and inquiry flow. Put all three in one offline preview.” Ask for concepts only to keep the work in chat.
 
 ## Review an existing interface
 
-v0.30.0 adds [four interactive page comparisons](skills/frontend-design-spec/ui-library/field.html), [eight visual comparisons](skills/frontend-design-spec/ui-library/polish.html) and an [offline review workflow](skills/frontend-design-spec/references/polish.md). Open the HTML locally. Try `$frontend-design-spec audit` for a read-only review or `$frontend-design-spec polish` for a scoped edit with matching before and after views. For a fresh page, [develop a distinctive composition](skills/frontend-design-spec/references/originality.md), weigh two layouts against the same decision, [choose the art direction](skills/frontend-design-spec/references/art-direction.md) through type, framing and color balance, then check the changed state and what the graphics actually represent. Set `"proof":true` for thumbnail and grayscale review. Use `blind: true` to shuffle screenshot pairs and hide version labels until reveal. Optional size and density checks catch tradeoffs.
+v0.30.0 adds [four interactive page comparisons](https://tomorrow-wksp.github.io/gallery/field.html), [eight visual comparisons](https://tomorrow-wksp.github.io/gallery/polish.html) and an [offline review workflow](skills/frontend-design-spec/references/polish.md). The examples also work offline in the downloaded Skill. Try `$frontend-design-spec audit` for a read-only review or `$frontend-design-spec polish` for a scoped edit with matching before and after views. For a fresh page, [develop a distinctive composition](skills/frontend-design-spec/references/originality.md), weigh two layouts against the same decision, [choose the art direction](skills/frontend-design-spec/references/art-direction.md) through type, framing and color balance, then check the changed state and what the graphics actually represent. Set `"proof":true` for thumbnail and grayscale review. Use `blind: true` to shuffle screenshot pairs and hide version labels until reveal. Optional size and density checks catch tradeoffs.
 
 ## Pick an interaction
 
 | Category | Try it | More examples |
 | --- | --- | --- |
-| Buttons | [Release a hold button early](https://tomorrow-wksp.github.io/gallery/motion.html#FX12) | Jelly bounce, heart burst, magnet, ripple, shine |
-| Navigation | [Split and merge a floating menu](https://tomorrow-wksp.github.io/gallery/motion.html#FX04) | Active indicator, morphing menu, spring tabs, dock, sidebar |
-| Overlays | [Expand a cover and go back](https://tomorrow-wksp.github.io/gallery/motion.html#FX18) | Bottom sheet, blur, popover, drawer, confirmation |
-| Lists | [Drag the last item to the top](https://tomorrow-wksp.github.io/gallery/motion.html#FX24) | Dissolve, stagger, swipe to delete, reorder, expand |
-| Feedback | [Send a paper plane](https://tomorrow-wksp.github.io/gallery/motion.html#FX08) | Switch, progress, rolling numbers, checkmark, error shake |
-| Transitions | [Tap anywhere to reveal the night sky](https://tomorrow-wksp.github.io/gallery/motion.html#FX33) | Theme change, zoom, parallax, push, page flip |
+| Buttons | [Release a hold button early](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX12) | Jelly bounce, heart burst, magnet, ripple, shine |
+| Navigation | [Split and merge a floating menu](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX04) | Active indicator, morphing menu, spring tabs, dock, sidebar |
+| Overlays | [Expand a cover and go back](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX18) | Bottom sheet, blur, popover, drawer, confirmation |
+| Lists | [Drag the last item to the top](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24) | Dissolve, stagger, swipe to delete, reorder, expand |
+| Feedback | [Send a paper plane](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX08) | Switch, progress, rolling numbers, checkmark, error shake |
+| Transitions | [Tap anywhere to reveal the night sky](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX33) | Theme change, zoom, parallax, push, page flip |
 
 The demo UI and prompts are in Chinese. Choose **0.5× 慢放** for half speed or **无动效** to compare the final state without motion. Open **查看提示词**, add your constraints and choose **复制提示词**. Paste the result into your preferred AI assistant.
 
-For [FX24](https://tomorrow-wksp.github.io/gallery/motion.html#FX24), try adding this constraint.
+For [FX12](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX12), release the button early. Then try adding this requirement.
 
-> Only start reordering when I drag the handle. Keep the rest of the row scrollable. If saving fails, restore the previous order and let me retry.
+> Show progress as I hold the archive button. Cancel on early release. Include an alternative confirmation button I can use with a keyboard.
 
 With the Skill installed, ask `$frontend-design-spec Compare FX24 and FX27 for my task list.` Open `frontend-design-spec/ui-library/motion.html` offline or use the [motion index and CLI](skills/frontend-design-spec/references/motion.md).
 
@@ -82,15 +90,21 @@ The studio matches briefs locally against built-in examples. Its interface and s
 
 ## Install in your project
 
-These are two installation examples. The online studio defaults to plain text prompts. File access depends on your assistant and its permissions. For regular chat, use the plain text prompt above.
+For a regular chat, paste the prompt directly. For a supported coding agent, run **one** of the following commands in the project folder with Git, Node.js 22.20+ and npm. Back up any existing copy first.
 
-**Codex** · Run in the project directory with Git, Node.js 22.20+ and npm. This copies the default branch and skips confirmation. Back up any existing installation.
+**Standard project install** · The CLI can detect your agent or ask which one to use. By default it reports anonymous installation data to [skills.sh](https://www.skills.sh/docs/faq). Use a command below with `--no-telemetry` to opt out.
+
+```bash
+npx skills@1.12.2 add lgl127498/frontend-design-spec -p
+```
+
+**Codex · telemetry off.** Copies the default branch and skips confirmation.
 
 ```bash
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
 ```
 
-**Claude Code** · Run in the project directory. This copies the default branch and skips confirmation.
+**Claude Code · telemetry off.** Copies the default branch and skips confirmation.
 
 ```bash
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry

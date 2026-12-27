@@ -1,16 +1,24 @@
 # <img src="skills/frontend-design-spec/assets/lgl.png" width="34" height="34" alt="LGL" align="absmiddle"> Frontend Design Spec
 
-**36 款可以亲手试的 UI 动效，每款都带可复制的 AI 提示词。** 试试拖拽排序、长按蓄力和昼夜切换，找到想要的手感，再让常用的 AI 把它用在你的项目里。
+**说不清想要什么交互？先试一试，再把提示词交给你常用的 AI。** 36 款交互动效、100 款组件，打开就能用，无需登录或安装。
 
-[体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [打开交互动效库](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github) · [100 款组件](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [下载 Skill](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [English](README.en.md)
+[试拖拽排序](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24) · [对比三版巧克力页面](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github) · [浏览组件图鉴](https://tomorrow-wksp.github.io/gallery/index.html?utm_source=github) · [安装 Skill](#安装后直接说你要做什么) · [下载 ZIP](https://github.com/lgl127498/frontend-design-spec/releases/download/v0.30.0/frontend-design-spec-v0.30.0-skill.zip) · [English](README.en.md)
 
-[![六类真实交互动效演示，点击进入动效库](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github)
+[![点击试用拖拽排序，动图展示六类真实交互](docs/media/motion.gif)](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24)
+
+**用 20 秒试一次。** 把「交付」拖到「调研」前面。电脑上试试松手前按 Esc 取消。点「查看提示词」，复制给 AI，再加一句自己的要求。
+
+> 手机端只有拖住行尾手柄才排序，滑动正文仍能滚动。保存失败时恢复原顺序。
+
+点 **Star** 收藏这个库，下次选交互时更容易找到。[打开体验首页](https://tomorrow-wksp.github.io/?utm_source=github) · [在 skills.sh 查看](https://skills.sh/lgl127498/frontend-design-spec/frontend-design-spec)
 
 ## 同一个需求，想看三种设计？
 
 v0.30.0 增加 [directions 模式](skills/frontend-design-spec/references/brand-directions.md)。保留品牌和核心操作，分别设计构图、文字节奏和图像。每组都有三种能直接试用的设计。
 
-[编辑明信片](https://tomorrow-wksp.github.io/gallery/directions-post.html) · [挑选巧克力](https://tomorrow-wksp.github.io/gallery/directions-bean.html) · [查看模拟潮汐](https://tomorrow-wksp.github.io/gallery/directions-tide.html)
+[编辑明信片](https://tomorrow-wksp.github.io/gallery/directions-post.html?utm_source=github) · [挑选巧克力](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github) · [查看模拟潮汐](https://tomorrow-wksp.github.io/gallery/directions-tide.html?utm_source=github)
+
+[![同一份巧克力品鉴需求，山水、包装、整板特写三种构图](docs/media/directions-bean.png)](https://tomorrow-wksp.github.io/gallery/directions-bean.html?utm_source=github)
 
 ```text
 $frontend-design-spec directions 给社区修复工作室做三种艺术方向的首页，保留同一批内容和咨询入口。生成一个能切换并试用三版的离线预览。
@@ -20,7 +28,7 @@ $frontend-design-spec directions 给社区修复工作室做三种艺术方向�
 
 ## 页面看起来太像模板？
 
-v0.30.0 支持保留原风格的微调。打开[四组可交互的整页对照](skills/frontend-design-spec/ui-library/field.html)，选一个鞋码或勾选订单，再切换原版和微调方案，操作状态会保留。也可以查看[八组局部精修](skills/frontend-design-spec/ui-library/polish.html)。下载后可用浏览器离线打开。
+v0.30.0 支持保留原风格的微调。打开[四组可交互的整页对照](https://tomorrow-wksp.github.io/gallery/field.html)，选一个鞋码或勾选订单，再切换原版和微调方案，操作状态会保留。也可以查看[八组局部精修](https://tomorrow-wksp.github.io/gallery/polish.html)。下载后可用浏览器离线打开。
 
 ```text
 $frontend-design-spec audit 检查当前页面的视觉层级和操作阻碍，只给建议。
@@ -37,18 +45,18 @@ $frontend-design-spec polish 只精修首页的动效选择区，保留文案和
 
 | 类别 | 试试这个操作 | 更多样式 |
 | --- | --- | --- |
-| 按钮 | [按住蓄力，中途松开](https://tomorrow-wksp.github.io/gallery/motion.html#FX12) | 果冻回弹、爱心绽放、磁吸跟随、触点水波纹、流光扫过 |
-| 导航 | [点加号让菜单分开，再合拢](https://tomorrow-wksp.github.io/gallery/motion.html#FX04) | 滑动指示器、变形菜单、弹性切换、底栏浮标、折叠侧栏 |
-| 弹窗 | [点封面展开，再返回原位](https://tomorrow-wksp.github.io/gallery/motion.html#FX18) | 底部弹出、模糊过渡、锚点气泡、侧滑抽屉、弹性确认 |
-| 列表 | [把最后一项拖到第一位](https://tomorrow-wksp.github.io/gallery/motion.html#FX24) | 粒子消散、交错入场、滑动删除、列表换位、折叠详情 |
-| 反馈 | [发出纸飞机，等待打勾](https://tomorrow-wksp.github.io/gallery/motion.html#FX08) | 弹性开关、进度完成、数字滚动、成功打勾、错误抖动 |
-| 转场 | [从指尖展开夜色](https://tomorrow-wksp.github.io/gallery/motion.html#FX33) | 指尖扩散、空间缩放、视差滚动、推入返回、折页翻转 |
+| 按钮 | [按住蓄力，中途松开](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX12) | 果冻回弹、爱心绽放、磁吸跟随、触点水波纹、流光扫过 |
+| 导航 | [点加号让菜单分开，再合拢](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX04) | 滑动指示器、变形菜单、弹性切换、底栏浮标、折叠侧栏 |
+| 弹窗 | [点封面展开，再返回原位](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX18) | 底部弹出、模糊过渡、锚点气泡、侧滑抽屉、弹性确认 |
+| 列表 | [把最后一项拖到第一位](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX24) | 粒子消散、交错入场、滑动删除、列表换位、折叠详情 |
+| 反馈 | [发出纸飞机，等待打勾](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX08) | 弹性开关、进度完成、数字滚动、成功打勾、错误抖动 |
+| 转场 | [从指尖展开夜色](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX33) | 指尖扩散、空间缩放、视差滚动、推入返回、折页翻转 |
 
 打开任意一款，点 **0.5× 慢放** 看细节，切到 **无动效** 对比操作结果。点 **查看提示词**，补充自己的页面需求，复制给任意 AI。网页体验无需安装或登录。
 
-例如，打开 [FX24 拖拽排序](https://tomorrow-wksp.github.io/gallery/motion.html#FX24)，在提示词后加上这条约束。
+例如，在 [FX12 长按蓄力](https://tomorrow-wksp.github.io/gallery/motion.html?utm_source=github#FX12) 上试试中途松手，再把这句补到提示词里。
 
-> 用在我的任务清单里。只有拖住行尾手柄时才开始排序，滑动正文仍然滚动。保存失败时恢复原顺序，并提供重试。
+> 用在归档操作上。按住时显示进度，提前松手就取消。还要提供键盘可用的普通确认按钮。
 
 已安装 Skill 时可直接输入 `$frontend-design-spec 对比 FX24 和 FX27，给我的任务清单选一种`。离线可打开 `frontend-design-spec/ui-library/motion.html`，或查看[动效编号与调用方法](skills/frontend-design-spec/references/motion.md)。
 
@@ -101,15 +109,21 @@ $frontend-design-spec polish 只精修首页的动效选择区，保留文案和
 
 ## 安装后，直接说你要做什么
 
-以下是两种安装示例。在线工作室默认复制通用提示词。能否直接读写项目文件取决于助手及其权限。只用普通 AI 对话时，复制上面的通用提示词即可。
+普通对话直接粘贴提示词即可。使用支持 Skill 的助手时，任选一种命令在项目根目录运行。需要 Git、Node.js 22.20+ 和 npm。已有同名 Skill 请先备份。
 
-**Codex**　在项目根目录运行。需要 Git、Node.js 22.20+ 和 npm。命令会从默认分支复制 Skill 并跳过确认，已有同名 Skill 请先备份。
+**通用项目安装**　CLI 会识别助手或让你选择。默认会向 [skills.sh](https://www.skills.sh/docs/faq) 发送匿名安装统计。如需关闭，使用下方带 `--no-telemetry` 的命令。
+
+```bash
+npx skills@1.12.2 add lgl127498/frontend-design-spec -p
+```
+
+**Codex · 关闭安装统计**　从默认分支复制 Skill，跳过确认。
 
 ```bash
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a codex -p --copy -y --no-telemetry
 ```
 
-**Claude Code**　同样在项目根目录运行，命令会从默认分支复制 Skill 并跳过确认。
+**Claude Code · 关闭安装统计**　从默认分支复制 Skill，跳过确认。
 
 ```bash
 npx --yes skills@1.11.0 add lgl127498/frontend-design-spec -s frontend-design-spec -a claude-code -p --copy -y --no-telemetry

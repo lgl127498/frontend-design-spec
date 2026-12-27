@@ -24,7 +24,11 @@
 | `save/`、`unsave/` | 收藏和取消次数 |
 | `copy/` | 浏览器确认复制成功的提示词，按组件编号或页面分组。手动复制及失败不计 |
 | `install/`、`installCopy/` | 点击安装入口、成功复制安装面板内容 |
-| `release/`、`github/` | 点击发行页、项目首页链接 |
+| `switch/directions-bean/2` | 切换到巧克力的第二版设计。三组设计分别用 `bean`、`post`、`tide`，序号为 1 到 3，重复点击当前项不计 |
+| `github/` | 前往仓库的点击。比如 `github/motion/after-copy` 来自复制成功后的链接，`github/motion` 来自普通入口，每次点击只计一次 |
+| `release/`、`skills/` | 点击发行页或 Skills 目录链接 |
+
+可在 Pages 中对照 `/directions-bean`、`copy/directions-bean` 及 `github/directions-bean/after-copy`。这些是各自的总次数，无法串联到个人。仓库点击不代表新增 Star，目录点击和命令复制也不代表真实安装。以 GitHub 每日记录和 [Skills 目录](https://skills.sh/lgl127498/frontend-design-spec/frontend-design-spec) 的公开统计分别核对。局部精修和整页对照保留外链，不加载统计。
 
 点赞和收藏保存在当前浏览器，清除数据或跨设备后不会同步。统计事件反映操作次数，不能用于精确计算当前点赞人数。用户可以在统计页关闭或重新开启本机统计。两站的偏好分别保存。浏览器开启 DNT 或 GPC、禁用本地存储、自动化环境及离线 Skill 都不发送事件。网络异常、拦截器或服务商去重可能引起少计。
 

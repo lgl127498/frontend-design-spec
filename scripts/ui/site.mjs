@@ -1,6 +1,7 @@
 import {mkdir,copyFile,writeFile,readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {afterCopy,directionsPage,installPanel,motionHeader,promptPanel} from './hosted.mjs';
 import {base,catalog} from '../../skills/frontend-design-spec/scripts/find-ui.mjs';
 
 // Publish only the built-in gallery and the explicitly selected public demo.
@@ -17,7 +18,7 @@ export async function buildSite(folder,config){
   await mkdir(join(target,'..'),{recursive:true});
   await copyFile(src,target);
  }
- const paths=['directions-bean.html','directions-post.html','directions-tide.html','field.html','polish-cases.js','motion-index.js','cases.js','artwork.js','setup.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','pages.js','page-kit.js','page-templates.js','library.css','library.js','compare.css','compare.js','search.js','catalog.js',
+ const paths=['polish-cases.js','motion-index.js','artwork.js','prompt-format.js','engineering.js','reference.js','audit.js','handoff.js','recommend.js','pages.css','page-kit.js','page-templates.js','library.css','compare.css','compare.js','search.js','catalog.js',
   ...items.flatMap(x=>[x.preview,x.mobilePreview,x.source]),...groups.map(g=>g.comparison),
   ...Object.values(sheets).flatMap(devices=>Object.values(devices).flat().map(s=>s.image))];
  for(const file of paths)await copy(file,'gallery/'+file);
@@ -31,15 +32,30 @@ export async function buildSite(folder,config){
  await copyFile(new URL('traffic.js',import.meta.url),join(folder,'gallery/traffic.js'));
  const workspace=await readFile(new URL('workspace.html',base),'utf8');
  await writeFile(join(folder,'gallery/workspace.html'),instrument(workspace));
- const gallery=await readFile(new URL('library.html',base),'utf8');
- const polish=await readFile(new URL('polish.html',base),'utf8');
- await writeFile(join(folder,'gallery/polish.html'),polish.replace('href="library.html"','href="index.html"'));
- const cases=await readFile(new URL('cases.html',base),'utf8');
- await writeFile(join(folder,'gallery/cases.html'),instrument(cases.replace('href="library.html"','href="index.html"')));
- const motion=await readFile(new URL('motion.html',base),'utf8');
- await writeFile(join(folder,'gallery/motion.html'),instrument(motion.replace('href="library.html"','href="index.html"').replace('<span class="crumb"> /　交互动效</span>','<a class="crumb" href="../index.html"> /　首页</a>')));
- const studio=await readFile(new URL('pages.html',base),'utf8');
- await writeFile(join(folder,'gallery/pages.html'),instrument(studio.replace('href="library.html"','href="index.html"')));
+ // Build the public experience without changing the portable Skill.
+ const source=file=>readFile(new URL(file,base),'utf8');
+ const emit=(file,body)=>writeFile(join(folder,'gallery',file),body);
+ const panel=html=>promptPanel(html.replace('href="library.html"','href="index.html"'));
+ await emit('setup.js',installPanel(await source('setup.js')));
+ const directions=await readFile(new URL('directions.tpl',import.meta.url),'utf8');
+ for(const key of ['bean','post','tide']){
+  const file='directions-'+key+'.html';
+  await emit(file,instrument(promptPanel(directionsPage(directions,key,await source(file)))));
+ }
+ for(const name of ['field','polish']){
+  const file=name+'.html';
+  await emit(file,panel(afterCopy(await source(file),"$('dialog small')","$('dialog small').textContent='已复制'")));
+ }
+ for(const name of ['cases','pages']){
+  await emit(name+'.html',instrument(panel(await source(name+'.html'))));
+ }
+ await emit('cases.js',afterCopy(await source('cases.js'),"$('status')","$('status').textContent='已复制修改指令'"));
+ const studio=await source('pages.js');
+ await emit('pages.js',afterCopy(studio,'status',"status.textContent=success", "field===$('prompt')"));
+ const motion=afterCopy(await source('motion.html'),"$('msg')","$('msg').textContent='已复制'");
+ await emit('motion.html',instrument(panel(motionHeader(motion))));
+ await emit('library.js',afterCopy(await source('library.js'),"by('notice')","by('notice').textContent='指令已复制。'"));
+ const gallery=promptPanel(await source('library.html'));
  const demoLink='<a href="../demo/PREVIEW.html" target="_blank" rel="noopener" class="small-link">完整报名示例 ↗</a>';
  await writeFile(join(folder,'gallery/index.html'),instrument(gallery.replace('<img src="../assets/lgl.svg" alt="LGL" width="38" height="38">','<a href="../index.html" aria-label="返回首页" style="display:flex;padding:0"><img src="../assets/lgl.svg" alt="LGL" width="38" height="38"></a>').replace('<div id="more">','<div id="more">'+demoLink+'<a class="small-link" href="../stats.html">统计与隐私</a>')));
  const stats=await readFile(new URL('stats.html',import.meta.url),'utf8');

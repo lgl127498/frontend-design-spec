@@ -1,5 +1,7 @@
 # 安装与调用兼容性
 
+v0.30.0 在 macOS、Node.js 24.12.0 的空项目中实测 `npx skills@1.12.2 add lgl127498/frontend-design-spec -p`。CLI 选择了 Codex 项目目录，锁文件指向仓库的 `skills/frontend-design-spec/SKILL.md`。核对 580 个文件与发布版本一致，运行 `node .agents/skills/frontend-design-spec/scripts/find-ui.mjs FX24 --reply --caps=link` 可取回拖拽排序示例。此次验证范围为安装与查找，其他宿主的模型执行情况单独记录。
+
 2026-12-15 在 macOS、Node.js 24.12.0 下实测 Skills CLI 1.11.0 从公开仓库分别安装到两个空项目。Codex 与 Claude Code 目录均包含完整图鉴。该测试验证文件安装，模型生成验证范围见下表。
 
 v0.6.0 收录 24 类、100 款组件，加入分组浏览和窄屏分类选择。下表的模型生成结果属于旧版本。新版在本地验证了文件安装和示例预览，尚未单独在新会话验证六种模式。
