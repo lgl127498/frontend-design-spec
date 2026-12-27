@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整页精修对照 · Frontend Design Spec</title>
+<link rel="icon" href="../assets/lgl.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#191926;font:15px/1.55 system-ui,sans-serif;--purple:#5143db;--line:#dedee9;--muted:#585869}
+header,nav,.tools,.pick,.row,.brand,footer{display:flex;align-items:center;gap:10px}
+header,.tools,.row,footer{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line);padding:10px 3%}
+.brand{font-weight:740;letter-spacing:-.6px;font-size:18px}
+button,a,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:0;min-height:40px;padding:0 13px;border-radius:9px;background:none;font-weight:580;text-decoration:none;font-size:14px}
+button:hover,a:hover{background:#efeffb;color:var(--purple)}
+:focus-visible{outline:3px solid #6a5ae3;outline-offset:2px}
+nav{gap:2px}
+nav [aria-pressed=true]{color:#4635c8;background:#efeefe}
+main{margin:auto;display:grid;grid-template-columns:292px minmax(0,1fr);gap:28px;padding:16px 3%;max-width:1680px}
+aside{padding-top:6px}
+h1,h2,p{margin:0}
+h1{font-size:26px;margin:6px 0 14px;letter-spacing:-1px}
+small{font-size:13px;color:var(--muted)}
+aside>small{font-weight:660;color:var(--purple)}
+h2{font-size:14px;margin:16px 0 4px}
+p{color:#555568;font-size:14px;line-height:1.7}
+aside>p{color:#28283a;font-size:15px}
+#details{margin-top:16px;border-top:1px solid var(--line)}
+#verdict{color:#4033b8;font-size:15px}
+.primary{background:#242239;color:#fff;min-height:44px}
+.primary:hover{background:#4032b8;color:white}
+#open{width:100%;margin-top:20px}
+article{min-width:0}
+.tools{margin-bottom:12px;gap:4px}
+.pick{background:#e7e7f2;border-radius:11px;padding:3px;gap:2px}
+.pick button{min-height:36px;color:#55546a}
+.pick [aria-pressed=true]{background:white;color:var(--purple);box-shadow:0 1px 4px #1e1b4920}
+.stage{display:grid;place-items:center;border:1px solid var(--line);background:#ebebf3;border-radius:14px;padding:12px;min-width:0}
+iframe{display:block;background:white;width:100%;border:0;outline:1px solid #19193519;min-height:400px;height:calc(100dvh - 222px);border-radius:5px}
+[data-phone=true] iframe{max-width:390px}
+footer{margin-top:9px;gap:3px}
+footer button{min-height:36px}
+dialog{border:none;border-radius:16px;width:min(92%,520px);padding:22px}
+dialog::backdrop{background:#17172970}
+textarea{display:block;width:100%;padding:12px;min-height:210px;margin:12px 0;border:1px solid #bbb;border-radius:8px;resize:vertical}
+.onlySmall{display:none}
+@media(max-width:960px){
+ .brand{font-size:16px}.brand img{width:28px}header{padding-inline:2%}
+ nav button,header a{font-size:13px;padding-inline:8px}main{grid-template-columns:235px minmax(0,1fr);gap:16px;padding:14px 2%}
+}
+@media(max-width:800px){
+ header{display:grid;grid-template-columns:1fr auto;gap:6px;padding:6px 3%}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr)}
+ nav button{padding:0;font-size:13px}
+ main{display:flex;flex-direction:column;gap:8px;padding:10px 3%}
+ aside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:0}
+ h1,aside>small,#details,.largeOnly{display:none}
+ aside>p{font-size:13px;line-height:1.45}
+ .onlySmall{display:inline-flex}
+ #open{margin:0;font-size:13px;min-height:38px;padding:0 8px}
+ .tools{margin:0 0 8px}.stage{padding:0;border:0;background:none}
+ iframe{height:calc(100dvh - 296px);min-height:270px}
+ footer small{font-size:12px}
+ .pick button{padding-inline:10px}
+ dialog #details{display:block}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="../assets/lgl.svg" width="32" alt="">Frontend Design Spec</div>
+<nav aria-label="选择实测页面"></nav><a href="polish.html">局部精修 ↗</a></header>
+<main>
+<aside>
+<small>整页精修对照</small><h1></h1>
+<p id="issue"></p>
+<div id="details">
+<h2>保留哪些特点</h2><p id="keep"></p>
+<h2>这次改动</h2><p id="change"></p>
+<h2>试一试</h2><p id="test"></p>
+<h2 id="verdict"></h2><p id="cost"></p>
+</div>
+<button class="primary" id="open"><span class="largeOnly">获取修改指令</span><span class="onlySmall">分析与指令</span></button>
+</aside>
+<article>
+<div class="tools"><div class="pick" role="group" aria-label="设计版本"><button data-version="0">原版</button><button data-version="1">微调方案</button></div>
+<button id="fit" aria-pressed="false">整页预览</button>
+<div class="pick largeOnly" role="group" aria-label="预览宽度"><button data-phone="true">手机</button><button data-phone="false">自适应</button></div></div>
+<div class="stage" data-phone="true"><iframe title="交互样例" sandbox="allow-scripts"></iframe></div>
+<footer><small id="size"></small><small>切换版本保留操作</small><button id="reset">重置</button></footer>
+</article>
+</main>
+<dialog aria-labelledby="title"><div class="row"><strong id="title">修改指令</strong><button id="close">关闭</button></div>
+<div id="mobileDetails"></div><textarea aria-label="修改指令"></textarea>
+<div class="row"><small role="status"></small><button class="primary" id="copy">复制指令</button></div></dialog>
+<script src="page-kit.js"></script><script src="page-templates.js"></script><script src="polish-cases.js"></script>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const {cases,html}=PolishCases;
+const frame=$('iframe'), stage=$('.stage'), dialog=$('dialog');
+let key, variant=0, ready=false;
+function select(q,fn){for(const el of all(q))el.setAttribute('aria-pressed',fn(el))}
+function apply(value){
+ variant=value;
+ select('[data-version]',el=>+el.dataset.version===variant);
+ if(ready)frame.contentWindow.postMessage({preview:variant},'*');
+}
+function phone(value){
+ stage.dataset.phone=value;fit();
+ select('button[data-phone]',el=>el.dataset.phone===value);
+}
+function load(){
+ ready=false;
+ // Only a fixed, local stylesheet can be toggled. The sandbox holds one live state.
+ const listener=`<script>
+ const experiment=document.createElement('style');
+ experiment.dataset.experiment="true";
+ document.head.append(experiment);
+ addEventListener('message',e=>{
+  if(e.source!==parent || ![0,1].includes(e.data?.preview))return;
+  experiment.textContent=e.data.preview?${JSON.stringify(cases[key].css)}:'';
+ });
+ parent.postMessage({loaded:true},'*');
+ <\/script>`;
+ frame.srcdoc=html(key).replace('</body>',()=>listener+'</body>');
+}
+window.addEventListener('message',e=>{
+ if(e.source===frame.contentWindow&&e.data?.loaded===true){ready=true;apply(variant)}
+});
+function render(){
+ const id=location.hash.slice(1);
+ key=Object.hasOwn(cases,id)?id:'shoes';
+ const c=cases[key];
+ select('nav button',el=>el.dataset.key===key);
+ $('h1').textContent=c.title;
+ frame.title=c.title+' · 交互演示';
+ for(const k of ['issue','keep','change','test','verdict','cost'])$('#'+k).textContent=c[k];
+ $('textarea').value='$frontend-design-spec polish 先确认目标页面与主要任务，保留现有品牌、业务数据和交互。参考「'+c.title+'」的取舍，保护本项目中同类的设计特征（示例为'+c.keep+'）。检查是否存在以下问题。'+c.issue+' 如有依据，只在相关区域试做以下调整。'+c.change+' 注意代价。'+c.cost+' 对照同尺寸、同状态的原版与候选，验证实际操作。可参考此验收路径。'+c.test+' 若任务没有改善、品牌特点丢失或操作退化，请保留原版并说明原因。';
+ $('dialog small').textContent='';
+ variant=0;load();apply(0);
+}
+for(const [id,c] of Object.entries(cases)){
+ const b=document.createElement('button');b.dataset.key=id;b.textContent=c.title;
+ b.onclick=()=>{location.hash=id};$('nav').append(b);
+}
+for(const el of all('[data-version]'))el.onclick=()=>apply(+el.dataset.version);
+for(const el of all('button[data-phone]'))el.onclick=()=>phone(el.dataset.phone);
+$('#reset').onclick=load;
+function fit(){
+ const active=$('#fit').getAttribute('aria-pressed')==='true';
+ frame.style.cssText='';stage.style.cssText='';
+ if(active){
+  const width=stage.dataset.phone==='true'?390:1280;
+  const height=stage.dataset.phone==='true'?844:720;
+  const scale=Math.min(1,frame.clientHeight/height,frame.clientWidth/width);
+  stage.style.cssText='position:relative;overflow:hidden;height:'+stage.offsetHeight+'px';
+  frame.style.cssText='position:absolute;min-height:0;max-width:none;width:'+width+'px;height:'+height+'px;transform:translate(-50%,-50%) scale('+scale+');top:50%;left:50%';
+ }
+ $('#size').textContent=frame.clientWidth+' × '+frame.clientHeight;
+}
+$('#fit').onclick=()=>{
+ const active=$('#fit').getAttribute('aria-pressed')!=='true';
+ $('#fit').setAttribute('aria-pressed',active);
+ $('#fit').textContent=active?'实际大小':'整页预览';
+ fit();
+};
+window.addEventListener('resize',fit);
+fit();
+$('#open').onclick=()=>{
+ if(matchMedia('(max-width:800px)').matches)$('#mobileDetails').append($('#details'));
+ $('#title').textContent=cases[key].title+' · 修改指令';$('dialog small').textContent='';
+ dialog.showModal();dialog.scrollTop=0;
+};
+dialog.onclose=()=>$('#open').before($('#details'));
+$('#close').onclick=()=>dialog.close();
+$('textarea').oninput=()=>$('dialog small').textContent='';
+$('#copy').onclick=async()=>{
+ const field=$('textarea');
+ try{await navigator.clipboard.writeText(field.value);$('dialog small').textContent='已复制'}
+ catch{field.focus();field.select();$('dialog small').textContent='请手动复制已选文字'}
+};
+window.addEventListener('hashchange',render);
+render();
+</script></body></html>
