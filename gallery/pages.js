@@ -495,7 +495,7 @@
  $('use').onclick=()=>{setMode(mode);$('panel').showModal()};
  $('close').onclick=()=>$('panel').close();
  async function copy(value,field,status,success){
-  try{await navigator.clipboard.writeText(value);status.textContent=success;if(field===$('prompt'))window.studioStats?.event('copy')}
+  try{await navigator.clipboard.writeText(value);status.textContent=success;if(field===$('prompt'))document.getElementById("starLink")&&status.append(document.getElementById("starLink").content.cloneNode(true));if(field===$('prompt'))window.studioStats?.event('copy')}
   catch{field.value=value;field.hidden=false;field.focus();field.select();status.textContent='请手动复制已选内容。'}
  }
  $('copy').onclick=()=>copy($('prompt').value,$('prompt'),$('status'),'指令已复制');

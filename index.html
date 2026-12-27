@@ -388,7 +388,9 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
 .meta small{font:600 12px monospace;color:var(--purple)}
 .meta a{padding:0;min-height:24px;font-size:13px;color:var(--muted);font-weight:500}
 .meta a:hover{background:none;color:var(--purple)}
-#guide{font-size:13px;margin-top:3px}
+#guide,#homeRepo{font-size:13px;margin-top:3px}
+#homeRepo{display:flex;width:max-content;padding:0;color:var(--purple);min-height:0;line-height:1.5}
+#homeRepo[hidden]{display:none}
 .demoActions{gap:6px}
 .demoActions button{font-size:14px;min-height:43px}
 #again{color:#57586c;padding:0 10px}
@@ -452,6 +454,11 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
  .bottom{min-height:54px}
  .chooseTitle{margin-bottom:4px}
 }
+@media(min-width:681px) and (max-width:930px) and (max-height:760px){
+ .topline{height:54px}
+ .homeMain{gap:10px;padding:8px 0}
+ .bottom{min-height:44px}
+}
 @media(max-width:680px){
  .homeWidth{width:93%}
  .topline{gap:0;height:58px}
@@ -474,7 +481,7 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
  .meta{gap:6px}
  .meta b{font-size:15px}
  .meta small{display:none}
- .meta a,#guide{font-size:12px}
+ .meta a,#guide,#homeRepo{font-size:12px}
  .demoActions button{padding-inline:9px;font-size:13px}
  #again{padding:0 8px;min-width:42px}
  .chooseTitle{margin:0 0 6px}
@@ -497,7 +504,7 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
  .intro p{max-width:100%}
  .topline a{padding-inline:5px;font-size:12px}
  .choices button{font-size:12px}
- .meta a,#guide{font-size:11px}
+ .meta a,#guide,#homeRepo{font-size:11px}
  #stage[data-id=FX18]+.demoInfo .meta{gap:3px}
  #stage[data-id=FX18]+.demoInfo .meta b{font-size:14px}
  .copyFx svg{display:none}
@@ -554,7 +561,7 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
 <a class="wordmark" href="index.html"><img src="assets/lgl.svg" width="34" height="34" alt="">Frontend Design Spec</a>
 <a href="gallery/motion.html">动效库</a><a id="galleryLink" href="gallery/index.html">组件图鉴</a>
 <a class="desktop" href="gallery/pages.html">Design Studio</a>
-<a class="wide" href="https://github.com/lgl127498/frontend-design-spec">GitHub ↗</a>
+<a class="wide" href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 <a class="install" href="gallery/index.html?install=1">安装<span class="desktop">Skill</span></a>
 </div></header>
 <main class="homeMain homeWidth">
@@ -568,7 +575,7 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
 <section class="playground" aria-label="交互动效演示">
 <div id="stage"></div>
 <div class="demoInfo" data-surround>
-<div><div class="meta"><small id="code"></small><b id="name"></b><a id="paramsLink" href="gallery/motion.html" aria-label="查看参数和提示词"></a></div><p id="guide"></p></div>
+<div><div class="meta"><small id="code"></small><b id="name"></b><a id="paramsLink" href="gallery/motion.html" aria-label="查看参数和提示词"></a></div><p id="guide"></p><a id="homeRepo" data-after-copy href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer" hidden>去 GitHub 点 Star ↗</a></div>
 <div class="demoActions">
 <button id="again" aria-label="重播动效"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg><span class="desktop">重播</span></button>
 <button class="copyFx" id="copyFx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h12v13H9z M5 16H3V3h12v2"/></svg><span aria-live="polite">复制提示词</span></button>
@@ -581,7 +588,7 @@ h1 svg{position:absolute;width:98%;height:14px;left:3%;bottom:-6px;stroke-width:
 </section>
 </main>
 <div class="bottom homeWidth" data-surround><span>Frontend Design Spec　/　v0.30.0　·　MIT</span>
-<a class="compact" href="https://github.com/lgl127498/frontend-design-spec">GitHub ↗</a>
+<a class="compact" href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 <a class="compact" href="gallery/pages.html"><span class="studioLabel">设计工作室</span><span class="studioShort">工作室</span></a>
 <a href="gallery/directions-post.html"><span class="studioLabel">一题三案</span><span class="studioShort">三案</span></a><a href="gallery/polish.html"><span class="studioLabel">设计精修</span><span class="studioShort">精修</span></a><a href="gallery/cases.html"><span class="studioLabel">设计案例</span><span class="studioShort">案例</span></a><a class="tiny" href="gallery/index.html?install=1">安装</a><a href="stats.html">统计与隐私</a>
 </div>
@@ -1395,6 +1402,8 @@ const choiceBox=document.querySelector('.choices');
 const copied=$('copyFx').querySelector('span');
 let reset;
 function showSample(v){
+ clearTimeout(reset);
+ $('homeRepo').hidden=true;$('guide').hidden=false;
  item=v;mount();
  $('code').textContent=v.id;
  $('name').textContent=v.name;
@@ -1422,10 +1431,13 @@ $('copyFx').onclick=async()=>{
   await navigator.clipboard.writeText(text);
   window.studioStats?.event('copy',v.id);
   if(item!==v)return;
+  $('guide').hidden=true;$('homeRepo').hidden=false;
   copied.textContent='已复制 ✓';
   clearTimeout(reset);reset=setTimeout(()=>copied.textContent='复制提示词',2000);
  }catch{
   if(item!==v)return;
+  $('guide').hidden=false;$('homeRepo').hidden=true;
+  copied.textContent='复制提示词';
   $('manualText').value=text;$('manual').showModal();$('manualText').select();
  }
 };

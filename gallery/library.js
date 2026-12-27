@@ -282,7 +282,7 @@
  for(const id of ['edit','full'])by(id).onclick=()=>{mode=id;updatePrompt()};
  by('copy').onclick=async()=>{
   const area=by('prompt'),code=single?.code;
-  try{await navigator.clipboard.writeText(area.value);by('notice').textContent='指令已复制。';window.studioStats?.event('copy',code)}
+  try{await navigator.clipboard.writeText(area.value);by('notice').textContent='指令已复制。';document.getElementById("starLink")&&by('notice').append(document.getElementById("starLink").content.cloneNode(true));window.studioStats?.event('copy',code)}
   catch{area.focus();area.select();by('notice').textContent='已选中指令，请手动复制。'}
  };
  for(const id of ['desktop','mobile'])by(id).onclick=()=>{

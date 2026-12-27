@@ -5,6 +5,7 @@
  if(!root||protocol!=='https:'||!pathname.startsWith(root)||window.top!==window.self)return;
  if(document.documentElement.dataset.redirect)return;
  const page={'':'home','index.html':'home','gallery/motion.html':'motion','gallery/':'gallery','gallery/index.html':'gallery','gallery/pages.html':'studio',
+  'gallery/directions-bean.html':'directions-bean','gallery/directions-post.html':'directions-post','gallery/directions-tide.html':'directions-tide',
   'gallery/cases.html':'cases','gallery/workspace.html':'workspace'}[pathname.slice(root.length)];
  const account=document.currentScript.dataset.account;
  if(!page||!/^[a-z0-9][a-z0-9-]{0,60}$/.test(account))return;
@@ -50,6 +51,9 @@
   if(code!==undefined&&!fx&&(!/^[A-Z][0-9]{2}$/.test(code)||!window.galleryData?.items.some(v=>v.code===code)))return;
   if(code===undefined&&!['install','installCopy','copy','release','github'].includes(kind))return;
   send(kind+'/'+(code||page),true);
+ }
+ function direction(n){
+  if(page.startsWith('directions-')&&[1,2,3].includes(n))send('switch/'+page+'/'+n,true);
  }
  if(page==='home'||page==='motion'){
   const record=e=>{
@@ -97,8 +101,12 @@
   if(!el||!e.isTrusted)return;
   if(el.id==='installSkill'||el.hasAttribute('data-install'))event('install');
   if(el.href==='https://github.com/lgl127498/frontend-design-spec/releases')event('release');
-  if(el.href==='https://github.com/lgl127498/frontend-design-spec')event('github');
+  if(el.href==='https://github.com/lgl127498/frontend-design-spec'){
+   if(el.hasAttribute('data-after-copy'))send('github/'+page+'/after-copy',true);
+   else event('github');
+  }
+  if(el.href==='https://skills.sh/lgl127498/frontend-design-spec/frontend-design-spec')send('skills/'+page,true);
  },true);
- window.studioStats={event,observe};
+ window.studioStats={event,observe,direction};
  window.addEventListener('DOMContentLoaded',()=>{if(!document.body.classList.contains('loading'))visible()},{once:true});
 })();

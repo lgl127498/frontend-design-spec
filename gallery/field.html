@@ -64,7 +64,7 @@ textarea{display:block;width:100%;padding:12px;min-height:210px;margin:12px 0;bo
  dialog #details{display:block}
 }
 </style>
-</head>
+<style>dialog a[data-after-copy]{display:inline-flex;align-items:center;min-height:26px;white-space:nowrap;padding:0;margin-left:4px;font:600 13px/1.45 system-ui,sans-serif;color:#5143db;text-decoration:none}dialog a[data-after-copy]:hover{text-decoration:underline}</style><template id="starLink"><a data-after-copy href="https://github.com/lgl127498/frontend-design-spec" target="_blank" rel="noopener noreferrer">去 GitHub 点 Star ↗</a></template></head>
 <body>
 <header><div class="brand"><img src="../assets/lgl.svg" width="32" alt="">Frontend Design Spec</div>
 <nav aria-label="选择实测页面"></nav><a href="polish.html">局部精修 ↗</a></header>
@@ -174,7 +174,7 @@ $('#close').onclick=()=>dialog.close();
 $('textarea').oninput=()=>$('dialog small').textContent='';
 $('#copy').onclick=async()=>{
  const field=$('textarea');
- try{await navigator.clipboard.writeText(field.value);$('dialog small').textContent='已复制'}
+ try{await navigator.clipboard.writeText(field.value);$('dialog small').textContent='已复制';document.getElementById("starLink")&&$('dialog small').append(document.getElementById("starLink").content.cloneNode(true))}
  catch{field.focus();field.select();$('dialog small').textContent='请手动复制已选文字'}
 };
 window.addEventListener('hashchange',render);
